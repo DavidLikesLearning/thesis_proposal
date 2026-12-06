@@ -1,0 +1,122 @@
+% Adapted from Anna_EPP_Proposal_Template/main.tex.
+% Compile from this directory: latexmk -pdf -outdir=build proposal.tex
+\documentclass[12pt]{report}
+\usepackage[a4paper,width=160mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \pdfminorversion=7
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+  \usepackage{lmodern}
+  \DeclareUnicodeCharacter{2010}{-}
+\else
+  \usepackage{fontspec}
+  \setmainfont{lmroman12}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=lmroman10-bolditalic]
+  \setsansfont{lmsans10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-oblique,BoldItalicFont=*-boldoblique]
+  \setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\fi
+\usepackage{graphicx}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{pdflscape}
+\usepackage{pdfpages}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks,unicode,pdfpagelabels]{hyperref}
+\usepackage{bookmark}
+\usepackage{microtype}
+\usepackage{needspace}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.5}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={Transmission constraints and electricity demand growth: Doctoral Dissertation Proposal},pdfauthor={David Florez}}
+
+% Title layout follows Anna's template; keep author/date outside \title.
+\title{
+  {\LARGE Transmission constraints and electricity demand growth}\\[8pt]
+  {\Large Doctoral Dissertation Proposal}\\[8pt]
+  {\large Carnegie Mellon University}\\[20pt]
+  \includegraphics[width=0.25\linewidth]{assets/cmu-seal-k.png}
+}
+\author{David Jose Florez Rodriguez}
+\date{6 December 2026}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\maketitle
+\clearpage
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\input{chapters/committee}
+\clearpage
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+\label{ch:introduction}
+\input{chapters/introduction}
+
+\chapter{Can High Voltage Direct Current Help Solve the U.S. Transmission Crisis?}
+\label{ch:hvdc}
+\input{chapters/hvdc}
+
+\chapter{Grid Cost and Emissions Externalities of US Data Center Loads with Temoa}
+\label{ch:threepillars}
+David J. Florez Rodriguez, Paulina Jaramillo and Joseph Decarolis
+
+\medskip
+This chapter contains the three-pillars paper draft dated 5 December 2026. 
+
+% Source-PDF page numbers below are independent of the proposal's pagination.
+
+\includepdf[
+  pages=-,trim=0 40 0 0,clip,
+  width=\paperwidth,height=0.93\paperheight,keepaspectratio,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={
+    1,section,1,{Introduction},sec:threepillars-introduction,
+    2,section,1,{Results},sec:threepillars-results,
+    8,section,1,{Discussion},sec:threepillars-discussion,
+    8,section,1,{Methods},sec:threepillars-methods,
+    8,section,1,{Conclusions},sec:threepillars-conclusions
+  }
+]{assets/three-pillars.pdf}
+
+\chapter{Exploring Power Transmission Link Prediction with GNNs for Congested Electric Grids}
+\label{ch:gridai}
+Sven Neubauer and David J. Florez Rodriguez
+
+\medskip
+This chapter contains the grid-expansion paper rebuilt from the updated LaTeX sources on 6 December 2026.
+
+
+\includepdf[
+  pages=-,trim=0 46 0 0,clip,
+  width=\paperwidth,height=0.93\paperheight,keepaspectratio,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={
+    2,section,1,{Introduction},sec:gridai-introduction,
+    4,section,1,{Methodology},sec:gridai-methodology,
+    9,section,1,{Results},sec:gridai-results,
+    10,section,1,{References},sec:gridai-references
+  }
+]{assets/grid-expansion-ai.pdf}
+
+\chapter{Proposed research: Siting and transmission expansion under BAAJA}
+\label{ch:proposed}
+\input{chapters/proposed-research}
+\renewcommand{\bibname}{References for the Proposed Research}
+\bibliographystyle{plainnat}
+\bibliography{bibs/proposed-research}
+\chapter{Timeline for Dissertation Completion}
+\label{ch:timeline}
+\input{chapters/timeline}
+\end{document}

@@ -1,0 +1,289 @@
+\section{Methodology}
+We perform the link prediction task on subsets of the synthetic Texas 2k test grid  from the Texas A\&M test grid database \footnote{\url{https://electricgrids.engr.tamu.edu/electric-grid-test-cases/}} provided by \cite{birchfield_grid_2017}, \cite{baek_tuning_2023}. These are transmission expansion planning (TEP) and optimal line switching (OTS) tasks. The expansion is corridor aware and we determine corridor costs by using 100m resolution Open Street Map data of the Texas region under the ACTIVSg2000 test grid. We sample thousands of subgraphs in the region and solve the TEP and OTS problems in DC powerflow and AC powerflow with a minimal shed power objective. The TEP cases have an additional obective element in the cost of a transmission corridor for a new line, and we explore various relative weights between shed power and corridor cost. These are the ground truth data on which we train various machine learning models. We also evaluate the performance of several DC heuristics on the AC TEP and OTS tasks and the performance of model suggestions filtered through said DC heuristics and vice versa. 
+
+\subsection*{Geographical cost derivation}
+The geographical cost value of each candidate line represents the effort to build the line in the terrain. A candidate line in the Texas 2k grid is any pair of nodes with the same voltage, and an aerial distance between 10m and 600km. This way, we exclude transformers and unrealistically long AC connections in a conservative manner.\\
+
+% EPSG5070 borders: x_min, x_max, y_min, y_max = [-1253590, 265210, 329600, 1659400], scale = 1/100
+% EPSG4326 borders: x_min, x_max, y_min, y_max = [-110.297353682, -92.953261183, 25.273754783, 37.969379737], scale_x = 1/0.00099376, scale_y = 1/0.000949561
+
+Geographic costs are obtained by rasterizing GIS data of Texas into squares, assigning each square a geographical score, and finding the minimum total score between two nodes analogously to \cite{zipf_multi-criteria_2019}. The cost of each cell, $S_{geo}$, thus is the weighted sum of the three dimensions; acceptance ($D_{acc}$), environment ($D_{env}$), and infrastructure ($D_{inf}$) (\ref{eq:geo_cost}). Values in any dimension range from 0 to 10. Any data are available either in EPSG4326 or EPSG5070 format. In the latter case, we transform the data into EPSG4326 using OpenGIS. 
+
+\begin{equation}
+    S_{geo} = \frac{w_{acc}D_{acc}+w_{env}D_{env}+w_{inf}D_{inf}}{\sum_{i\in [acc, env, inf]}|w_{i}|}
+    \label{eq:geo_cost}
+\end{equation}
+
+Public acceptance of high voltage lines is low in highly urbanized areas and power lines crossing cities are uncommon. The NASA black marble \cite{} dataset contains the luminescence of large areas at night and therefore indirectly reflects the population density.\\
+
+The environmental dimension asserts higher geographical scores to raster squares with land that is less favorable for the construction of a power line. We obtain data on waterways in Texas from openstreetmap \cite{}, on protected areas from the World Database on Protected Areas (WDPA) \cite{}, and on land use from ?? \cite{}. The first and second data are binary, so either \textit{0} or \textit{10}. Table \ref{tab:landuse} shows the cost value by land type. We take the average of all three data masks as $D_{env}$.\\
+
+\begin{table}[]
+    \centering
+    \begin{tabular}{l|c}
+         Land type & Cost value \\
+         \hline
+         Developed high intensity & 2 \\
+         Developed medium intensity & 4 \\
+         Developed low intensity & 6 \\
+         Developed open space & 7 \\
+         Grassland/Herbaceous & 7 \\
+         Pasture/Hay & 7 \\
+         Cultivated Crops & 7 \\
+         Decidiuous forest & 8 \\
+         Evergreen forest & 8 \\
+         Mixed forest & 8 \\
+         Shrub/Scrub & 8 \\
+         Barren land (rock/sand/clay) & 9 \\
+         Woody wetlands & 9 \\
+         Emergent herbaceous wetlands & 9 \\
+         Open water & 10 \\
+         Perennial ice/snow & 10 \\
+         
+    \end{tabular}
+    \caption{Classification of land from the land use dataset and the according geographical weight assigned from a scale of 0 to 10.}
+    \label{tab:landuse}
+\end{table}
+
+Data on existing infrastructure include motorways and trunks, railroads, and 345kV lines. We fetch all data from openstreetmap. Like before, $D_{inf}$ is composed of the average value in these subcategories. Since the existence of infrastructure facilitates the construction of a new line, we assign a negative weight $w_{inf}$ to this dimension. Our choice of weights is summarized in table \ref{tab:geo_weights}. The path with the lowest cost leads to plausible results in this case.
+
+\begin{table}
+    \centering
+    \begin{tabular}{c|c}
+         Parameter & Value  \\
+         \hline
+         $w_{acc}$ & 1 \\ 
+         $w_{env}$ & 1 \\ 
+         $w_{inf}$ & -2 \\
+    \end{tabular}
+    \caption{Weight parameter choices for equation \ref{eq:geo_cost}}
+    \label{tab:geo_weights}
+\end{table}
+
+We compute the lowest cost path using the A* algorithm that finds the trajectory between any two nodes \cite{}. During the forward loop, any of the eight directions of movement are theoretically allowed. To avoid unrealistic corners, only the previous direction or an adjacent one is allowed within the forward loop. Therefore, the maximum turning angle is $45^{\circ}$. Additionally, the algorithm's heuristic weighs the euclidean distance to the destination node with the weighted geographical score of the next square. That weight is a hyperparameter that we choose to be \textit{3}, because the algorithm finds mostly straight connections that adapt to the geographical cost for that case. Moreover, only nodes that have the same voltage level and an aerial distance of more than 10 m or less than 600 km are considered possible connections.
+
+
+% \subsection*{Graph Sampling}
+% We create subgraphs of sizes $|\mathcal{N}|\in \{40, 100, 200\}$ of the Texas 2k test grid. We select a generator at random and run a breadth-first search through its neighbors of the desired voltage class in the parent grid. With a given probability, we add said node to our subgraph and repeat the neighbor search at a random node in our subgraph. We continue until we reach the desired subgraph size. We ensure all leaf nodes are either generators or loads and that total generation is 20\% higher than total demand. This way, load not served must be attributed to bottlenecks in the grid.
+
+% Further, we generate a set of candidate lines for the transmission expansion. The set originally contains all possible combinations between any two buses in the sampled subgraph. Next, all lines not fulfilling certain criteria are dropped. In detail, we use three criteria:
+% \begin{itemize}
+%     \item Same voltage at both ends of the line
+%     \item Maximum distance of candidate lines is maximum line length in sampled subgraph
+%     \item Select no more than the 15 nearest neighbors of each node as new connections tend to be constructed between adjacent substations \cite{}
+% \end{itemize}
+
+\subsection*{Subgraph Sampling}
+
+\begin{itemize}
+    \item \textbf{Region split:} a 431-bus Houston and south-coast region is held out. Training graphs are drawn from the other 1,569 buses. The training and test graphs share no buses, existing lines, or candidate corridors.
+    \item \textbf{Sampler:} a seeded random walk retains an adjacent bus with probability 0.95, followed by leaf patching, sizing generation 20\% above demand, and pass-through contraction. Each graph has at least four (no islanding) OTS actions and one TEP action (geographic-cost candidate corridor).
+    \item \textbf{Testing:} training and test subgraphs are disjoint.  There is a mixed-test dataset which includes subgraphs with buses in and outside of Houston. These subgraphs's buses are between 10\% and 80\% test region buses. No mixed-test subgraphs were used in training. 
+
+\end{itemize}
+
+\subsection*{Dataset creation}
+\begin{itemize}
+\item \textbf{Graph sizes:} Generated subgraphs included AC networks with 40--158 buses and DC networks with 27--623 buses; model fitting used graphs with at most 96 buses, while testing included larger networks.
+
+\item \textbf{Training data:} We generated and solved subgraphs to train the models: 3,668 for AC OTS, 3,730 for AC TEP, and 7,385 for each DC task.
+
+\item \textbf{Test data:} Across all evaluated sizes, the resolved AC datasets contained 1,477 test and 960 mixed-test graphs for OTS, and 1,474 test and 957 mixed-test graphs for TEP at $\alpha_{\mathrm{shed}}=0.9$; each DC task contained 1,969 test and 1,757 mixed-test graphs. With solutions for all TEP and OTS options for these, we then made data for the other $\alpha_{\mathrm{shed}}$ values.
+
+    \item \textbf{Unimprovable graphs:} Among these test and mixed-test graphs, respectively, only 66 and 104 were improvable for AC OTS, 248 and 131 for AC TEP, 206 and 327 for DC OTS, and 461 and 426 for DC TEP.
+
+    \item \textbf{Incomplete solves:} Roughly an additional 8\% of AC subgraphs were attempted but couldn't be solved in time.
+
+    \item \textbf{Global certification:} Of 933 audited AC baselines, 777 were numerically certified: 641 through global search and 136 through SOC bounds, and 156 remained uncertified. Audits certified 54 OTS choices and 58 TEP choices, leaving 9 and 5 open, respectively, with none overturned. This gives us confidence in the remaining thousands of subgraphs solved with local AC OPF methods.
+
+    \item \textbf{Certificate scope:} Baseline certificates establish the dispatch/load-shedding objective for a fixed topology, while action-choice certificates concern the switching or expansion decision; baseline certification required a bound within 0.001 MW or 0.01\% of an admitted feasible value.
+
+    \item \textbf{Solution admission and labels:} AC solutions passed an independent physics check, SOC bounds supported action pruning, and failed solves remained unknown; positive actions improved on doing nothing by more than 0.01 and lay within 0.01 of the best action, using MW for OTS and score units for TEP.
+
+    \item \textbf{Generator sparsity and overuse :} To add stress in grid conditions, generators that can run at 0 MWs in the ACTIVSg2000 were left there and other generators' maximum capacity were inflated ensure congestion limits and shedding without generation infeasibility.These single snapshot solves are closest to `perfect-storm' cases with some generation out for maintenance inducing load shed in the grid. 
+\end{itemize}
+
+\subsection*{Unified TEP and OTS formulation}
+
+\begin{itemize}
+    \item One on/off line model covers both tasks: TEP decides whether to build a candidate line, and OTS whether to keep an existing non-bridge line.
+    \item OTS minimizes load shed. TEP scores $\alpha_{shed}\cdot$shed $+(1-\alpha_{shed})\cdot$geographic cost.
+    \item The formulation states the general problem. Our labels evaluate doing nothing and each single action; they do not solve a joint multi-line integer program.
+    \item DC labels come from fixed-topology LPs with a $\pi/6$ angle limit on energized lines. AC labels come from loop-consistent AC OPF with no explicit $\pi/6$ limit.
+    \item AC choices are the best found by local solvers and are not proven globally optimal.
+\end{itemize}
+
+We use the same on/off network model for transmission expansion planning (TEP) and optimal transmission switching (OTS). Let $\mathcal L^f$ be lines that must remain in service and $\mathcal L^v$ be lines whose status is decided. In TEP, $\mathcal L^f=\mathcal L^e$ and $\mathcal L^v=\mathcal L^c$; $z_l=1$ means build candidate $l$. In OTS, $\mathcal L^f$ contains nonswitchable existing lines and $\mathcal L^v$ contains switchable existing lines; $z_l=1$ means retain line $l$. Thus the network constraints do not change between tasks. The OTS objective omits construction cost. We use the DC approximation for the formulation below and give the AC replacement afterward.
+
+\textbf{Sets and Indices:}
+
+
+\begin{align*}
+    \mathcal{N}   &\quad \text{Set of buses, indexed by } n \\
+    \mathcal{G}   &\quad \text{Set of generators, indexed by } g \\
+    \mathcal{L}^f &\quad \text{Fixed, energized lines, indexed by } l \\
+    \mathcal{L}^v &\quad \text{Lines with variable status, indexed by } l \\
+    \mathcal{G}(n)&\quad \text{Generators at bus } n \\
+    \delta^+(n),\delta^-(n)&\quad \text{Lines directed out of/into bus } n
+\end{align*}
+
+\textbf{Parameters}
+\begin{align*}
+    d_n           &\quad \text{Load demand at bus } n \quad [\text{MW}]\\
+    \bar{g}_g     &\quad \text{Maximum output of generator } g \quad [\text{MW}]\\
+    b_l           &\quad \text{DC flow coefficient on a consistent power base } [\text{MW/rad}]\\
+    \bar{f}_l     &\quad \text{Thermal limit of line } l \quad [\text{MW}]\\
+    c_l           &\quad \text{Geographic corridor cost score of line } l \text{ (TEP only)}\\
+    M_l           &\quad \text{Flow-equation relaxation for variable line } l\\
+    \alpha_{shed} &\quad \text{Trade-off parameter in }[0,1]
+\end{align*}
+
+\textbf{Decision Variables}
+\begin{align*}
+    g_g           &\quad \text{Active power output of generator } g \quad [\text{MW}]\\
+    f_l           &\quad \text{Active power flow on line } l \quad [\text{MW}]\\
+    \theta_n      &\quad \text{Voltage phase angle at bus } n \quad [\text{rad}]\\
+    s_n           &\quad \text{Load shedding at bus } n \quad [\text{MW}]\\
+    z_l           &\quad \text{On/off decision for variable line } l \quad \in \{0,1\}
+\end{align*}
+
+\textbf{Formulation}
+
+\begin{subequations}\label{eq:unified_dc}
+\begin{align}
+\min_{g,\, f,\, \theta,\, s,\, z} \quad
+  & \alpha_{shed}\sum_{n \in \mathcal{N}} s_n
+    + (1-\alpha_{shed})\sum_{l \in \mathcal{L}^v} c_l z_l \label{eq:unified_objective}\\
+\textrm{s.t.} \quad
+  & \sum_{g \in \mathcal{G}(n)} g_g - d_n + s_n
+    - \sum_{l \in \delta^+(n)} f_l+\sum_{l \in \delta^-(n)} f_l = 0,
+    &\forall n \in \mathcal{N}  \\
+  & f_l = b_l(\theta_i - \theta_j),
+    & \forall l=(i,j) \in \mathcal{L}^f \\
+  & -M_l(1-z_l) \leq f_l - b_l(\theta_i - \theta_j)
+    \leq M_l(1-z_l),
+    & \forall l=(i,j) \in \mathcal{L}^v \\
+  & -\bar{f}_l \leq f_l \leq \bar{f}_l,
+    & \forall l \in \mathcal{L}^f \\
+  & -\bar{f}_l z_l \leq f_l \leq \bar{f}_l z_l,
+    & \forall l \in \mathcal{L}^v \\
+  & 0 \leq g_g \leq \bar{g}_g,
+    & \forall g \in \mathcal{G} \\
+  & 0 \leq s_n \leq d_n,
+    & \forall n \in \mathcal{N} \\
+  & -\pi\leq\theta_n\leq\pi, &\forall n\in\mathcal N\\
+  & -\frac{\pi}{6} \leq \theta_i - \theta_j \leq \frac{\pi}{6},
+    & \forall l=(i,j) \in \mathcal{L}^f \\
+  & -\frac{\pi}{6}-2\pi(1-z_l) \leq \theta_i - \theta_j
+    \leq \frac{\pi}{6}+2\pi(1-z_l),
+    & \forall l=(i,j) \in \mathcal{L}^v \\
+  & z_l \in \{0,1\}, & \forall l \in \mathcal{L}^v \\
+  & \theta_{\mathrm{ref}} = 0 \label{eq:ref_bus}
+\end{align}
+\end{subequations}
+
+We select the reference bus in \eqref{eq:ref_bus} as the bus of the generator with the largest capacity, using the smallest bus index to split ties. The bound on $\theta_n$ permits the valid choice $M_l=2\pi|b_l|$ when an open line has $f_l=0$. The $\pi/6$ angle limit applies only to energized lines. If switching creates islands, one reference angle per energized component can be fixed without changing the flows.
+
+For TEP, single actions are scored with the raw weighted sum in \eqref{eq:unified_objective}: load shedding is in MW and $c_l$ is a geographic cost score, with no additional normalization of either term. Consequently, the effect of $\alpha_{shed}$ depends on the numerical scale of the cost scores; it is not a dimensionless economic exchange rate. Demand scaling, when used to construct a stressed subgraph, changes $d_n$ before optimization and does not rescale the objective terms. In OTS we set $\alpha_{shed}=1$ and omit the cost term. Several actions can tie for the best value; the labeling rule below marks all of them as positive.
+
+\paragraph{AC OPF replacement.}
+For the AC variant, replace DC active-power flows and angle relations with complex bus voltages $V_n$, generator outputs $P_g+\mathrm j Q_g$, and directed complex line powers $S_{ij}$. For series admittance $y_{ij}$ and total line-charging susceptance $b^c_{ij}$, the branch $\pi$ model used by our AC solver is summarized by
+\begin{subequations}\label{eq:ac_replacement}
+\begin{align}
+\sum_{g\in\mathcal G(n)}(P_g+\mathrm jQ_g)
+ -(d_n-s_n)-\mathrm j(q_n-r_n)
+ &= \sum_{j:\{n,j\}\in\mathcal L^f\cup\mathcal L^v}S_{nj}, &&\forall n\in\mathcal N,\\
+S_{ij}&=V_i\bigl[(y_{ij}+\mathrm j b^c_{ij}/2)V_i-y_{ij}V_j\bigr]^*,
+ && l=(i,j)\text{ energized},\\
+S_{ij}=S_{ji}&=0,&& l=(i,j)\text{ open},\\
+|S_{ij}|,|S_{ji}|&\leq\bar S_l,&& l=(i,j)\text{ energized},\\
+\underline V_n\leq |V_n|&\leq\bar V_n,\quad
+\underline Q_g\leq Q_g\leq\bar Q_g,
+ &&\forall n,g.
+\end{align}
+\end{subequations}
+Here $q_n$ is reactive demand. The AC solver uses $r_n=(q_n/d_n)s_n$ at buses with $d_n>0$. At zero-demand buses it allows $0\leq r_n\leq10$ MVAr as a penalized reactive-balance slack. It retains $0\leq P_g\leq\bar g_g$, generator reactive limits, voltage bounds, and apparent-power limits at both branch ends. The reverse flow $S_{ji}$ has the corresponding reverse expression. Transformer records enter as series impedances and ratings with zero line charging; off-nominal tap ratios, phase shifts, magnetizing branches, branch-end shunts, and switched bus shunts are not represented. Thus line charging is modeled, but the full transformer and shunt models in the RAW file are not.
+
+In the AC data pipeline, we enumerate fixed topologies (the baseline and one added or opened line at a time) and solve each with the exact nonconvex AC branch equations. Each fixed-topology solve minimizes $\sum_n s_n+10^3\sum_n r_n$; geographic cost and $\alpha_{shed}$ are applied afterward when scoring TEP alternatives. This is a restricted, single-line topology search, not a joint mixed-integer AC solve over arbitrary line combinations. The AC equations above describe each topology; the on/off status selects which lines enter it.
+
+
+
+The input graph describes the network before optimization: existing lines remain input edges in OTS. The decoder scores only the action lines and receives no optimized statuses or post-solution flows.
+
+\subsection*{Models}
+
+     AC-OTS, AC-TEP, DC-OTS, and DC-TEP were the ground truths. The models aiming to replicate their mixed integer decisions in lesser time were logistic regression, gradient-boosted trees, an edge-aware GATv2 attention network, and a two-way node--edge GraphSAGE-style network.
+\begin{itemize}
+
+     \item \textbf{Search design:} Separate random searches were conducted for each task and model family, with TEP tuning performed at $\alpha_{shed}=0.9$. Each task used 40 configurations per tabular family and 30 per GNN family; the selected configurations were subsequently fixed across training-size, data-fraction, and penalty-weight comparisons.
+
+    \item \textbf{Feature representations:} Tabular models combined each action's edge features with the node features of its two endpoints, comparing the original feature values with within-graph feature ranks. Logistic regression additionally explored pairwise interaction products among the eight input features with the highest training-set variance.
+
+    \item \textbf{Logistic regression search:} Tuning varied the inverse regularization strength over $10^{-3}$--$10^{2}$, compared $\ell_1$, $\ell_2$, and elastic-net penalties, and considered balanced versus unweighted classes. Elastic-net mixing ratios ranged from 0.1 to 0.9.
+
+    \item \textbf{Boosting search:} Candidates included histogram gradient boosting, LightGBM classification and ranking, and XGBoost ranking with pairwise or NDCG objectives. Tuning varied learning rate, tree depth, leaf count, minimum leaf size, $\ell_2$ regularization, and class weighting.
+
+    \item \textbf{GNN architecture search:} Both GNN families explored 1--4 message-passing layers, hidden dimensions of 32, 64, 96, or 128, dropout rates of 0--0.4, and dot-product versus multilayer-perceptron decoders. The attention network additionally explored 2, 4, or 8 heads and attention dropout rates of 0--0.3.
+
+    \item \textbf{GNN training search:} Training compared binary cross-entropy, focal, and listwise losses, with learning rates sampled logarithmically over $10^{-3}$--$10^{-2}$ and weight decay over $10^{-6}$--$10^{-3}$. Batch size was fixed at 16 graphs, with a search-time cap of 40 epochs and early-stopping patience of five epochs.
+
+    \item \textbf{Configuration selection:} Searches used five-fold cross-validation within the training pool, grouping graphs by bus set. Configurations were shortlisted by mean per-graph average precision on improvable graphs, and the best three per task and family were compared by the fraction of achievable objective improvement recovered through top-three screening. One configuration per task and family was frozen before held-out test evaluation.
+    \item \textbf{Cross-validation:} four grid-area folds and three seeds, giving 912 fits each for AC and DC (for DC, 852 completed and 60 were skipped). The held-out area also drives GNN early stopping, so cross-validation scores are optimistic. One AC-TEP boosting variant instead stopped on a random split.
+    \item \textbf{Settings:} training size limits of 32, 48 (main setting), and 96 buses; at 48 buses, data fractions of 100, 70, 50, 25, 12, and 6\%, and TEP models at the other $\alpha_{shed}$ values.
+    \item \textbf{Final models:} 380 each for AC and DC (19 task--setting combinations $\times$ 4 families $\times$ 5 seeds), refit on each setting's full training pool.
+\end{itemize}
+
+\subsection*{Graph Neural Network}
+Our literature research has shown that GAT and GraphSAGE models perform well on power grids, consistently leading to the lowest RMS values for power flow predictions across different research. Especially GraphSAGE was demonstrated to show high capability of generalization. Across pure link prediction papers, GraphSAGE ranks high in regard to AUC scores compared to other GNN architectures. Thus, we choose GraphSAGE as the baseline and compare it to other models.
+
+For each model layer of GraphSAGE, all neighbors defined by the edges are aggregated by an aggregation function and then embedded by a nonlinear encoder. Additionally, we add message passing such that the edge attributes, i.e., the physical line properties, are included in the aggregation.
+% The implementation comprises a customized $TransformerConv$ (TC) model (see Table \ref{tab:model_architecture}) as described on the PyTorch website \cite{}. The decoder consists of a multi layer perceptron (MLP) to capture the complex relations between node embeddings and labeled candidate edges.
+% The loss function calculates the binary cross entropy with logits after scaling the weight of positive samples to 10 times its representation in the dataset to increase the number of true positives in the results.
+Between each layer, we add a dropout to avoid overfitting on small graphs in the data set.
+
+% \begin{table}[]
+%     \centering
+%     \begin{tabular}{l||c|c|c}
+%          \textbf{Layer} & \textbf{In channels} & \textbf{Out channels} & \textbf{Dropout rate [\%]} \\
+%          \hline
+%          \hline
+%          \textbf{Encoder} & & & \\
+%          TC ('max' aggregation) & 17 & 96 & - \\
+%          ReLU & & &\\
+%          Dropout & & & 25\\
+%          TC ('mean' aggregation) & 96 & 64 & - \\
+%          ReLU & & &\\
+%          Dropout & & & 25\\
+%          TC ('sum' aggregation) & 64 & 24 & - \\
+         
+%          \hline
+%          \textbf{Decoder} & & & \\
+%          Linear & 48 & 64 & - \\
+%          ReLU & & &\\
+%          Dropout & & & 20\\
+%          Linear & 64 & 64 & - \\
+%          ReLU & & &\\
+%          Dropout & & & 20\\
+%          Linear & 64 & 1 & - \\
+%     \end{tabular}
+%     \caption{Model architecture with TransformerConv layers for node embeddings with message passing and decoder as a sequential MLP.}
+%     \label{tab:model_architecture}
+% \end{table}
+
+\subsection*{DC heuristics}
+Several heuristics rank actions using one DC optimal-power-flow solve of the unchanged grid. This provides bus voltage angles, line flows, and sensitivity information without solving each candidate action. This is much faster than the mixed integer and branch-and-bound required for even linear DC TEP or DC OTS.
+\begin{itemize}
+
+    \item \textbf{Angle difference:} Rank actions by the absolute voltage-angle difference between their buses, largest first. For TEP, this favors connecting buses with a large angle separation.
+
+    \item \textbf{Price difference (TEP):} Rank candidate additions by the absolute difference between endpoint marginal values, where a marginal value measures the additional load shedding caused by an extra unit of demand. Larger differences indicate locations where an added connection may relieve a bottleneck.
+
+    \item \textbf{Signed switching score (OTS):} Rank existing connections by signed power flow multiplied by the difference in endpoint marginal values, summed over parallel lines. Higher scores favor opening connections carrying power from the higher-value endpoint toward the lower-value endpoint.
+
+    \item \textbf{Loading and utilization (OTS):} Rank connections by either absolute flow divided by capacity or absolute angle difference divided by its allowed limit, largest first. 
+
+    \item \textbf{Constraint sensitivity (OTS):} Rank connections by the sensitivity of total load shedding to relaxing their line limits, scaled by the corresponding limit. 
+
+    \item \textbf{Cost-adjusted scores (TEP):} Evaluate additional versions of the angle- and price-difference heuristics that divide their scores by construction cost. 
+
+\end{itemize}

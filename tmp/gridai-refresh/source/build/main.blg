@@ -1,0 +1,52 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: cas-model2-names.bst
+Database file #1: references.bib
+Warning--I didn't find a database entry for ""
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Warning--empty booktitle in gong_exploiting_2019
+Warning--empty pages in hamilton_inductive_2017
+Warning--empty journal in uzoukwu_using_2010
+You've used 39 entries,
+            2990 wiz_defined-function locations,
+            1023 strings with 18520 characters,
+and the built_in function-call counts, 29133 in all, are:
+= -- 2332
+> -- 1318
+< -- 23
++ -- 516
+- -- 465
+* -- 3419
+:= -- 4248
+add.period$ -- 140
+call.type$ -- 39
+change.case$ -- 356
+chr.to.int$ -- 39
+cite$ -- 42
+duplicate$ -- 2037
+empty$ -- 1909
+format.name$ -- 614
+if$ -- 5412
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 409
+newline$ -- 233
+num.names$ -- 156
+pop$ -- 657
+preamble$ -- 1
+purify$ -- 311
+quote$ -- 0
+skip$ -- 601
+stack$ -- 0
+substring$ -- 1099
+swap$ -- 1588
+text.length$ -- 5
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 351
+warning$ -- 3
+while$ -- 167
+width$ -- 0
+write$ -- 641
+(There were 4 warnings)

@@ -1,0 +1,686 @@
+Highlights
+Exploring Power Transmission Link Prediction with GNNs for Congested Electric Grids
+Sven Neubauer, David J Florez Rodriguez
+
+
+   • Applying the GIS-based siting approach on the large scale of the state of Texas and integrating the socioeconomic
+     costs into an OPF model for TEP.
+
+   • Analyzing the performance of different GNN approaches on both DC OPF and AC OPF results for minimizing
+     load shedding and minimizing socio-economic costs at the same time.
+   • Interpreting TEP and OTS as link prediction tasks with the help of GNNs across various heterogeneous grids
+     for enhanced generalization.
+Exploring Power Transmission Link Prediction with GNNs for
+Congested Electric Grids⋆
+Sven Neubauera,∗,1 , David J Florez Rodriguezb,2
+a, , , , ,
+b, , , , ,
+
+
+
+ARTICLE INFO                                     ABSTRACT
+Keywords:                                        We explore graph neural networks’ capacity to emulate the mixed integer problems of transmis-
+                                                 sion expansion and optimal line switching. We explore computational improvements to near-
+                                                 optimal discrete decisions these problems that may allow efficient modeling of uncertain future
+                                                 scenarios. The training input data are connected subgraphs of the synthetic Texas 2000 bus
+                                                 system, and their ground truth solutions are previously computed optimal new-line or line-
+                                                 switching decisions selected to minimize a weighted combination of load-shedding and cost.
+                                                 Cost is only present in transmission expansion and depends on transmission length and the terrain
+                                                 types over which the corridor runs, simulating construction and citing difficulty. We find that
+                                                 combining DC heuristics with trained models delivers near optimal solutions to AC transmission
+                                                 expansion at a fraction of the computing time. We share our models and results as a benchmark
+                                                 for computationally efficient solutions to topology optimization in power flow, and we share our
+                                                 dataset of several thousand non-convex power flow solutions for general electric grid simulation
+                                                 research of any kind.
+
+
+
+
+1. Introduction
+     The United States (US) Department of Energy, alongside several national laboratories, highlights the need for
+more transmission capacity NREL and DOE (2023),Millstein, Wiser, Mills, Bolinger, Seel and Jeong (2021), Brown
+and Botterud (2021). Similar needs are present across the world in wealthy countries and nations seeking more
+widespread and stable electrification. In the US diminishing grid investments over previous decades, increased grid
+stress from spiking demand growth and unprecedented extreme weather motivate optimally advancing or reconfiguring
+our electric network. However, there are intersecting jurisdictions with regulatory barriers and misaligned incentives
+for investment (CITE). Despite the infrastructural need, costs allocations and public opposition regularly delay projects
+Reed, Dworkin, Vaishnav and Morgan (2020), Hess, McKane and Pietzryk (2022), Baranoff and Norris (2024). Thus we
+work on computationally efficient models that recognize the grid’s electrical dynamics and the human and geographic
+constraints guiding its expansion.
+     Traditionally, there are optimal power flow (OPF) methods to solve the transmission expansion question of where
+to add a line to reduce load-shedding or costs, in the grid Boffino, Conejo, Sioshansi and Oggioni (2019), Hedman,
+Ferris, O’Neill, Fisher and Oren (2010), Shengfei Yin and Jianhui Wang (2022), Li, Conejo, Liu, Omell, Siirola
+and Grossmann (2022), Luburić, Pandžić and Carrión (2020). Traditional optimization models before the advent of
+Artificial Intelligence (AI) in the last decade often modeled AC OPF or its linearized sibling, DC OPF. There are
+strong comprehensive reviews of such methods, Meisam Mahdavi, Carlos Sabillon Antunez, Majid Ajalli and Ruben
+Romero (2019), and comparison of AC and DC OPF, which are just two approaches out of infinite formulations and
+relaxations of electric grid power flow Wang and Chiang (2021). Now, neural networks, genetic evolution models, and
+even quantum computing framework have been used to tackle AC OPF transmission expansion (which is originally
+a tricky, mixed integer, non-convex optimization) Jizhe Dong, Jianshe Cao, Yu Lu, Yuexin Zhang and Jiulong Li
+(2025), Hamann, Gjorgiev, Brunschwiler, Martins, Puech, Varbella, Weiss, Bernabe-Moreno, Massé, Choi, Foster,
+      ⋆
+
+      ∗ Corresponding author
+
+             (S. Neubauer); (D.J.F. Rodriguez)
+             (S. Neubauer); (D.J.F. Rodriguez)
+          ORCID (s): 0009-0008-7084-0052 (S. Neubauer); 0009-0007-7270-839X (D.J.F. Rodriguez)
+      1
+
+
+
+
+: Preprint submitted to Elsevier                                                                                                  Page 1 of 12
+Hodge, Jain, Kim, Mai, Mirallès, Montigny, Ramos-Leaños, Suprême, Xie, Youssef, Zinflou, Belyi, Bessa, Bhattarai,
+Schmude and Sobolevsky (2024)|, Gomes and Saraiva (2016), Morstyn and Wang (2024).
+     Graph Neural networks (GNN), as their deep counterparts, have enjoyed recent popularity in machine learning
+literature (Gong and Cheng (2019), Hamilton, Ying and Leskovec (2017)). GNNs have been applied to power systems
+for fault-scenario applications, time-series prediction, power-flow prediction, transient-instability simulation, data
+generation, and topology optimization (Cambier van Nooten, van de Poll, Füllhase, Heres, Heskes and Shapovalova
+(2025), Suri and Mangal (2025), Varbella, Amara, Gjorgiev, El-Assady and Sansavini (2024), Dolatyabi and Khodayar
+(2025)). The advances in power flow modeling are especially helpful due to the significant reduction in system
+evaluation time once the network has been trained. Zhang et al. compare various neural network types for solving
+the OPF problem and find physics-informed GNNs to outperform classical models such as Deep Neural Networks
+(DNNs) Zhang, Lu, Ding and Zhang (2024). Ma, Ghamizi, Bojchevski, Zhang and Cao (2026) use node sampling and
+aggregation (GraphSAGE) and Graph Attention (GAT) models to evaluate OPF and N-1 on five benchmark networks
+ranging from 9 to 13,659 buses. Their results continuously show GAT networks to have the mean squared error (MSE)
+and constraint violation rates. GAT networks appear promising in the OPF model by Talebi and Zhou (2025) when
+training different operating conditions of a medium-sized power grid. However, GraphSAGE outperforms this model
+on large graphs, indicating higher capabilities of generalization.
+     The high accuracy of OPF modeling with GNNs can be exploited for optimal transmission line switching (OTS)
+(Dolatyabi and Khodayar (2025)). Pham and Li (2024) describe an accelerated line selection process for various loading
+conditions in the IEEE 73-bus system using GNNs. A similar approach for ACOTS is taken by Graulich, Münster,
+Bramstoft and Ghaddar (2026), who apply a GNN to efficiently test and evaluate feasibility of candidate network
+topographies. Their model is based on a Chebyshev network architecture, a type of GNN that is suited especially well
+for capturing nonlinear relationships within a graph. Notice that both Pham and Li (2024) and Graulich et al. (2026)
+have not yet been published in a peer-reviewed journal at the time of this writing.
+     TEP can also be tackled by finding all possible candidate network configurations as the large number of
+combinations can be solved efficiently with neural networks. Xia and Birchfield (2026) train a GNN model to solve
+the TEP problem on the basis of the 37-bus synthetic grid from the Texas A&M Electric Grid Dataset Repository. The
+network layers within the GNN are modified such that a weight matrix is applied to the edge features of the grid and
+a projection of the node features is added afterwards. Finally, a greedy algorithm chooses the suggested line out of all
+candidates.
+     Instead of predicting optimal power flow, which has been demonstrated to be effectively solved by GNNs, we pursuit
+a link prediction approach for TEP and OTS. With this approach, we aim to explore the generalization capabilities of
+the neural network. Link prediction has been successfully applied to protein structures by removing all node features
+and including an adjacency matrix in the GNN network layers instead. This topology aware GNN by Liang and Zhang
+(2026) shows exceptional capabilities of using information between distant nodes. Cai, Li, Wang and Ji (2022) train a
+model on line graphs to turn the link prediction task of the original network into a node classification task of the related
+line graph. This approach outperforms node embedding algorithms on all analyzed datasets that range from citation
+graphs to power grids. They reach an area under curve (AUC) score of 82% for power grids, the lowest among all other
+datasets. Simultaneously, power grids show the lowest average node degree out of all tested graphs, illustrating the
+need for feeding more information to the GNN such as physical properties of the nodes and edges.
+     Finally, the solution of our TEP model is not solely based on power flow, but also on actual siting and construction
+hurdles. These non-electrical factors in expansion planning can be as important as the electrical ones Thiam and
+DeMarco (2016). Jewell, Grossardt, Bailey and Gill (2009) elicit and quantify community values to create a heatmap
+of public acceptance scores overlaid on a map. Only after potential corridors with high public acceptance have
+been identified is the actual routing performed using geographical information system (GIS) data to develop realistic
+engineering solutions. The GIS-based approach for automatic routing has been reported in combination with a least
+cost algorithm by Uzoukwu (2010). Zipf, Kumar, Scharf, Zöphel, Dierstein and Möst (2019) quantify socioeconomic
+factors on a rasterized map by categorizing data into an acceptance, an environment, and an infrastructure dimension.
+In the second step, recent line expansion projects are analyzed on their weighting of these three dimensions. Vega and
+Sarmiento (1996) and Bosisio, Berizzi, Amaldi, Bovo, Morotti, Greco and Iannarelli (2021) break down the expansion
+planning into a two-step process of gathering GIS data and running an optimization algorithm thereafter.
+     We contribute to the existing literature by:
+
+
+
+
+: Preprint submitted to Elsevier                                                                              Page 2 of 12
+    • Applying the GIS-based siting approach on the large scale of the state of Texas and integrating the socioeconomic
+      costs into an OPF model for TEP.
+    • Analyzing the performance of different GNN approaches on both DC OPF and AC OPF results for minimizing
+      load shedding and minimizing socio-economic costs at the same time.
+    • Interpreting TEP and OTS as link prediction tasks with the help of GNNs across various heterogeneous grids
+      for enhanced generalization.
+
+
+2. Methodology
+     We perform the link prediction task on subsets of the synthetic Texas 2k test grid from the Texas A&M test grid
+database 1 provided by Birchfield, Xu, Gegner, Shetye and Overbye (2017), Baek and Birchfield (2023). These are
+transmission expansion planning (TEP) and optimal line switching (OTS) tasks. The expansion is corridor aware and we
+determine corridor costs by using 100m resolution Open Street Map data of the Texas region under the ACTIVSg2000
+test grid. We sample thousands of subgraphs in the region and solve the TEP and OTS problems in DC powerflow and
+AC powerflow with a minimal shed power objective. The TEP cases have an additional obective element in the cost of
+a transmission corridor for a new line, and we explore various relative weights between shed power and corridor cost.
+These are the ground truth data on which we train various machine learning models. We also evaluate the performance
+of several DC heuristics on the AC TEP and OTS tasks and the performance of model suggestions filtered through said
+DC heuristics and vice versa.
+
+Geographical cost derivation
+    The geographical cost value of each candidate line represents the effort to build the line in the terrain. A candidate
+line in the Texas 2k grid is any pair of nodes with the same voltage, and an aerial distance between 10m and 600km.
+This way, we exclude transformers and unrealistically long AC connections in a conservative manner.
+
+    Geographic costs are obtained by rasterizing GIS data of Texas into squares, assigning each square a geographical
+score, and finding the minimum total score between two nodes analogously to Zipf et al. (2019). The cost of each
+cell, 𝑆𝑔𝑒𝑜 , thus is the weighted sum of the three dimensions; acceptance (𝐷𝑎𝑐𝑐 ), environment (𝐷𝑒𝑛𝑣 ), and infrastructure
+(𝐷𝑖𝑛𝑓 ) (1). Values in any dimension range from 0 to 10. Any data are available either in EPSG4326 or EPSG5070
+format. In the latter case, we transform the data into EPSG4326 using OpenGIS.
+
+               𝑤𝑎𝑐𝑐 𝐷𝑎𝑐𝑐 + 𝑤𝑒𝑛𝑣 𝐷𝑒𝑛𝑣 + 𝑤𝑖𝑛𝑓 𝐷𝑖𝑛𝑓
+      𝑆𝑔𝑒𝑜 =          ∑                                                                                               (1)
+                         𝑖∈[𝑎𝑐𝑐,𝑒𝑛𝑣,𝑖𝑛𝑓 ] |𝑤𝑖 |
+
+    Public acceptance of high voltage lines is low in highly urbanized areas and power lines crossing cities are
+uncommon. The NASA black marble dataset contains the luminescence of large areas at night and therefore indirectly
+reflects the population density.
+
+    The environmental dimension asserts higher geographical scores to raster squares with land that is less favorable
+for the construction of a power line. We obtain data on waterways in Texas from openstreetmap , on protected areas
+from the World Database on Protected Areas (WDPA) , and on land use from ?? . The first and second data are binary,
+so either 0 or 10. Table 1 shows the cost value by land type. We take the average of all three data masks as 𝐷𝑒𝑛𝑣 .
+
+    Data on existing infrastructure include motorways and trunks, railroads, and 345kV lines. We fetch all data from
+openstreetmap. Like before, 𝐷𝑖𝑛𝑓 is composed of the average value in these subcategories. Since the existence of
+infrastructure facilitates the construction of a new line, we assign a negative weight 𝑤𝑖𝑛𝑓 to this dimension. Our choice
+of weights is summarized in table 2. The path with the lowest cost leads to plausible results in this case.
+    We compute the lowest cost path using the A* algorithm that finds the trajectory between any two nodes . During
+the forward loop, any of the eight directions of movement are theoretically allowed. To avoid unrealistic corners, only
+the previous direction or an adjacent one is allowed within the forward loop. Therefore, the maximum turning angle
+    1 https://electricgrids.engr.tamu.edu/electric-grid-test-cases/
+
+
+
+: Preprint submitted to Elsevier                                                                             Page 3 of 12
+                                      Land type                         Cost value
+                                      Developed high intensity              2
+                                      Developed medium intensity            4
+                                      Developed low intensity               6
+                                      Developed open space                  7
+                                      Grassland/Herbaceous                  7
+                                      Pasture/Hay                           7
+                                      Cultivated Crops                      7
+                                      Decidiuous forest                     8
+                                      Evergreen forest                      8
+                                      Mixed forest                          8
+                                      Shrub/Scrub                           8
+                                      Barren land (rock/sand/clay)          9
+                                      Woody wetlands                        9
+                                      Emergent herbaceous wetlands          9
+                                      Open water                           10
+                                      Perennial ice/snow                   10
+Table 1
+Classification of land from the land use dataset and the according geographical weight assigned from a scale of 0 to 10.
+
+                                                   Parameter    Value
+                                                      𝑤𝑎𝑐𝑐        1
+                                                      𝑤𝑒𝑛𝑣        1
+                                                      𝑤𝑖𝑛𝑓       -2
+Table 2
+Weight parameter choices for equation 1
+
+
+is 45◦ . Additionally, the algorithm’s heuristic weighs the euclidean distance to the destination node with the weighted
+geographical score of the next square. That weight is a hyperparameter that we choose to be 3, because the algorithm
+finds mostly straight connections that adapt to the geographical cost for that case. Moreover, only nodes that have the
+same voltage level and an aerial distance of more than 10 m or less than 600 km are considered possible connections.
+
+Subgraph Sampling
+    • Region split: a 431-bus Houston and south-coast region is held out. Training graphs are drawn from the other
+      1,569 buses. The training and test graphs share no buses, existing lines, or candidate corridors.
+    • Sampler: a seeded random walk retains an adjacent bus with probability 0.95, followed by leaf patching, sizing
+      generation 20% above demand, and pass-through contraction. Each graph has at least four (no islanding) OTS
+      actions and one TEP action (geographic-cost candidate corridor).
+    • Testing: training and test subgraphs are disjoint. There is a mixed-test dataset which includes subgraphs with
+      buses in and outside of Houston. These subgraphs’s buses are between 10% and 80% test region buses. No
+      mixed-test subgraphs were used in training.
+
+Dataset creation
+    • Graph sizes: Generated subgraphs included AC networks with 40–158 buses and DC networks with 27–623
+      buses; model fitting used graphs with at most 96 buses, while testing included larger networks.
+    • Training data: We generated and solved subgraphs to train the models: 3,668 for AC OTS, 3,730 for AC TEP,
+      and 7,385 for each DC task.
+    • Test data: Across all evaluated sizes, the resolved AC datasets contained 1,477 test and 960 mixed-test graphs
+      for OTS, and 1,474 test and 957 mixed-test graphs for TEP at 𝛼shed = 0.9; each DC task contained 1,969 test
+      and 1,757 mixed-test graphs. With solutions for all TEP and OTS options for these, we then made data for the
+      other 𝛼shed values.
+
+: Preprint submitted to Elsevier                                                                            Page 4 of 12
+    • Unimprovable graphs: Among these test and mixed-test graphs, respectively, only 66 and 104 were improvable
+      for AC OTS, 248 and 131 for AC TEP, 206 and 327 for DC OTS, and 461 and 426 for DC TEP.
+    • Incomplete solves: Roughly an additional 8% of AC subgraphs were attempted but couldn’t be solved in time.
+    • Global certification: Of 933 audited AC baselines, 777 were numerically certified: 641 through global search
+      and 136 through SOC bounds, and 156 remained uncertified. Audits certified 54 OTS choices and 58 TEP
+      choices, leaving 9 and 5 open, respectively, with none overturned. This gives us confidence in the remaining
+      thousands of subgraphs solved with local AC OPF methods.
+    • Certificate scope: Baseline certificates establish the dispatch/load-shedding objective for a fixed topology, while
+      action-choice certificates concern the switching or expansion decision; baseline certification required a bound
+      within 0.001 MW or 0.01% of an admitted feasible value.
+    • Solution admission and labels: AC solutions passed an independent physics check, SOC bounds supported
+      action pruning, and failed solves remained unknown; positive actions improved on doing nothing by more than
+      0.01 and lay within 0.01 of the best action, using MW for OTS and score units for TEP.
+    • Generator sparsity and overuse : To add stress in grid conditions, generators that can run at 0 MWs in the
+      ACTIVSg2000 were left there and other generators’ maximum capacity were inflated ensure congestion limits
+      and shedding without generation infeasibility.These single snapshot solves are closest to ‘perfect-storm’ cases
+      with some generation out for maintenance inducing load shed in the grid.
+
+Unified TEP and OTS formulation
+    • One on/off line model covers both tasks: TEP decides whether to build a candidate line, and OTS whether to
+      keep an existing non-bridge line.
+    • OTS minimizes load shed. TEP scores 𝛼𝑠ℎ𝑒𝑑 ⋅shed +(1 − 𝛼𝑠ℎ𝑒𝑑 )⋅geographic cost.
+    • The formulation states the general problem. Our labels evaluate doing nothing and each single action; they do
+      not solve a joint multi-line integer program.
+    • DC labels come from fixed-topology LPs with a 𝜋∕6 angle limit on energized lines. AC labels come from
+      loop-consistent AC OPF with no explicit 𝜋∕6 limit.
+    • AC choices are the best found by local solvers and are not proven globally optimal.
+
+    We use the same on/off network model for transmission expansion planning (TEP) and optimal transmission
+switching (OTS). Let 𝑓 be lines that must remain in service and 𝑣 be lines whose status is decided. In TEP, 𝑓 = 𝑒
+and 𝑣 = 𝑐 ; 𝑧𝑙 = 1 means build candidate 𝑙. In OTS, 𝑓 contains nonswitchable existing lines and 𝑣 contains
+switchable existing lines; 𝑧𝑙 = 1 means retain line 𝑙. Thus the network constraints do not change between tasks. The
+OTS objective omits construction cost. We use the DC approximation for the formulation below and give the AC
+replacement afterward.
+    Sets and Indices:
+
+
+                         Set of buses, indexed by 𝑛
+                         Set of generators, indexed by 𝑔
+                    𝑓
+                          Fixed, energized lines, indexed by 𝑙
+                     𝑣
+                          Lines with variable status, indexed by 𝑙
+                 (𝑛)     Generators at bus 𝑛
+        +        −
+      𝛿 (𝑛), 𝛿 (𝑛)        Lines directed out of/into bus 𝑛
+
+    Parameters
+
+            𝑑𝑛   Load demand at bus 𝑛       [MW]
+
+: Preprint submitted to Elsevier                                                                            Page 5 of 12
+            𝑔̄𝑔      Maximum output of generator 𝑔                  [MW]
+            𝑏𝑙       DC flow coefficient on a consistent power base [MW/rad]
+            𝑓̄𝑙      Thermal limit of line 𝑙         [MW]
+            𝑐𝑙       Geographic corridor cost score of line 𝑙 (TEP only)
+         𝑀𝑙          Flow-equation relaxation for variable line 𝑙
+      𝛼𝑠ℎ𝑒𝑑          Trade-off parameter in [0, 1]
+
+    Decision Variables
+
+      𝑔𝑔      Active power output of generator 𝑔                    [MW]
+       𝑓𝑙     Active power flow on line 𝑙               [MW]
+       𝜃𝑛     Voltage phase angle at bus 𝑛               [rad]
+       𝑠𝑛     Load shedding at bus 𝑛 [MW]
+       𝑧𝑙     On/off decision for variable line 𝑙                  ∈ {0, 1}
+
+    Formulation
+
+                                  ∑                          ∑
+         min             𝛼𝑠ℎ𝑒𝑑         𝑠𝑛 + (1 − 𝛼𝑠ℎ𝑒𝑑 )           𝑐𝑙 𝑧𝑙                                                    (2a)
+      𝑔, 𝑓 , 𝜃, 𝑠, 𝑧
+                                 𝑛∈                        𝑙∈𝑣
+                          ∑                            ∑                  ∑
+                  s.t.            𝑔𝑔 − 𝑑 𝑛 + 𝑠 𝑛 −               𝑓𝑙 +               𝑓𝑙 = 0,          ∀𝑛 ∈                 (2b)
+                         𝑔∈(𝑛)                      𝑙∈𝛿 + (𝑛)          𝑙∈𝛿 − (𝑛)
+
+                         𝑓𝑙 = 𝑏𝑙 (𝜃𝑖 − 𝜃𝑗 ),                                                  ∀𝑙 = (𝑖, 𝑗) ∈ 𝑓              (2c)
+                         − 𝑀𝑙 (1 − 𝑧𝑙 ) ≤ 𝑓𝑙 − 𝑏𝑙 (𝜃𝑖 − 𝜃𝑗 ) ≤ 𝑀𝑙 (1 − 𝑧𝑙 ),                  ∀𝑙 = (𝑖, 𝑗) ∈    𝑣
+                                                                                                                           (2d)
+                         − 𝑓̄𝑙 ≤ 𝑓𝑙 ≤ 𝑓̄𝑙 ,                                                          ∀𝑙 ∈      𝑓
+                                                                                                                            (2e)
+                         − 𝑓̄𝑙 𝑧𝑙 ≤ 𝑓𝑙 ≤ 𝑓̄𝑙 𝑧𝑙 ,                                                     ∀𝑙 ∈     𝑣
+                                                                                                                            (2f)
+                         0 ≤ 𝑔𝑔 ≤ 𝑔̄𝑔 ,                                                                ∀𝑔 ∈               (2g)
+                         0 ≤ 𝑠𝑛 ≤ 𝑑𝑛 ,                                                               ∀𝑛 ∈                 (2h)
+                         − 𝜋 ≤ 𝜃𝑛 ≤ 𝜋,                                                               ∀𝑛 ∈                  (2i)
+                            𝜋           𝜋
+                         − ≤ 𝜃𝑖 − 𝜃𝑗 ≤ ,                                                      ∀𝑙 = (𝑖, 𝑗) ∈    𝑓
+                                                                                                                            (2j)
+                            6           6
+                            𝜋                       𝜋
+                         − − 2𝜋(1 − 𝑧𝑙 ) ≤ 𝜃𝑖 − 𝜃𝑗 ≤ + 2𝜋(1 − 𝑧𝑙 ),                           ∀𝑙 = (𝑖, 𝑗) ∈ 𝑣             (2k)
+                            6                       6
+                         𝑧𝑙 ∈ {0, 1},                                                                 ∀𝑙 ∈ 𝑣               (2l)
+                         𝜃ref = 0                                                                                          (2m)
+
+    We select the reference bus in (2m) as the bus of the generator with the largest capacity, using the smallest bus
+index to split ties. The bound on 𝜃𝑛 permits the valid choice 𝑀𝑙 = 2𝜋|𝑏𝑙 | when an open line has 𝑓𝑙 = 0. The 𝜋∕6 angle
+limit applies only to energized lines. If switching creates islands, one reference angle per energized component can be
+fixed without changing the flows.
+    For TEP, single actions are scored with the raw weighted sum in (2a): load shedding is in MW and 𝑐𝑙 is a geographic
+cost score, with no additional normalization of either term. Consequently, the effect of 𝛼𝑠ℎ𝑒𝑑 depends on the numerical
+scale of the cost scores; it is not a dimensionless economic exchange rate. Demand scaling, when used to construct a
+stressed subgraph, changes 𝑑𝑛 before optimization and does not rescale the objective terms. In OTS we set 𝛼𝑠ℎ𝑒𝑑 = 1
+and omit the cost term. Several actions can tie for the best value; the labeling rule below marks all of them as positive.
+
+AC OPF replacement. For the AC variant, replace DC active-power flows and angle relations with complex bus
+voltages 𝑉𝑛 , generator outputs 𝑃𝑔 + j𝑄𝑔 , and directed complex line powers 𝑆𝑖𝑗 . For series admittance 𝑦𝑖𝑗 and total
+
+
+: Preprint submitted to Elsevier                                                                                    Page 6 of 12
+line-charging susceptance 𝑏𝑐𝑖𝑗 , the branch 𝜋 model used by our AC solver is summarized by
+        ∑                                                       ∑
+             (𝑃𝑔 + j𝑄𝑔 ) − (𝑑𝑛 − 𝑠𝑛 ) − j(𝑞𝑛 − 𝑟𝑛 ) =                     𝑆𝑛𝑗 ,            ∀𝑛 ∈  ,                   (3a)
+      𝑔∈(𝑛)                                             𝑗∶{𝑛,𝑗}∈𝑓 ∪𝑣
+                                                        [                           ]∗
+                                                𝑆𝑖𝑗 = 𝑉𝑖 (𝑦𝑖𝑗 + j𝑏𝑐𝑖𝑗 ∕2)𝑉𝑖 − 𝑦𝑖𝑗 𝑉𝑗 ,     𝑙 = (𝑖, 𝑗) energized,     (3b)
+                                        𝑆𝑖𝑗 = 𝑆𝑗𝑖 = 0,                                     𝑙 = (𝑖, 𝑗) open,           (3c)
+                                       |𝑆𝑖𝑗 |, |𝑆𝑗𝑖 | ≤ 𝑆̄𝑙 ,                              𝑙 = (𝑖, 𝑗) energized,     (3d)
+                                       𝑉 𝑛 ≤ |𝑉𝑛 | ≤ 𝑉̄𝑛 ,      𝑄 ≤ 𝑄𝑔 ≤ 𝑄̄ 𝑔 ,            ∀𝑛, 𝑔.                     (3e)
+                                                                 𝑔
+
+Here 𝑞𝑛 is reactive demand. The AC solver uses 𝑟𝑛 = (𝑞𝑛 ∕𝑑𝑛 )𝑠𝑛 at buses with 𝑑𝑛 > 0. At zero-demand buses it allows
+0 ≤ 𝑟𝑛 ≤ 10 MVAr as a penalized reactive-balance slack. It retains 0 ≤ 𝑃𝑔 ≤ 𝑔̄𝑔 , generator reactive limits, voltage
+bounds, and apparent-power limits at both branch ends. The reverse flow 𝑆𝑗𝑖 has the corresponding reverse expression.
+Transformer records enter as series impedances and ratings with zero line charging; off-nominal tap ratios, phase shifts,
+magnetizing branches, branch-end shunts, and switched bus shunts are not represented. Thus line charging is modeled,
+but the full transformer and shunt models in the RAW file are not.
+    In the AC data pipeline, we enumerate fixed topologies (the baseline and one added or opened line at a time) and
+                                                                                                      ∑            ∑
+solve each with the exact nonconvex AC branch equations. Each fixed-topology solve minimizes 𝑛 𝑠𝑛 + 103 𝑛 𝑟𝑛 ;
+geographic cost and 𝛼𝑠ℎ𝑒𝑑 are applied afterward when scoring TEP alternatives. This is a restricted, single-line topology
+search, not a joint mixed-integer AC solve over arbitrary line combinations. The AC equations above describe each
+topology; the on/off status selects which lines enter it.
+    The input graph describes the network before optimization: existing lines remain input edges in OTS. The decoder
+scores only the action lines and receives no optimized statuses or post-solution flows.
+
+Models
+    AC-OTS, AC-TEP, DC-OTS, and DC-TEP were the ground truths. The models aiming to replicate their mixed
+integer decisions in lesser time were logistic regression, gradient-boosted trees, an edge-aware GATv2 attention
+network, and a two-way node–edge GraphSAGE-style network.
+    • Search design: Separate random searches were conducted for each task and model family, with TEP tuning
+      performed at 𝛼𝑠ℎ𝑒𝑑 = 0.9. Each task used 40 configurations per tabular family and 30 per GNN family;
+      the selected configurations were subsequently fixed across training-size, data-fraction, and penalty-weight
+      comparisons.
+
+    • Feature representations: Tabular models combined each action’s edge features with the node features of
+      its two endpoints, comparing the original feature values with within-graph feature ranks. Logistic regression
+      additionally explored pairwise interaction products among the eight input features with the highest training-set
+      variance.
+
+    • Logistic regression search: Tuning varied the inverse regularization strength over 10−3 –102 , compared 𝓁1 , 𝓁2 ,
+      and elastic-net penalties, and considered balanced versus unweighted classes. Elastic-net mixing ratios ranged
+      from 0.1 to 0.9.
+    • Boosting search: Candidates included histogram gradient boosting, LightGBM classification and ranking,
+      and XGBoost ranking with pairwise or NDCG objectives. Tuning varied learning rate, tree depth, leaf count,
+      minimum leaf size, 𝓁2 regularization, and class weighting.
+    • GNN architecture search: Both GNN families explored 1–4 message-passing layers, hidden dimensions of 32,
+      64, 96, or 128, dropout rates of 0–0.4, and dot-product versus multilayer-perceptron decoders. The attention
+      network additionally explored 2, 4, or 8 heads and attention dropout rates of 0–0.3.
+    • GNN training search: Training compared binary cross-entropy, focal, and listwise losses, with learning rates
+      sampled logarithmically over 10−3 –10−2 and weight decay over 10−6 –10−3 . Batch size was fixed at 16 graphs,
+      with a search-time cap of 40 epochs and early-stopping patience of five epochs.
+
+
+: Preprint submitted to Elsevier                                                                              Page 7 of 12
+    • Configuration selection: Searches used five-fold cross-validation within the training pool, grouping graphs by
+      bus set. Configurations were shortlisted by mean per-graph average precision on improvable graphs, and the best
+      three per task and family were compared by the fraction of achievable objective improvement recovered through
+      top-three screening. One configuration per task and family was frozen before held-out test evaluation.
+    • Cross-validation: four grid-area folds and three seeds, giving 912 fits each for AC and DC (for DC, 852
+      completed and 60 were skipped). The held-out area also drives GNN early stopping, so cross-validation scores
+      are optimistic. One AC-TEP boosting variant instead stopped on a random split.
+    • Settings: training size limits of 32, 48 (main setting), and 96 buses; at 48 buses, data fractions of 100, 70, 50,
+      25, 12, and 6%, and TEP models at the other 𝛼𝑠ℎ𝑒𝑑 values.
+    • Final models: 380 each for AC and DC (19 task–setting combinations × 4 families × 5 seeds), refit on each
+      setting’s full training pool.
+
+Graph Neural Network
+     Our literature research has shown that GAT and GraphSAGE models perform well on power grids, consistently
+leading to the lowest RMS values for power flow predictions across different research. Especially GraphSAGE was
+demonstrated to show high capability of generalization. Across pure link prediction papers, GraphSAGE ranks high in
+regard to AUC scores compared to other GNN architectures. Thus, we choose GraphSAGE as the baseline and compare
+it to other models.
+     For each model layer of GraphSAGE, all neighbors defined by the edges are aggregated by an aggregation function
+and then embedded by a nonlinear encoder. Additionally, we add message passing such that the edge attributes, i.e.,
+the physical line properties, are included in the aggregation. Between each layer, we add a dropout to avoid overfitting
+on small graphs in the data set.
+
+DC heuristics
+    Several heuristics rank actions using one DC optimal-power-flow solve of the unchanged grid. This provides bus
+voltage angles, line flows, and sensitivity information without solving each candidate action. This is much faster than
+the mixed integer and branch-and-bound required for even linear DC TEP or DC OTS.
+    • Angle difference: Rank actions by the absolute voltage-angle difference between their buses, largest first. For
+      TEP, this favors connecting buses with a large angle separation.
+    • Price difference (TEP): Rank candidate additions by the absolute difference between endpoint marginal values,
+      where a marginal value measures the additional load shedding caused by an extra unit of demand. Larger
+      differences indicate locations where an added connection may relieve a bottleneck.
+    • Signed switching score (OTS): Rank existing connections by signed power flow multiplied by the difference in
+      endpoint marginal values, summed over parallel lines. Higher scores favor opening connections carrying power
+      from the higher-value endpoint toward the lower-value endpoint.
+    • Loading and utilization (OTS): Rank connections by either absolute flow divided by capacity or absolute angle
+      difference divided by its allowed limit, largest first.
+    • Constraint sensitivity (OTS): Rank connections by the sensitivity of total load shedding to relaxing their line
+      limits, scaled by the corresponding limit.
+    • Cost-adjusted scores (TEP): Evaluate additional versions of the angle- and price-difference heuristics that
+      divide their scores by construction cost.
+
+
+3. Results
+    In most cases, AI does not match the performance of transmission expansion or optimal line switching in DC
+powerflow, DC heuristics for AC powerflow, or AC powerflow. The GAT model as a suggestion generator for DC
+heuristics often rivals and sometimes beats the performance of DC heuristics alone on AC TEP problems, offering a
+faster solution time for the quadratic mixed integer problem of line expansion.
+
+: Preprint submitted to Elsevier                                                                           Page 8 of 12
+Table 3
+Best recorded screening results on test data. TEP uses 𝛼 = 0.9. Methods and settings are selected separately on each test
+task.
+ Task      Test data    Selected model or combination                𝑁imp   Gain (%)   Random (%)   Best DC heuristic (%)   Shed prevented (MW)
+ DC OTS    Test         Logistic regression (≤ 96 buses)             206         43            37                     97                    25
+ DC OTS    Test         DC switching price → Two-way GraphSAGE       206         93            22                     93                    54
+                        (≤ 48 buses), 𝑀 = 10
+ DC OTS    Mixed-Test   Logistic regression (≤ 48 buses, 12% data)   327         54            28                     95                    40
+ DC OTS    Mixed-Test   DC switching price → Two-way GraphSAGE       327         90            20                     89                    66
+                        (≤ 48 buses), 𝑀 = 10
+ DC TEP    Test         Two-way GraphSAGE (≤ 48 buses)               461         65            27                     85                    82
+ DC TEP    Test         DC price difference/cost → Two-way Graph-    461         86            23                     82                   110
+                        SAGE (≤ 48 buses), 𝑀 = 40
+ DC TEP    Mixed-Test   Two-way GraphSAGE (≤ 32 buses)               426         45            25                     75                   110
+ DC TEP    Mixed-Test   DC price difference → Two-way GraphSAGE      426         82            19                     66                   180
+                        (≤ 48 buses), 𝑀 = 40
+ AC OTS    Test         GAT (≤ 48 buses, 50% data)                    66         69            35                     94                    13
+ AC OTS    Test         DC shed reduction → GAT (≤ 48 buses),         66         94            23                     89                    18
+                        𝑀 =5
+ AC OTS    Mixed-Test   Two-way GraphSAGE (≤ 48 buses)               104         74            40                     87                    11
+ AC OTS    Mixed-Test   DC shed reduction → Two-way GraphSAGE        104         89            27                     83                    13
+                        (≤ 48 buses), 𝑀 = 5
+ AC TEP    Test         GAT (≤ 96 buses)                             248         88            25                     85                    71
+ AC TEP    Test         DC net benefit → Two-way GraphSAGE (≤        248         95            19                     79                    76
+                        48 buses), 𝑀 = 5
+ AC TEP    Mixed-Test   GAT (≤ 96 buses)                             131         84            29                     82                    96
+ AC TEP    Mixed-Test   Two-way GraphSAGE (≤ 48 buses) → DC          131         97            25                     80                   110
+                        net benefit, 𝑀 = 40
+
+Each method pools the distinct top-three actions from five seeds and screens their suggestions with power flow solves. Gain is the
+ratio of summed achieved objective reduction to summed best-known objective reduction over improvable graphs (> 1 objective unit);
+for OTS this is MW, while TEP minimizes 0.9𝐿 + 0.1𝐶, where 𝐿 is MW shed and 𝐶 is geographic expansion cost. Random is the
+exact expected gain from uniformly drawing the same number of distinct actions on each graph. Best DC heuristic is the highest-gain
+heuristic based on one DC baseline LP, using the same number of screened actions as the selected method on each graph; exhaustive
+DC search is excluded. These comparisons are selected separately for each row. Shed prevented is the mean physical MW reduction
+per improvable graph under the selected objective, which is not the TEP objective reduction. AC optima are best-known feasible
+results. Unresolved graphs are excluded. Needed actions with failed solves receive no improvement. In combination strategies, 𝑀 is
+the number of candidates suggested from the first tool to the second. Combination settings were evaluated only for training graphs
+up to 48 buses using all training data. Percentages and shed prevented are rounded to two significant figures.
+
+
+
+4.
+CRediT authorship contribution statement
+    Sven Neubauer: Conceptualization of this study, GIS data pipeline, transmission corridor algorithms and costs,
+GNN + GAT literature review, subgraph sampling algorithm, writing. David J Florez Rodriguez: Conceptualization
+of this study, power flow pipeline, power flow literature review, logistic regression and gradient boost literature review,
+writing.
+
+
+References
+Baek, J., Birchfield, A.B., 2023. A Tuning Method for Exciters and Governors in Realistic Synthetic Grids with Dynamics. 2023 North
+   American Power Symposium (NAPS) , 1–6URL: https://ieeexplore.ieee.org/document/10318771/, doi:10.1109/NAPS58826.
+   2023.10318771. conference Name: 2023 North American Power Symposium (NAPS) ISBN: 9798350315097.
+Baranoff, O., Norris, Zachary, O.B., 2024.                   A closer look at the role of litigation and opposition in transmis-
+   sion projects undergoing federal permitting - Niskanen Center.                                URL: https://www.niskanencenter.org/
+   a-closer-look-at-the-role-of-litigation-and-opposition-in-transmission-projects-undergoing-federal-permitting/.
+Birchfield, A.B., Xu, T., Gegner, K.M., Shetye, K.S., Overbye, T.J., 2017. Grid Structural Characteristics as Validation Criteria for Synthetic
+   Networks. IEEE Transactions on Power Systems 32, 3258–3265. URL: https://ieeexplore.ieee.org/document/7725528, doi:10.
+   1109/TPWRS.2016.2616385.
+Boffino, L., Conejo, A.J., Sioshansi, R., Oggioni, G., 2019. A two-stage stochastic optimization planning framework to decarbonize deeply electric
+   power systems. Energy Economics 84, 104457. URL: https://www.sciencedirect.com/science/article/pii/S0140988319302385,
+   doi:10.1016/j.eneco.2019.07.017.
+
+
+
+: Preprint submitted to Elsevier                                                                                                 Page 9 of 12
+Table 4
+Recorded compute expenditure for training, data generation and global certification. Used CPU hours are summed across
+Slurm jobs and are not elapsed campaign wall time.
+
+                      Activity                                Physics                  Data                      Used CPU-h
+                      Cross-validation                        AC                       train                                 16
+                      Cross-validation                        DC                       train                                 39
+                      Final fits                              AC + DC                  train                                 14
+                      Training subtotal                                                                                      69
+                      Data generation                         AC + paired DC           all splits                           630
+                      Data generation                         DC only                  all splits                            43
+                      Additional action solves                AC                       all splits                           130
+                      Generation subtotal                                                                                   800
+                      Global certification                    AC                       all splits                         2300
+                      Model scoring and evaluation            AC + DC                  test + mixed test                       5
+                      Total recorded expenditure                                                                         3,180
+All splits denotes train, test and mixed test together. AC generation includes SOC bounds, physical AC solves and paired DC labels,
+whose CPU usage cannot be separated from these records. Additional action solves fill previously skipped AC outcomes. Data-
+generation costs include failed or timed-out work, including data not ultimately admitted for training or testing. Training includes
+912 AC and 852 DC completed cross-validation fits and 380 final fits. Used CPU-h is Slurm TotalCPU. Entries are rounded to two
+significant figures and whole hours.
+
+
+Bosisio, A., Berizzi, A., Amaldi, E., Bovo, C., Morotti, A., Greco, B., Iannarelli, G., 2021. A GIS-based approach for high-level distribution
+   networks expansion planning in normal and contingency operation considering reliability. Electric Power Systems Research 190, 106684. URL:
+   https://www.sciencedirect.com/science/article/pii/S0378779620304879, doi:10.1016/j.epsr.2020.106684.
+Brown, P.R., Botterud, A., 2021. The Value of Inter-Regional Coordination and Transmission in Decarbonizing the US Electricity System. Joule
+   5, 115–134. URL: https://www.cell.com/joule/abstract/S2542-4351(20)30557-2, doi:10.1016/j.joule.2020.11.013.
+Cai, L., Li, J., Wang, J., Ji, S., 2022. Line Graph Neural Networks for Link Prediction. IEEE transactions on pattern analysis and machine intelligence
+   44, 5103–5113. doi:10.1109/TPAMI.2021.3080635.
+Dolatyabi, P., Khodayar, M., 2025. Graph Neural Networks and Their Applications in Power Systems: A Review, in: 2025 IEEE International
+   Conference on Electro Information Technology (eIT), pp. 1–10. URL: https://ieeexplore.ieee.org/document/11103635, doi:10.
+   1109/eIT64391.2025.11103635. iSSN: 2154-0373.
+Gomes, P.V., Saraiva, J.T., 2016. Hybrid Discrete Evolutionary PSO for AC dynamic Transmission Expansion Planning, in: 2016 IEEE International
+   Energy Conference (ENERGYCON), pp. 1–6. URL: https://ieeexplore.ieee.org/document/7514130, doi:10.1109/ENERGYCON.
+   2016.7514130.
+Gong, L., Cheng, Q., 2019. Exploiting Edge Features for Graph Neural Networks, pp. 9211–9219. URL: https://openaccess.thecvf.com/
+   content_CVPR_2019/html/Gong_Exploiting_Edge_Features_for_Graph_Neural_Networks_CVPR_2019_paper.html.
+Graulich, T., Münster, M., Bramstoft, R., Ghaddar, B., 2026. Efficient Solutions for Optimal Transmission Switching using Graph Neural Networks.
+   URL: https://papers.ssrn.com/abstract=7571890, doi:10.2139/ssrn.7571890.
+Hamann, H.F., Gjorgiev, B., Brunschwiler, T., Martins, L.S.A., Puech, A., Varbella, A., Weiss, J., Bernabe-Moreno, J., Massé, A.B., Choi, S.L.,
+   Foster, I., Hodge, B.M., Jain, R., Kim, K., Mai, V., Mirallès, F., Montigny, M.D., Ramos-Leaños, O., Suprême, H., Xie, L., Youssef, E.N.S.,
+   Zinflou, A., Belyi, A., Bessa, R.J., Bhattarai, B.P., Schmude, J., Sobolevsky, S., 2024. Foundation models for the electric power grid. Joule 8,
+   3245–3258. URL: https://www.cell.com/joule/abstract/S2542-4351(24)00470-7, doi:10.1016/j.joule.2024.11.002.
+Hamilton, W., Ying, Z., Leskovec, J., 2017.                  Inductive Representation Learning on Large Graphs, in: Advances in Neural
+   Information Processing Systems, Curran Associates, Inc.                      URL: https://proceedings.neurips.cc/paper/2017/hash/
+   5dd9db5e033da9c6fb5ba83c7a7ebea9-Abstract.html.
+Hedman, K.W., Ferris, M.C., O’Neill, R.P., Fisher, E.B., Oren, S.S., 2010. Co-Optimization of Generation Unit Commitment and Transmission
+   Switching With N-1 Reliability. IEEE Transactions on Power Systems 25, 1052–1063. URL: https://ieeexplore.ieee.org/abstract/
+   document/5401077, doi:10.1109/TPWRS.2009.2037232.
+Hess, D.J., McKane, R.G., Pietzryk, C., 2022. End of the line: environmental justice, energy justice, and opposition to power lines. Environmental
+   Politics 31, 663–683. URL: https://doi.org/10.1080/09644016.2021.1952799, doi:10.1080/09644016.2021.1952799. _eprint:
+   https://doi.org/10.1080/09644016.2021.1952799.
+Jewell, W., Grossardt, T., Bailey, K., Gill, R.S., 2009. A New Method for Public Involvement in Electric Transmission-Line Routing. IEEE
+   Transactions on Power Delivery 24, 2240–2247. URL: https://ieeexplore.ieee.org/document/5235769, doi:10.1109/TPWRD.2009.
+   2027490.
+Jizhe Dong, Jianshe Cao, Yu Lu, Yuexin Zhang, Jiulong Li, 2025. Transmission expansion planning: A deep learning approach. Sustainable
+   Energy, Grids and Networks 41.                    URL: https://www.sciencedirect.com/science/article/pii/S2352467724003151?
+   casa_token=aJL9DcCnX6IAAAAA:f398ifcm-fmNlbmMDCIQi_taRwC9qRx51ovVxTZpBQmlzRTwoGdAPWejko-kEed05obRHI8,
+
+
+: Preprint submitted to Elsevier                                                                                                     Page 10 of 12
+Table 5
+Mean computational time to recommend a grid decision, in seconds. The full-problem benchmark uses MILP for DC and
+enumeration of all single-line actions for AC. Screening methods use the best-performing DC heuristics and model–heuristic
+combinations from Table 3.
+ Task         Buses       Full problem (DC MILP / AC enumeration)           Best DC heuristic + solves      Best heuristic + model + solves
+ DC OTS       < 32                                                0.0086                            0.13                                  0.15
+ DC OTS       32–63                                                0.013                           0.092                                  0.12
+ DC OTS       64–95                                                0.096                           0.090                                  0.11
+ DC OTS       96–𝑁max                                                 10                            0.14                                  0.16
+ DC TEP       < 32                                                 0.052                           0.042                                 0.067
+ DC TEP       32–63                                                0.046                           0.057                                 0.083
+ DC TEP       64–95                                                 0.12                           0.091                                  0.12
+ DC TEP       96–𝑁max                                                 38                            0.16                                  0.19
+ AC OTS       < 32                                                   8.7                             6.9                                   7.1
+ AC OTS       32–63                                                   46                              22                                    23
+ AC OTS       64–95                                                   69                              37                                    37
+ AC OTS       96–𝑁max                                                500                             120                                   120
+ AC TEP       < 32                                                    24                             6.7                                   6.9
+ AC TEP       32–63                                                   92                              17                                    18
+ AC TEP       64–95                                                  310                              39                                    40
+ AC TEP       96–𝑁max                                               1200                             110                                   110
+DC full-problem times are measured locally with Gurobi 12.0.3, one thread. DC MILPs permit multiple line changes, whereas AC
+enumeration and screening select one line action, so the decision spaces differ. 𝑁max = 601 for DC MILPs, 196 for DC screening
+estimates, and 159 for AC; values summarize the available coverage, not a common upper size limit. AC totals estimate one baseline
+plus all candidate solves, extrapolating solved-action runtimes to actions pruned during data generation; AC outcomes are best-known
+feasible solutions. Screening averages pool resolved test and mixed test graphs, including non-improvable graphs. Best DC heuristic
+means the best one-baseline-LP heuristic under the performance-table definition, at the same per-graph screening budget as the
+selected combination. The combination includes its own five-seed scoring, distinct screened actions and all required DC ranking
+LPs, sharing baseline work where possible. All solve and scoring work needed by these method definitions is included in the totals.
+Model scoring averages were below 50 ms per graph for five seeds, as low as approximately 1 ms for logistic regression (1.0–4.8 ms);
+gradient boosting took 1.6–35 ms, GAT 6.1–24 ms and two-way GraphSAGE 3.4–27 ms. Scoring includes amortized loading and
+prediction preparation. Raw graph/physics feature construction, heuristic sorting overhead and killed attempts lacking runtime records
+are untimed and excluded, so screening totals are estimates of recommendation time. Solves are serial; entries have two significant
+figures.
+
+
+   doi:https://doi.org/10.1016/j.segan.2024.101585.
+Li, C., Conejo, A.J., Liu, P., Omell, B.P., Siirola, J.D., Grossmann, I.E., 2022. Mixed-integer linear programming models and algorithms for
+   generation and transmission expansion planning of power systems. European Journal of Operational Research 297, 1071–1082. URL:
+   https://www.sciencedirect.com/science/article/pii/S0377221721005397, doi:10.1016/j.ejor.2021.06.024.
+Liang, M., Zhang, H., 2026. TAGNN: topology-aware graph neural network framework for link prediction. Scientific Reports 16, 17292. URL:
+   https://www.nature.com/articles/s41598-026-48184-0, doi:10.1038/s41598-026-48184-0.
+Luburić, Z., Pandžić, H., Carrión, M., 2020. Transmission Expansion Planning Model Considering Battery Energy Storage, TCSC and Lines
+   Using AC OPF. IEEE Access 8, 203429–203439. URL: https://ieeexplore.ieee.org/abstract/document/9250454, doi:10.1109/
+   ACCESS.2020.3036381.
+Ma, A., Ghamizi, S., Bojchevski, A., Zhang, P., Cao, J., 2026. SafePowerGraph: A safety-aware benchmarking framework for scalable graph neural
+   networks in power flow and optimal power flow. Energy and AI 25, 100819. URL: https://www.sciencedirect.com/science/article/
+   pii/S266654682600145X, doi:10.1016/j.egyai.2026.100819.
+Meisam Mahdavi, Carlos Sabillon Antunez, Majid Ajalli, Ruben Romero, 2019. Transmission Expansion Planning: Literature Review and
+   Classification. IEEE Systems Journal 13. doi:10.1109/JSYST.2018.2871793.
+Millstein, D., Wiser, R., Mills, A.D., Bolinger, M., Seel, J., Jeong, S., 2021. Solar and wind grid system value in the United States: The effect
+   of transmission congestion, generation profiles, and curtailment. Joule 5, 1749–1775. URL: https://www.cell.com/joule/abstract/
+   S2542-4351(21)00244-0, doi:10.1016/j.joule.2021.05.009.
+Morstyn, T., Wang, X., 2024. Opportunities for quantum computing within net-zero power system optimization. Joule 8, 1619–1640. URL:
+   https://www.cell.com/joule/abstract/S2542-4351(24)00155-7, doi:10.1016/j.joule.2024.03.020.
+Cambier van Nooten, C., van de Poll, T., Füllhase, S., Heres, J., Heskes, T., Shapovalova, Y., 2025. Graph neural networks for assessing the
+   reliability of the medium-voltage grid. Applied Energy 384, 125401. URL: https://www.sciencedirect.com/science/article/pii/
+   S030626192500131X, doi:10.1016/j.apenergy.2025.125401.
+NREL, DOE, 2023. National Transmission Needs Study. US Dept. of Energy URL: https://www.energy.gov/sites/default/files/
+   2023-12/National%20Transmission%20Needs%20Study%20-%20Final_2023.12.1.pdf.
+
+
+
+: Preprint submitted to Elsevier                                                                                                Page 11 of 12
+Pham, T., Li, X., 2024. Graph Neural Network-Accelerated Network-Reconfigured Optimal Power Flow. URL: http://arxiv.org/abs/2410.
+   17460, doi:10.48550/arXiv.2410.17460. arXiv:2410.17460 [eess.SY].
+Reed, L., Dworkin, M., Vaishnav, P., Morgan, M.G., 2020. Expanding Transmission Capacity: Examples of Regulatory Paths for Five Alternative
+   Strategies. The Electricity Journal 33, 106770. URL: https://www.sciencedirect.com/science/article/pii/S1040619020300622,
+   doi:10.1016/j.tej.2020.106770.
+Shengfei Yin, Jianhui Wang, 2022. Generation and Transmission Expansion Planning Towards a 100% Renewable Future. IEEE Transactions on
+   Power Systems 37. doi:10.1109/TPWRS.2020.3033487.
+Suri, D., Mangal, M., 2025. PowerGNN: A Topology-Aware Graph Neural Network for Electricity Grids. URL: http://arxiv.org/abs/2503.
+   22721, doi:10.48550/arXiv.2503.22721. arXiv:2503.22721 [cs].
+Talebi, S., Zhou, K., 2025. Graph Neural Networks for Efficient AC Power Flow Prediction in Power Grids. URL: http://arxiv.org/abs/
+   2502.05702, doi:10.48550/arXiv.2502.05702. arXiv:2502.05702 [eess.SY] version: 1.
+Thiam, F., DeMarco, C., 2016. Automated transmission expansion and routing incorporating electric and geographic criteria. IEEE PES Innovative
+   Smart Grid Technologies Conference URL: https://www.semanticscholar.org/me/library/folder/11542219.
+Uzoukwu, 2010. Using GIS to Detect Changes in Land Use Land Cover for Electrical Transmission Line Siting and Expansion Planning in Winona
+   County, Minnesota USA. 12.
+Varbella, A., Amara, K., Gjorgiev, B., El-Assady, M., Sansavini, G., 2024. PowerGraph: A power grid benchmark dataset for graph neural
+   networks. Advances in Neural Information Processing Systems 37, 110784–110804. URL: https://proceedings.neurips.cc/paper_
+   files/paper/2024/hash/c7caf017cbbca1f4b368ffdc7bb8f319-Abstract-Datasets_and_Benchmarks_Track.html.
+Vega, M., Sarmiento, H., 1996. Image processing application maps optimal transmission routes. IEEE Computer Applications in Power 9, 47–51.
+   URL: https://ieeexplore.ieee.org/document/491520, doi:10.1109/67.491520.
+Wang, Z.Y., Chiang, H.D., 2021. On the Feasibility of AC and DC Optimal Power Flow Models: Analytics and Comparison, in: 2021 IEEE
+   Power & Energy Society General Meeting (PESGM), pp. 1–5. URL: https://ieeexplore.ieee.org/abstract/document/9638005,
+   doi:10.1109/PESGM46819.2021.9638005.
+Xia, J., Birchfield, A., 2026. Preliminary Analysis of a Graph Neural Network Approach to Transmission Expansion Planning, in: 2026
+   IEEE Texas Power and Energy Conference (TPEC), pp. 1–6. URL: https://ieeexplore.ieee.org/abstract/document/11513212,
+   doi:10.1109/TPEC67884.2026.11513212.
+Zhang, H.F., Lu, X.L., Ding, X., Zhang, X.M., 2024. Physics-informed line graph neural network for power flow calculation. Chaos: An
+   Interdisciplinary Journal of Nonlinear Science 34, 113123. URL: https://doi.org/10.1063/5.0235301, doi:10.1063/5.0235301.
+Zipf, M., Kumar, S., Scharf, H., Zöphel, C., Dierstein, C., Möst, D., 2019. Multi-Criteria High Voltage Power Line Routing—An Open
+   Source GIS-Based Approach. ISPRS International Journal of Geo-Information 8. URL: https://www.mdpi.com/2220-9964/8/8/316,
+   doi:10.3390/ijgi8080316.
+
+
+
+
+: Preprint submitted to Elsevier                                                                                             Page 12 of 12
+

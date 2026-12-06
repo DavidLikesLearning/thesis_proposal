@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: proposal.aux
+The style file: plainnat.bst
+Database file #1: bibs/proposed-research.bib
+Warning--empty year in activsg70k2026
+You've used 24 entries,
+            2773 wiz_defined-function locations,
+            748 strings with 11918 characters,
+and the built_in function-call counts, 10815 in all, are:
+= -- 972
+> -- 693
+< -- 10
++ -- 239
+- -- 213
+* -- 879
+:= -- 1735
+add.period$ -- 110
+call.type$ -- 24
+change.case$ -- 145
+chr.to.int$ -- 22
+cite$ -- 49
+duplicate$ -- 425
+empty$ -- 827
+format.name$ -- 239
+if$ -- 2233
+int.to.chr$ -- 3
+int.to.str$ -- 1
+missing$ -- 10
+newline$ -- 166
+num.names$ -- 96
+pop$ -- 291
+preamble$ -- 1
+purify$ -- 119
+quote$ -- 0
+skip$ -- 340
+stack$ -- 0
+substring$ -- 219
+swap$ -- 28
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 264
+warning$ -- 1
+while$ -- 82
+width$ -- 0
+write$ -- 379
+(There was 1 warning)

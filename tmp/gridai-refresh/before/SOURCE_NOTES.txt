@@ -1,0 +1,64 @@
+DECEMBER 6, 2026 PROPOSAL REVISION
+
+Authoritative chapter: chapters/proposed-research.tex
+Bibliography: bibs/proposed-research.bib (24 entries, all cited)
+The proposed project is now Chapter 5, following the inserted grid-AI paper.
+Readable mirror: ../PROPOSAL.md (pandoc/citeproc from the LaTeX chapter)
+Review copy: proposed-research.pdf
+Integrated proposal: proposal.pdf
+
+Prior candidate framings were replaced by the agreed BAAJA/objectives/siting
+question. Previous chapter, timeline, and Markdown are preserved in
+ tmp/baaja-revision/.
+The historical proposal Word draft is unchanged; prepare_sources.py no longer
+regenerates this chapter or its timeline from that superseded draft.
+
+UPSTREAM GEOGRAPHIC WORK INSPECTED (READ ONLY)
+../Electrical-grid-expansion-using-AI/README.md
+../Electrical-grid-expansion-using-AI/grid_coords.py
+../Electrical-grid-expansion-using-AI/coordinate_audit_report.txt
+../Electrical-grid-expansion-using-AI/ideas/TEP-DC-AC-model-training-plan.md
+  especially sections 19.2, 19.3, and 19.7
+../Electrical-grid-expansion-using-AI/geo_costs_v2/compute_geo_costs.py
+../Electrical-grid-expansion-using-AI/geo_costs_v2/compute_geo_costs.log
+../Electrical-grid-expansion-using-AI/Create cost map Texas.ipynb
+../Electrical-grid-expansion-using-AI/newLineHeuristics.md
+Paths above are relative to the proposal repository root (not this latex folder).
+
+The rebuilt pathfinder and exact bus/substation joins exist. The production
+script explicitly retains a known georeferencing error in its protected-area
+raster. This revision does not repair that upstream raster or rerun expansion;
+repair and independent geographic checks are required proposed work. Geographic
+suitability units are not automatically construction dollars. The prior equal
+1/3 dimension weights were a reference scenario, not a preferred social value.
+
+SOURCE STATUS
+Legal citations distinguish the official Senate substitute, an enrolled-text
+reproduction, the signing notice, and the FERC orders. Official enrolled/public-
+law PDF retrieval was unavailable in the online check. No public-law number was
+inferred. The chapter includes a reconciliation gate before production legal
+claims. Order 1920-B now points to the full official order, not just an explainer.
+
+Recent preprints are labeled as preprints. The Frysztacki and Neumann entries
+use published journal DOIs; the Khanal entry uses its journal DOI. Metadata and
+abstracts for the core expansion papers were rechecked online. Claims requiring
+full-paper confirmation should be checked during implementation. The chapter
+makes no priority claim, speedup claim, completed full-year AC claim, or claim
+that a synthetic circuit is an actual buildable project.
+
+BUILD AND REVIEW
+Both the standalone chapter and integrated proposal were built with latexmk,
+pdfLaTeX, BibTeX and plainnat/natbib. Citation keys were checked against the .bib.
+Changed chapter/reference/timeline pages and the contents were rendered with
+Poppler and inspected. QA images/logs are under tmp/; these are not deliverables.
+
+GRID-AI PAPER INSERTION (DECEMBER 6, 2026)
+Chapter 4 embeds ../_Energy_and_AI__TEP_and_OTS_wit_AI/main.pdf verbatim as
+assets/grid-expansion-ai.pdf. The supplied PDF was compiled November 30 and
+has 11 pages; current upstream .tex files contain later edits. No upstream
+files were changed. Section starts were checked against extracted PDF text:
+Introduction p.2, Methodology p.4, Results p.9, References p.10. A preceding
+highlights page is retained. Source page counters are cropped only in the
+embedded display; the copied PDF remains byte-identical to the supplied PDF.
+The proposed project and timeline are Chapters 5 and 6. The introduction and
+chapter numbering/bookmarks are rebuilt from labels.

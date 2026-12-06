@@ -1,0 +1,102 @@
+DECEMBER 6, 2026 PROPOSAL REVISION
+
+Authoritative chapter: chapters/proposed-research.tex
+Bibliography: bibs/proposed-research.bib (26 entries; 24 cited in the current chapter)
+The proposed project is now Chapter 5, following the inserted grid-AI paper.
+Readable mirror: ../PROPOSAL.md (pandoc/citeproc from the LaTeX chapter)
+Review copy: proposed-research.pdf
+Integrated proposal: proposal.pdf
+
+Prior candidate framings were replaced by the agreed BAAJA/objectives/siting
+question. Previous chapter, timeline, and Markdown are preserved in
+ tmp/baaja-revision/.
+The historical proposal Word draft is unchanged; prepare_sources.py no longer
+regenerates this chapter or its timeline from that superseded draft.
+
+UPSTREAM GEOGRAPHIC WORK INSPECTED (READ ONLY)
+../Electrical-grid-expansion-using-AI/README.md
+../Electrical-grid-expansion-using-AI/grid_coords.py
+../Electrical-grid-expansion-using-AI/coordinate_audit_report.txt
+../Electrical-grid-expansion-using-AI/ideas/TEP-DC-AC-model-training-plan.md
+  especially sections 19.2, 19.3, and 19.7
+../Electrical-grid-expansion-using-AI/geo_costs_v2/compute_geo_costs.py
+../Electrical-grid-expansion-using-AI/geo_costs_v2/compute_geo_costs.log
+../Electrical-grid-expansion-using-AI/Create cost map Texas.ipynb
+../Electrical-grid-expansion-using-AI/newLineHeuristics.md
+Paths above are relative to the proposal repository root (not this latex folder).
+
+The rebuilt pathfinder and exact bus/substation joins exist. The production
+script explicitly retains a known georeferencing error in its protected-area
+raster. This revision does not repair that upstream raster or rerun expansion;
+repair and independent geographic checks are required proposed work. Geographic
+suitability units are not automatically construction dollars. The prior equal
+1/3 dimension weights were a reference scenario, not a preferred social value.
+
+SOURCE STATUS
+Legal citations distinguish the official Senate substitute, an enrolled-text
+reproduction, the signing notice, and the FERC orders. Official enrolled/public-
+law PDF retrieval was unavailable in the online check. No public-law number was
+inferred. The chapter includes a reconciliation gate before production legal
+claims. Order 1920-B now points to the full official order, not just an explainer.
+
+Recent preprints are labeled as preprints. The Frysztacki and Neumann entries
+use published journal DOIs; the Khanal entry uses its journal DOI. Metadata and
+abstracts for the core expansion papers were rechecked online. Claims requiring
+full-paper confirmation should be checked during implementation. The chapter
+makes no priority claim, speedup claim, completed full-year AC claim, or claim
+that a synthetic circuit is an actual buildable project.
+
+BUILD AND REVIEW
+Both the standalone chapter and integrated proposal were built with latexmk,
+pdfLaTeX, BibTeX and plainnat/natbib. Citation keys were checked against the .bib.
+Changed chapter/reference/timeline pages and the contents were rendered with
+Poppler and inspected. QA images/logs are under tmp/; these are not deliverables.
+
+GRID-AI PAPER REFRESH (DECEMBER 6, 2026)
+Chapter 4 embeds assets/grid-expansion-ai.pdf, freshly compiled with
+pdfLaTeX and BibTeX from the updated files in
+../_Energy_and_AI__TEP_and_OTS_wit_AI/. The upstream folder is unchanged.
+A local source snapshot and build are in tmp/gridai-refresh/source/;
+prior integration files and the old embedded PDF are in
+ tmp/gridai-refresh/before/.
+The updated paper has 13 pages (previously 11). Section starts remain:
+Introduction p.2, Methodology p.4, Results p.9, References p.10. Highlights
+and all three updated results tables are retained. Source page counters
+are cropped only in the embedded display. The proposed project and
+timeline remain Chapters 5 and 6.
+The source build resolves all citations and cross-references. Existing
+source warnings include empty front-matter anchors, overfull boxes, and
+three incomplete bibliography entries; no paper content was edited.
+The integrated proposal rebuilt successfully with no warnings (60 PDF
+pages). Its contents, chapter transitions, and all embedded chapter-4
+pages were rendered with Poppler and visually checked. The updated three
+results tables were verified in extracted proposal text. proposal.pdf
+and the root-level thesis-proposal-latex.zip were refreshed together.
+
+NORTHEASTERN STUDY REVISION (DECEMBER 6, 2026)
+The proposed study now starts in PJM and extends to NYISO and ISO-NE.
+Neighboring U.S. and Canadian connections remain represented. Texas and
+Western applications were removed from the proposed work. Historical paper
+chapters and literature descriptions of Texas/Western studies are retained.
+The planning horizon is 2027--2047, with near-term comparisons through 2035.
+The introduction and timeline now agree with the regional scope.
+
+The author's opening through the Study design and scope heading is preserved,
+except for one requested reconductoring literature addition. Subsequent prose
+uses shorter sentences and plainer vocabulary. The legislation text remains
+as edited by the author.
+
+Duncan Callaway was already listed in Chapter 2's references. Chapter 5 now
+cites Chojkiewicz et al. (2024), PNAS 121(40), e2411207121,
+DOI 10.1073/pnas.2411207121, around the literature gap and reconductoring
+cost/capacity assumptions. Author list and journal metadata were checked
+against PubMed PMID 39312665 and UC Berkeley's published-paper repository.
+The Eastern synthetic grid is documented through the ACTIVSg70k repository.
+Regional and state mapping, external connections, and checks on any reduced
+network are proposed work, not completed data preparation.
+Backups of the user-edited files are in tmp/northeast-revision/before/.
+Both review PDFs rebuilt without warnings or unresolved references. The
+60-page integrated proposal and 9-page chapter review copy were rendered
+with Poppler. The revised pages, references, contents, introduction, and
+one-page timeline were visually checked. PROPOSAL.md and the Overleaf ZIP
+were refreshed from the revised sources.

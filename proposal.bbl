@@ -1,0 +1,227 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Birchfield et~al.(2017)Birchfield, Xu, Gegner, Shetye, and
+  Overbye]{birchfield2017}
+Adam~B. Birchfield, Ti~Xu, Kathleen~M. Gegner, Komal~S. Shetye, and Thomas~J.
+  Overbye.
+\newblock Grid structural characteristics as validation criteria for synthetic
+  networks.
+\newblock \emph{IEEE Transactions on Power Systems}, 32\penalty0 (4):\penalty0
+  3258--3265, 2017.
+\newblock \doi{10.1109/TPWRS.2016.2616385}.
+
+\bibitem[Booth et~al.(2026)Booth, Madadkhani, Macdonald, and Donti]{booth2026}
+Lara Booth, Shiva Madadkhani, Ruaridh Macdonald, and Priya~L. Donti.
+\newblock Time to {AC-t}: When {AC}-transmission changes capacity expansion
+  planning.
+\newblock arXiv preprint 2611.04088, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.04088}.
+\newblock GenX with AC OPF; 20-zone Germany and Texas applications; submitted
+  to Joule.
+
+\bibitem[Chojkiewicz et~al.(2024)Chojkiewicz, Paliwal, Abhyankar, Baker,
+  O'Connell, Callaway, and Phadke]{chojkiewicz2024}
+Emilia Chojkiewicz, Umed Paliwal, Nikit Abhyankar, Casey Baker, Ric O'Connell,
+  Duncan Callaway, and Amol Phadke.
+\newblock Accelerating transmission capacity expansion by using advanced
+  conductors in existing right-of-way.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 121\penalty0
+  (40):\penalty0 e2411207121, 2024.
+\newblock \doi{10.1073/pnas.2411207121}.
+\newblock URL \url{https://doi.org/10.1073/pnas.2411207121}.
+
+\bibitem[{Federal Energy Regulatory Commission}(2024{\natexlab{a}})]{ferc1920}
+{Federal Energy Regulatory Commission}.
+\newblock Building for the future through electric regional transmission
+  planning and cost allocation.
+\newblock Order No. 1920, 187 FERC paragraph 61,068; 89 Federal Register 49280,
+  2024{\natexlab{a}}.
+\newblock URL
+  \url{https://www.federalregister.gov/documents/2024/06/11/2024-10872/building-for-the-future-through-electric-regional-transmission-planning-and-cost-allocation}.
+\newblock Issued May 13; published June 11. Read with Orders 1920-A and 1920-B.
+  Accessed December 6, 2026.
+
+\bibitem[{Federal Energy Regulatory Commission}(2024{\natexlab{b}})]{ferc1920a}
+{Federal Energy Regulatory Commission}.
+\newblock Building for the future through electric regional transmission
+  planning and cost allocation: Order on rehearing and clarification.
+\newblock Order No. 1920-A, 189 FERC paragraph 61,126; Docket RM21-17-001,
+  2024{\natexlab{b}}.
+\newblock URL
+  \url{https://public-inspection.federalregister.gov/2024-27982.pdf}.
+\newblock Issued November 21; published December 6. Especially paragraphs 362,
+  364--366, 414--416, 767, and 780. Accessed December 6, 2026.
+
+\bibitem[{Federal Energy Regulatory Commission}(2025)]{ferc1920b}
+{Federal Energy Regulatory Commission}.
+\newblock Building for the future through electric regional transmission
+  planning and cost allocation: Order on rehearing and clarification.
+\newblock Order No. 1920-B, 191 FERC paragraph 61,026; Docket RM21-17-003; 90
+  Federal Register 17692, 2025.
+\newblock URL
+  \url{https://www.ferc.gov/sites/default/files/2025-04/20250411-3071.PDF}.
+\newblock Issued April 11; published April 28. Read with Order 1920-A. Accessed
+  December 6, 2026.
+
+\bibitem[Frysztacki et~al.(2023)Frysztacki, Hagenmeyer, and
+  Brown]{frysztacki2023}
+Martha~Maria Frysztacki, Veit Hagenmeyer, and Tom Brown.
+\newblock Inverse methods: How feasible are spatially low-resolved capacity
+  expansion modelling results when disaggregated at high spatial resolution?
+\newblock \emph{Energy}, 281:\penalty0 128133, 2023.
+\newblock \doi{10.1016/j.energy.2023.128133}.
+\newblock URL \url{https://arxiv.org/abs/2209.02364}.
+
+\bibitem[Ghaddar and Jabr(2017)]{ghaddar2017}
+Bissan Ghaddar and Rabih Jabr.
+\newblock {AC} transmission network expansion planning: A semidefinite
+  programming branch-and-cut approach.
+\newblock arXiv preprint 1711.03471, 2017.
+\newblock URL \url{https://arxiv.org/abs/1711.03471}.
+
+\bibitem[Glista et~al.(2026)Glista, Knueven, and Watson]{glista2026}
+Elizabeth Glista, Bernard Knueven, and Jean-Paul Watson.
+\newblock From zonal to nodal capacity expansion planning: Spatial aggregation
+  impacts on a realistic test-case.
+\newblock arXiv preprint 2510.23586, version 2, 2026.
+\newblock URL \url{https://arxiv.org/abs/2510.23586}.
+\newblock First submitted October 2025; revised June 22, 2026.
+
+\bibitem[Goodkind et~al.(2019)Goodkind, Tessum, Coggins, Hill, and
+  Marshall]{goodkind2019}
+Andrew~L. Goodkind, Christopher~W. Tessum, Jay~S. Coggins, Jason~D. Hill, and
+  Julian~D. Marshall.
+\newblock Fine-scale damage estimates of particulate matter air pollution
+  reveal opportunities for location-specific mitigation of emissions.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 116\penalty0
+  (18):\penalty0 8775--8780, 2019.
+\newblock \doi{10.1073/pnas.1816102116}.
+
+\bibitem[Hunter et~al.(2013)Hunter, Sreepathi, and DeCarolis]{hunter2013}
+Kevin Hunter, Sarat Sreepathi, and Joseph~F. DeCarolis.
+\newblock Modeling for insight using tools for energy model optimization and
+  analysis ({Temoa}).
+\newblock \emph{Energy Economics}, 40:\penalty0 339--349, 2013.
+\newblock \doi{10.1016/j.eneco.2013.07.014}.
+
+\bibitem[Khanal et~al.(2024)Khanal, Graf, Liang, Dvorkin, and
+  {\"U}nel]{khanal2024}
+Saroj Khanal, Christoph Graf, Zhirui Liang, Yury Dvorkin, and Bur{\c{c}}in
+  {\"U}nel.
+\newblock Multi-objective transmission expansion: An offshore wind power
+  integration case study.
+\newblock \emph{IEEE Transactions on Energy Markets, Policy and Regulation},
+  2024.
+\newblock \doi{10.1109/TEMPR.2024.3390760}.
+\newblock URL \url{https://arxiv.org/abs/2311.09563}.
+
+\bibitem[Neumann et~al.(2022)Neumann, Hagenmeyer, and Brown]{neumann2022}
+Fabian Neumann, Veit Hagenmeyer, and Tom Brown.
+\newblock Approximating power flow and transmission losses in coordinated
+  capacity expansion problems.
+\newblock \emph{Applied Energy}, 2022.
+\newblock \doi{10.1016/j.apenergy.2022.118859}.
+\newblock URL \url{https://arxiv.org/abs/2008.11510}.
+
+\bibitem[{OpenStreetMap contributors}(2026)]{osm2026}
+{OpenStreetMap contributors}.
+\newblock {OpenStreetMap}: Copyright and license, 2026.
+\newblock URL \url{https://www.openstreetmap.org/copyright}.
+\newblock Open Database License; data extracts will receive their actual
+  extraction dates and attribution. Accessed December 6, 2026.
+
+\bibitem[Pandey et~al.(2021)Pandey, Agarwal, and Pileggi]{pandey2021}
+Amritanshu Pandey, Aayushya Agarwal, and Larry Pileggi.
+\newblock Incremental model building homotopy approach for solving exact
+  {AC}-constrained optimal power flow.
+\newblock In \emph{Proceedings of the 54th Hawaii International Conference on
+  System Sciences}, 2021.
+\newblock \doi{10.24251/HICSS.2021.398}.
+\newblock URL \url{https://arxiv.org/abs/2011.00587}.
+
+\bibitem[Tessum et~al.(2017)Tessum, Hill, and Marshall]{tessum2017}
+Christopher~W. Tessum, Jason~D. Hill, and Julian~D. Marshall.
+\newblock {InMAP}: A model for air pollution interventions.
+\newblock \emph{PLOS ONE}, 12\penalty0 (4):\penalty0 e0176131, 2017.
+\newblock \doi{10.1371/journal.pone.0176131}.
+
+\bibitem[{Texas A\&M University Electric Grid Test Case
+  Repository}()]{activsg70k2026}
+{Texas A\&M University Electric Grid Test Case Repository}.
+\newblock {ACTIVSg70k}: 70,000 bus synthetic grid on footprint of eastern
+  united states.
+\newblock Synthetic test network.
+\newblock URL
+  \url{https://electricgrids.engr.tamu.edu/electric-grid-test-cases/activsg70k/}.
+\newblock Accessed December 6, 2026. Synthetic network; does not represent the
+  actual regional grid.
+
+\bibitem[{The White House}(2026)]{baajaSigning2026}
+{The White House}.
+\newblock Congressional bill {H.R. 2347} signed into law, December 2026.
+\newblock URL
+  \url{https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-2347-signed-into-law/}.
+\newblock December 3. Accessed December 6, 2026.
+
+\bibitem[{United States Congress}(2026)]{baaja2026}
+{United States Congress}.
+\newblock {Bipartisan American Affordability and Jobs Act of 2026}.
+\newblock H.R. 2347, 119th Congress; enrolled-text reproduction, 2026.
+\newblock URL \url{https://legislate.dev/bills/119/hr-2347}.
+\newblock Signed December 3, 2026. Sections 2101--2103, 2106, and 2109.
+  Enrolled text consulted through a third-party reproduction; reconcile with
+  official enacted text and implementation before legal publication. Accessed
+  December 6, 2026.
+
+\bibitem[{U.S. Department of Energy}(2024{\natexlab{a}})]{doe2024ch3}
+{U.S. Department of Energy}.
+\newblock National transmission planning study, chapter 3: Transmission
+  portfolios and operations for 2035 scenarios.
+\newblock Technical report, Grid Deployment Office, 2024{\natexlab{a}}.
+\newblock URL
+  \url{https://www.energy.gov/sites/default/files/2024-10/NationalTransmissionPlanningStudy-Chapter3.pdf}.
+\newblock Zonal-to-nodal workflow; also described in Chapter 4. Chapter 3 read
+  in the earlier project review; its direct URL was unavailable during the
+  December 6 recheck.
+
+\bibitem[{U.S. Department of Energy}(2024{\natexlab{b}})]{doe2024ch4}
+{U.S. Department of Energy}.
+\newblock National transmission planning study, chapter 4: {AC} power flow
+  analysis for 2035 scenarios.
+\newblock Technical report, Grid Deployment Office, 2024{\natexlab{b}}.
+\newblock URL
+  \url{https://www.energy.gov/sites/default/files/2024-10/NationalTransmissionPlanningStudy-Chapter4.pdf}.
+
+\bibitem[Wu et~al.(2026)Wu, Haider, and Van~Hentenryck]{wu2026}
+Kevin Wu, Rabab Haider, and Pascal Van~Hentenryck.
+\newblock Trust-region benders for scalable multiperiod expansion planning for
+  transmission and storage.
+\newblock arXiv preprint 2610.32862, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.32862}.
+\newblock Transmission reconductoring and storage on a 2,000-bus Texas system.
+
+\bibitem[Xu et~al.(2022)Xu, Olsen, Xia, Livengood, Hunt, Li, and
+  Smith]{xu2022macro}
+Yixing Xu, Daniel Olsen, Bainan Xia, Dan Livengood, Victoria Hunt, Yifan Li,
+  and Lane Smith.
+\newblock A 2030 united states macro grid unlocking geographical diversity to
+  accomplish clean energy goals.
+\newblock arXiv preprint 2211.10574, 2022.
+\newblock URL \url{https://arxiv.org/abs/2211.10574}.
+
+\bibitem[Zipf et~al.(2019)Zipf, Kumar, Scharf, Z{\"o}phel, Dierstein, and
+  M{\"o}st]{zipf2019}
+Michael Zipf, Samarth Kumar, Hendrik Scharf, Christoph Z{\"o}phel, Constantin
+  Dierstein, and Dominik M{\"o}st.
+\newblock Multi-criteria high voltage power line routing---an open source
+  {GIS}-based approach.
+\newblock \emph{ISPRS International Journal of Geo-Information}, 8\penalty0
+  (8):\penalty0 316, 2019.
+\newblock \doi{10.3390/ijgi8080316}.
+
+\end{thebibliography}

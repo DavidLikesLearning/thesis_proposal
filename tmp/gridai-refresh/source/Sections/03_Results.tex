@@ -1,0 +1,133 @@
+\section{Results}
+
+In most cases, AI does not match the performance of transmission expansion or optimal line switching in DC powerflow, DC heuristics for AC powerflow, or AC powerflow. The GAT model as a suggestion generator for DC heuristics often rivals and sometimes beats the performance of DC heuristics alone on AC TEP problems, offering a faster solution time for the quadratic mixed integer problem of line expansion. 
+
+
+%%%
+%%
+%
+% MODEL GAIN
+%
+%%
+%%%
+\begin{table*}[t]
+\centering
+\caption{Best recorded screening results on test data. TEP uses $\alpha=0.9$. Methods and settings are selected separately on each test task.}
+\label{tab:screening-results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llp{6cm}rrrrr}
+\toprule
+Task & Test data & Selected model or combination & $N_{\rm imp}$ & Gain (\%) & Random (\%) & Best DC heuristic (\%) & Shed prevented (MW) \\
+\midrule
+DC OTS & Test & Logistic regression ($\leq 96$ buses) & 206 & 43 & 37 & 97 & 25 \\
+DC OTS & Test & DC switching price $\to$ Two-way GraphSAGE ($\leq 48$ buses), $M=10$ & 206 & 93 & 22 & 93 & 54 \\
+DC OTS & Mixed-Test & Logistic regression ($\leq 48$ buses, 12\% data) & 327 & 54 & 28 & 95 & 40 \\
+DC OTS & Mixed-Test & DC switching price $\to$ Two-way GraphSAGE ($\leq 48$ buses), $M=10$ & 327 & 90 & 20 & 89 & 66 \\
+\midrule
+DC TEP & Test & Two-way GraphSAGE ($\leq 48$ buses) & 461 & 65 & 27 & 85 & 82 \\
+DC TEP & Test & DC price difference/cost $\to$ Two-way GraphSAGE ($\leq 48$ buses), $M=40$ & 461 & 86 & 23 & 82 & 110 \\
+DC TEP & Mixed-Test & Two-way GraphSAGE ($\leq 32$ buses) & 426 & 45 & 25 & 75 & 110 \\
+DC TEP & Mixed-Test & DC price difference $\to$ Two-way GraphSAGE ($\leq 48$ buses), $M=40$ & 426 & 82 & 19 & 66 & 180 \\
+\midrule
+AC OTS & Test & GAT ($\leq 48$ buses, 50\% data) & 66 & 69 & 35 & 94 & 13 \\
+AC OTS & Test & DC shed reduction $\to$ GAT ($\leq 48$ buses), $M=5$ & 66 & 94 & 23 & 89 & 18 \\
+AC OTS & Mixed-Test & Two-way GraphSAGE ($\leq 48$ buses) & 104 & 74 & 40 & 87 & 11 \\
+AC OTS & Mixed-Test & DC shed reduction $\to$ Two-way GraphSAGE ($\leq 48$ buses), $M=5$ & 104 & 89 & 27 & 83 & 13 \\
+\midrule
+AC TEP & Test & GAT ($\leq 96$ buses) & 248 & 88 & 25 & 85 & 71 \\
+AC TEP & Test & DC net benefit $\to$ Two-way GraphSAGE ($\leq 48$ buses), $M=5$ & 248 & 95 & 19 & 79 & 76 \\
+AC TEP & Mixed-Test & GAT ($\leq 96$ buses) & 131 & 84 & 29 & 82 & 96 \\
+AC TEP & Mixed-Test & Two-way GraphSAGE ($\leq 48$ buses) $\to$ DC net benefit, $M=40$ & 131 & \textbf{97} & 25 & 80 & 110 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+Each method pools the distinct top-three actions from five seeds and screens their suggestions with power flow solves. Gain is the ratio of summed achieved objective reduction to summed best-known objective reduction over improvable graphs ($>1$ objective unit); for OTS this is MW, while TEP minimizes $0.9 L+0.1 C$, where $L$ is MW shed and $C$ is geographic expansion cost. Random is the exact expected gain from uniformly drawing the same number of distinct actions on each graph. Best DC heuristic is the highest-gain heuristic based on one DC baseline LP, using the same number of screened actions as the selected method on each graph; exhaustive DC search is excluded. These comparisons are selected separately for each row. Shed prevented is the mean physical MW reduction per improvable graph under the selected objective, which is not the TEP objective reduction. AC optima are best-known feasible results. Unresolved graphs are excluded. Needed actions with failed solves receive no improvement. In combination strategies, $M$ is the number of candidates suggested from the first tool to the second. Combination settings were evaluated only for training graphs up to 48 buses using all training data. Percentages and shed prevented are rounded to two significant figures.
+\end{minipage}
+\end{table*}
+
+%%%
+%%
+%
+% COMPUTATION
+%
+%%
+%%%
+\begin{table*}[t]
+\centering
+\caption{Recorded compute expenditure for training, data generation and global certification. Used CPU hours are summed across Slurm jobs and are not elapsed campaign wall time.}
+\label{tab:compute}
+\small
+\begin{tabular}{lllr}
+\toprule
+Activity & Physics & Data & Used CPU-h \\
+\midrule
+Cross-validation & AC & train & 16 \\
+Cross-validation & DC & train & 39 \\
+Final fits & AC + DC & train & 14 \\
+\multicolumn{3}{l}{\textit{Training subtotal}} & 69 \\
+\midrule
+Data generation & AC + paired DC & all splits & 630 \\
+Data generation & DC only & all splits & 43 \\
+Additional action solves & AC & all splits & 130 \\
+\multicolumn{3}{l}{\textit{Generation subtotal}} & 800 \\
+\midrule
+Global certification & AC & all splits & 2300 \\
+\midrule
+Model scoring and evaluation & AC + DC & test + mixed test & 5 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Total recorded expenditure}} & 3,180 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+All splits denotes train, test and mixed test together. AC generation includes SOC bounds, physical AC solves and paired DC labels, whose CPU usage cannot be separated from these records. Additional action solves fill previously skipped AC outcomes. Data-generation costs include failed or timed-out work, including data not ultimately admitted for training or testing.
+Training includes 912 AC and 852 DC completed cross-validation fits and 380 final fits. Used CPU-h is Slurm TotalCPU.  Entries are rounded to two significant figures and whole hours. 
+\end{minipage}
+\end{table*}
+
+%%%
+%%
+%
+% Solve + Inference Times
+%
+%%
+%%%
+\begin{table*}[t]
+\centering
+\caption{Mean computational time to recommend a grid decision, in seconds. The full-problem benchmark uses MILP for DC and enumeration of all single-line actions for AC. Screening methods use the best-performing DC heuristics and model--heuristic combinations from Table~\ref{tab:screening-results}.}
+\label{tab:solve-timing}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrr}
+\toprule
+Task & Buses & Full problem (DC MILP / AC enumeration) & Best DC heuristic + solves & Best heuristic + model + solves \\
+\midrule
+DC OTS & $<32$ & 0.0086 & 0.13 & 0.15 \\
+DC OTS & $32$--$63$ & 0.013 & 0.092 & 0.12 \\
+DC OTS & $64$--$95$ & 0.096 & 0.090 & 0.11 \\
+DC OTS & $96$--$N_{\max}$ & $ 10$ & 0.14 & 0.16 \\
+\midrule
+DC TEP & $<32$ & 0.052 & 0.042 & 0.067 \\
+DC TEP & $32$--$63$ & 0.046 & 0.057 & 0.083 \\
+DC TEP & $64$--$95$ & 0.12 & 0.091 & 0.12 \\
+DC TEP & $96$--$N_{\max}$ & $38$ & 0.16 & 0.19 \\
+\midrule
+AC OTS & $<32$ & 8.7 & 6.9 & 7.1 \\
+AC OTS & $32$--$63$ & 46 & 22 & 23 \\
+AC OTS & $64$--$95$ & 69 & 37 & 37 \\
+AC OTS & $96$--$N_{\max}$ & 500 & 120 & 120 \\
+\midrule
+AC TEP & $<32$ & 24 & 6.7 & 6.9 \\
+AC TEP & $32$--$63$ & 92 & 17 & 18 \\
+AC TEP & $64$--$95$ & 310 & 39 & 40 \\
+AC TEP & $96$--$N_{\max}$ & 1200 & 110 & 110 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+DC full-problem times are measured locally with Gurobi 12.0.3, one thread. DC MILPs permit multiple line changes, whereas AC enumeration and screening select one line action, so the decision spaces differ. 
+$N_{\max}=601$ for DC MILPs, $196$ for DC screening estimates, and $159$ for AC; values summarize the available coverage, not a common upper size limit. AC totals estimate one baseline plus all candidate solves, extrapolating solved-action runtimes to actions pruned during data generation; AC outcomes are best-known feasible solutions. Screening averages pool resolved test and mixed test graphs, including non-improvable graphs. Best DC heuristic means the best one-baseline-LP heuristic under the performance-table definition, at the same per-graph screening budget as the selected combination. The combination includes its own five-seed scoring, distinct screened actions and all required DC ranking LPs, sharing baseline work where possible.
+All solve and scoring work needed by these method definitions is included in the totals. Model scoring averages were below 50 ms per graph for five seeds, as low as approximately 1 ms for logistic regression (1.0--4.8 ms); gradient boosting took 1.6--35 ms, GAT 6.1--24 ms and two-way GraphSAGE 3.4--27 ms. Scoring includes amortized loading and prediction preparation. Raw graph/physics feature construction, heuristic sorting overhead and killed attempts lacking runtime records are untimed and excluded, so screening totals are estimates of recommendation time. Solves are serial; entries have two significant figures.
+\end{minipage}
+\end{table*}

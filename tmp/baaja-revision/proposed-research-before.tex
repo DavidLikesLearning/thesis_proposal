@@ -1,0 +1,497 @@
+\hypertarget{summary}{%
+\section{Summary}\label{summary}}
+
+Regional capacity expansion models such as Temoa decide what each region
+builds, but not where inside the region, or what the local grid needs.
+The proposed research in this chapter places Temoa plans for 2025--2035 on synthetic nodal grids,
+solves them with direct current (DC) and then alternating current (AC)
+power flow, and asks which differences are large and reliable enough to
+change a decision by a grid operator, regulator, cooperative or large
+load.
+
+This draft lays out three candidate framings and the main design
+choices. Section~\ref{recommendation} gives a recommendation. Preliminary numbers come from
+existing runs and have not been peer reviewed.
+
+\hypertarget{motivation-and-central-question}{%
+\section{Motivation and central
+question}\label{motivation-and-central-question}}
+
+Data-center and industrial load growth is concentrated in particular
+places, new transmission is slow to build, and key equipment is hard to
+buy. Zonal models guide policy but represent the grid inside a zone as
+unconstrained.
+
+\textbf{Central question: when a regional plan is taken to the nodal
+level, which conclusions about cost, equipment, emissions and health
+change enough to alter a decision?}
+
+A difference counts as decision-relevant only if both of these hold:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  It is larger than the spread from things the model cannot know, such
+  as where plants are sited and ties between near-identical plants.
+\item
+  It changes at least one of: the ranking or sign of a scenario
+  comparison; who bears a cost or damage; or the quantity of slow-to-buy
+  equipment to order.
+\end{enumerate}
+
+Numerical thresholds will be fixed before the production runs. Finding
+no change is also a result, because it tells planners where a simpler
+model is enough.
+
+\Needspace{10\baselineskip}
+\hypertarget{who-decides-what}{%
+\section{Who decides what}\label{who-decides-what}}
+
+\begin{longtable}[]{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.160}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.200}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.230}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.410}}@{}}
+\toprule
+Decision maker & Decision & Relevant output & Why it may, or may not,
+matter \\
+\midrule
+\endhead
+FERC & Planning and cost-allocation rules & Benefits and burdens that
+simpler models miss & Order 1920 uses at least three scenarios over at
+least 20 years. A 2035 horizon informs near-term inputs only. \\
+RTOs and ISOs & Transmission portfolios, large-load studies & Line,
+transformer and reactive needs; congestion & They already plan nodally.
+Which needs persist across siting futures may be new to them. \\
+State commissions and utility planners & Resource plans, rates & Cost of
+a zonal plan once local needs are added & Most exposed where their
+studies are zonal. \\
+Cooperatives & Power supply, large-load tariffs & Differences in price
+and upgrade need by place & Matters if costs concentrate where members
+are. \\
+Large loads & Where to connect, flexibility, procurement & Price and
+upgrade need by location & Matters if location changes cost by more than
+siting uncertainty does. \\
+Air and health agencies, communities & Where pollution falls & County
+damages from NOx, SO2 and PM2.5 & Totals may barely move while their
+location does. \\
+\bottomrule
+\end{longtable}
+
+\hypertarget{three-candidate-framings}{%
+\section{Three candidate framings}\label{three-candidate-framings}}
+
+\hypertarget{option-a-decision-relevance-of-nodal-detail-costs-siting-and-health}{%
+\subsection{Option A: Decision relevance of nodal detail (costs, siting
+and
+health)}\label{option-a-decision-relevance-of-nodal-detail-costs-siting-and-health}}
+
+\emph{Title:} Where costs and pollution fall: which nodal details change
+grid decisions?
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Aim A1.} Validate dispatch against measured 2025 plant
+  emissions in Texas, comparing zonal (Z), plant-level without an
+  internal network (Z+), DC and AC.
+\item
+  \textbf{Aim A2.} Measure how siting uncertainty affects transmission,
+  cost concentration, emissions and equipment needs for 2030 and 2035.
+\item
+  \textbf{Aim A3.} Estimate county health damages under baseline,
+  data-center and ``three pillars'' (3P) clean-procurement scenarios.
+\end{itemize}
+
+\emph{Hypotheses:} the network changes totals by a few percent but
+county damages by more; siting changes equipment needs far more than
+system totals.
+
+\emph{Strengths:} builds directly on completed runs; publishable
+whichever way the results go; clear audience. \emph{Weaknesses:} the AC
+and SUGAR contribution is small; a PJM study of NOx found network
+constraints had little effect on the size of reductions, so the health
+aim must be about location.
+
+\hypertarget{option-b-ac-feasibility-and-voltage-support-of-regional-plans-sugar}{%
+\subsection{Option B: AC feasibility and voltage support of regional
+plans
+(SUGAR)}\label{option-b-ac-feasibility-and-voltage-support-of-regional-plans-sugar}}
+
+\emph{Title:} What it takes to make a regional plan work in AC.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Aim B1.} Solve AC for all representative hours of the DC plan
+  and record where and why it fails.
+\item
+  \textbf{Aim B2.} Size reactive support and short-listed
+  reinforcements, using circuit-based infeasibility information to
+  propose candidates.
+\item
+  \textbf{Aim B3.} Report how support needs change with renewable share,
+  and which require slow-to-buy equipment.
+\end{itemize}
+
+\emph{Hypotheses:} voltage and reactive violations concentrate in
+identifiable hours and places; circuit-based methods find repairs more
+reliably than a standard interior-point workflow.
+
+\emph{Strengths:} strongest methods contribution; fits collaboration
+with the Pileggi group. \emph{Weaknesses:} highest risk, since our own
+code has not reproduced SUGAR's robustness advantage and flat starts
+diverge on the 10,000 and 70,000-bus cases. Steady-state AC cannot
+settle dynamic voltage needs.
+
+\hypertarget{option-c-temoa-guided-nodal-capacity-expansion-acceleration}{%
+\subsection{Option C: Temoa-guided nodal capacity expansion
+(acceleration)}\label{option-c-temoa-guided-nodal-capacity-expansion-acceleration}}
+
+\emph{Title:} Can a regional model speed up nodal expansion without
+distorting it?
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Aim C1.} Compare nodal DC expansion with zonal capacities
+  fixed, allowed to move within a band, and re-optimized freely.
+\item
+  \textbf{Aim C2.} Measure run time and solution quality when Temoa
+  supplies starting points and candidate lists.
+\item
+  \textbf{Aim C3.} Check the resulting plans in AC and feed corrections
+  back to Temoa.
+\end{itemize}
+
+\emph{Hypotheses:} guided expansion is materially faster at a small cost
+penalty; fixing zonal capacities costs more as load grows.
+
+\emph{Strengths:} directly answers whether Temoa can accelerate
+expansion. \emph{Weaknesses:} national zonal-to-nodal translation and
+large nodal DC expansion already exist; recent 2,000-bus expansion took
+days of compute; no speed-up has been measured here.
+
+\Needspace{10\baselineskip}
+\hypertarget{comparison}{%
+\subsection{Comparison}\label{comparison}}
+
+\begin{longtable}[]{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.270}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.240}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.240}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.250}}@{}}
+\toprule
+Criterion & A: Decision relevance & B: AC and voltage & C:
+Acceleration \\
+\midrule
+\endhead
+Builds on completed work & High & Low to medium & Medium \\
+Technical risk & Low to medium & High & Medium to high \\
+Main audience & RTOs, states, health & RTOs, methods community &
+Modelers \\
+Depends on SUGAR code access & No & Largely & No \\
+Main novelty claim to verify & Validation of damage location against
+measurements & Full-year AC repair at 2,000 buses or more & Measured
+benefit of zonal guidance \\
+\bottomrule
+\end{longtable}
+
+These ratings are judgments, not measurements.
+
+\hypertarget{recommendation}{%
+\section{Recommendation}\label{recommendation}}
+
+Use \textbf{Option A as the spine}, take \textbf{Aims B1 and B3} as the
+AC chapter, and keep \textbf{Option C as an optional Texas experiment}.
+This gives a defensible thesis even if SUGAR access or AC convergence
+fails, while leaving room for a methods paper if they succeed.
+
+\hypertarget{cross-cutting-research-questions}{%
+\section{Cross-cutting research
+questions}\label{cross-cutting-research-questions}}
+
+\begin{longtable}[]{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.280}}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.360}}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.360}}@{}}
+\toprule
+Question & What is measured & When the answer matters \\
+\midrule
+\endhead
+Is transmission inside zones undercounted? & Added line and transformer
+capacity & When needs persist across siting futures \\
+Do costs concentrate at some nodes? & Distribution of nodal prices and
+upgrade costs & When who pays changes \\
+Does siting change totals? & Cost, CO2, NOx, SO2, damages across siting
+rules & When scenario rankings or damages change \\
+Are many more capacitors or other reactive devices needed? & Reactive
+support against renewable share & When amount, cost or lead time is
+large \\
+Which plans depend on scarce equipment? & Transformers by voltage, line
+GW-miles, reactive devices & When quantities strain supply; today, large
+transformers \\
+\bottomrule
+\end{longtable}
+
+\hypertarget{preliminary-evidence-on-siting}{%
+\section{Preliminary evidence on
+siting}\label{preliminary-evidence-on-siting}}
+
+Texas, 2030, 2,000-bus synthetic grid, DC, after solving for minimum
+line and transformer additions. Each scenario has ten siting cases for
+new wind and solar. Ranges cover nine; one outlier is shown separately.
+
+\begin{longtable}[]{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.500}}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.250}}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.250}}@{}}
+\toprule
+Quantity & Baseline & New-Build 3P \\
+\midrule
+\endhead
+Added transmission, GW & 14--44 & 27--82 \\
+of which transformers, GW & 4--9 & 6--15 \\
+Operating cost, \$ billion per year & 7.91--8.04 & 6.96--7.20 \\
+CO2, Mt per year (approximate) & 146--150 & 125--130 \\
+Outlier: added GW; CO2 Mt & 78; 158 & 126; 143 \\
+\bottomrule
+\end{longtable}
+
+\begin{itemize}
+\tightlist
+\item
+  Transmission needs vary about threefold, while operating cost and CO2
+  vary by a few percent.
+\item
+  With siting cases matched, 3P lowers CO2 by 18--22 Mt per year, lowers
+  operating cost by \$0.84--0.95 billion per year, and needs 13--38 GW
+  more transmission (outlier excluded).
+\item
+  In four cases examined, annual nodal prices in the main Texas zone
+  span about \$28--46/MWh from the 5th to the 95th percentile. The share
+  of baseline load paying more than 1.2 times the zone average was 1.5\%
+  under one siting rule and 21.5\% under another.
+\end{itemize}
+
+\textbf{Limits:} one state and year. Grid additions hold curtailment
+near 6\%. Solves for the alternative siting rules did not meet the
+convergence test. CO2 uses assumed flat factors (coal 1.00, gas 0.40
+t/MWh). Operating cost excludes all capital, including transmission and
+3P generation. There are no NOx, SO2 or health results yet. The 2027
+baseline curtails 11.7\%, about twice the calibrated 2025 level of
+5.5\%, and this is unexplained.
+
+\textbf{Other work completed:} nationwide 26-zone Temoa runs (baseline,
+data centers, 3P); Texas calibration to 2025 and cumulative additions to
+2040; a West 2030 DC run; a test of siting rules against 2019--25
+builds.
+
+\Needspace{10\baselineskip}
+\hypertarget{design-options}{%
+\section{Design options}\label{design-options}}
+
+Recommended choices are marked in bold.
+
+\begin{longtable}[]{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.220}}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.430}}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.350}}@{}}
+\toprule
+Design choice & Options & Trade-off \\
+\midrule
+\endhead
+Primary audience & \textbf{RTOs and state planners}; cooperatives and
+large loads; FERC & FERC framing calls for a 20-year horizon \\
+Horizon & \textbf{2025--2035}; to 2040 & Shorter is more credible and
+cheaper but leaves long-term planning out \\
+Geography & \textbf{Texas, then West}; add East; national & The East has
+about 70,000 buses and needs decomposition \\
+Siting of new plants & \textbf{Several rules and random draws}; single
+supply-curve rule; optimized siting & A single rule hides a large source
+of spread \\
+AC solver & SUGAR; \textbf{MATPOWER or Ipopt baseline plus SUGAR if
+available} & Avoids dependence on code access \\
+Unit commitment & None; \textbf{linearized, at least for validation};
+full & Starts and part load affect NOx; full commitment is costly \\
+Health model & AP4; ISRM; \textbf{AP4 compared with ISRM} & Two models
+show how much conclusions depend on the choice \\
+Transmission expansion & \textbf{Minimum additions}; joint generation
+and lines; AC expansion & AC expansion at national scale is outside this
+thesis \\
+Security analysis & None; \textbf{contingency screen on final plans};
+full N-1 & Omitting it understates transmission \\
+\bottomrule
+\end{longtable}
+
+\hypertarget{sensitivity-options}{%
+\section{Sensitivity options}\label{sensitivity-options}}
+
+One change at a time against the baseline, first in Temoa, then on the
+Texas grid. A case moves to AC only if DC shows a decision-relevant
+change.
+
+\begin{longtable}[]{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.200}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.260}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.440}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.100}}@{}}
+\toprule
+Case & What it probes & Work needed & Priority \\
+\midrule
+\endhead
+Long-duration batteries & Less wire and curtailment & Add the technology
+(batteries found in the database stop at 10 hours); check representative
+weeks can value it & 1 \\
+Concentrated industrial load & Regional stress and cost shifting & Adapt
+the data-center load method; choose locations & 1 \\
+High carbon tax & Redispatch and new congestion & Add CO2 prices; the
+cost table checked is empty & 2 \\
+Small modular reactors & Firm supply near load & Add or adapt a nuclear
+technology; state deployment assumptions to 2035 & 3 \\
+\bottomrule
+\end{longtable}
+
+Priorities are suggestions. Gas pipeline modeling is deferred.
+
+\hypertarget{method}{%
+\section{Method}\label{method}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Zonal plan.} Temoa, 26 zones, periods 2027, 2030 and 2035.
+  Runs look one period ahead, so existing results for these years should
+  not depend on 2040.
+\item
+  \textbf{Siting.} Place new plants within zones using several rules and
+  report the spread.
+\item
+  \textbf{Nodal grid.} Synthetic grids calibrated to a real year by
+  minimum additions, then tested on a year not used for fitting.
+\item
+  \textbf{Dispatch ladder.} Z, Z+, DC and AC with the same fleet.
+  Storage schedules and commitment are fixed from DC before AC.
+\item
+  \textbf{AC.} A case that fails to converge is reported as unresolved,
+  not infeasible.
+\item
+  \textbf{Validation.} Compare by unit, county and hour with measured
+  emissions for 2025.
+\item
+  \textbf{Damages.} Apply health models at plant locations.
+\end{enumerate}
+
+The staged work plan and candidate papers are presented in Chapter~\ref{ch:timeline}.
+
+\hypertarget{scope-and-risks}{%
+\section{Scope and risks}\label{scope-and-risks}}
+
+\textbf{Out of scope:} gas pipelines, dynamic stability, full N-k
+security, national AC capacity expansion, siting advice for real
+projects, and results beyond 2035.
+
+\begin{itemize}
+\tightlist
+\item
+  AC may change little beyond losses. That would be reported as DC being
+  sufficient for the question.
+\item
+  Synthetic grids date from about 2016--2018, so claims are about
+  patterns, not specific projects.
+\item
+  Synthetic transformers may be oversized, and rating additions are not
+  purchasable units.
+\item
+  Behind-the-meter generation at data centers is not captured unless
+  added as a scenario.
+\end{itemize}
+
+\hypertarget{data}{%
+\section{Data}\label{data}}
+
+\textbf{CEMS (Continuous Emission Monitoring Systems):} hourly SO2, NOx,
+CO2, heat input and load from large fossil units, published by EPA. It
+generally covers units over 25 MW, includes some approved estimates, and
+has no PM2.5.
+
+\textbf{ISRM (InMAP Source--Receptor Matrix):} a precomputed table
+giving how emissions in one place change annual average PM2.5 elsewhere.
+It does not cover ozone or short episodes.
+
+\begin{longtable}[]{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.500}}
+>{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.500}}@{}}
+\toprule
+On hand & Still needed \\
+\midrule
+\endhead
+Temoa database and runs; synthetic grids for Texas, West and East;
+EIA-860, 860M, 923 and 930; eGRID 2022; AP4 & CEMS and the plant ID
+crosswalk; ERCOT 2024 generation by fuel; full ERCOT 2025 market report;
+emissions inventory for PM2.5; ISRM; census demographics; siting-tool
+data \\
+\bottomrule
+\end{longtable}
+
+\hypertarget{questions-for-the-advisor}{%
+\section{Questions for the
+advisor}\label{questions-for-the-advisor}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Which framing: A, B, C, or the recommended combination?
+\item
+  Who is the primary audience?
+\item
+  Is a 2035 horizon enough?
+\item
+  Does policy and health lead, or the AC method?
+\item
+  Is contingency analysis expected?
+\item
+  Can we get SUGAR code access through the Pileggi group?
+\end{enumerate}
+
+\hypertarget{key-references}{%
+\section{Key references}\label{key-references}}
+
+Status: \textbf{P} at least partly read; \textbf{S} search or tool
+summary; \textbf{M} from memory. Items marked S or M must be checked
+before citing.
+
+\begin{itemize}
+\tightlist
+\item
+  U.S. DOE, \emph{National Transmission Planning Study}, chapters 3--4,
+  2024. (P)
+\item
+  Breakthrough Energy, \emph{A 2030 United States Macro Grid}, 2021. (P)
+\item
+  Wu, Haider and Van Hentenryck, arXiv 2610.32862. (P)
+\item
+  Booth, Madadkhani, Macdonald and Donti, ``Time to AC-t,'' arXiv
+  2611.04088. (P)
+\item
+  Pandey, Agarwal and Pileggi, arXiv 2011.00587. (P)
+\item
+  Zhou et al., arXiv 2611.16095. (P)
+\item
+  Martin, Joskow and Ellerman, MIT CEEPR Working Paper 2007-004. (S)
+\item
+  Gilmore et al., \emph{Environmental Research Letters}, 2019. (S)
+\item
+  FERC Order No.~1920, 89 FR 49280, 2024. (S)
+\item
+  Ricks, Xu and Jenkins, 2023, on hourly matching for hydrogen. (M)
+\item
+  Tessum et al., 2017 (InMAP); Goodkind et al., 2019 (ISRM application).
+  (M)
+\item
+  Hunter et al., 2013 (Temoa); Birchfield et al., 2017 (synthetic
+  grids). (M)
+\end{itemize}

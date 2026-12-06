@@ -1,0 +1,456 @@
+\begin{thebibliography}{39}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Baek and Birchfield(2023)}]{baek_tuning_2023}
+\bibinfo{author}{Baek, J.}, \bibinfo{author}{Birchfield, A.B.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{A {Tuning} {Method} for {Exciters} and {Governors} in
+  {Realistic} {Synthetic} {Grids} with {Dynamics}}.
+\newblock \bibinfo{journal}{2023 North American Power Symposium (NAPS)} ,
+  \bibinfo{pages}{1--6}\URLprefix
+  \url{https://ieeexplore.ieee.org/document/10318771/},
+  \DOIprefix\doi{10.1109/NAPS58826.2023.10318771}. \bibinfo{note}{conference
+  Name: 2023 North American Power Symposium (NAPS) ISBN: 9798350315097}.
+%Type = Misc
+\bibitem[{Baranoff and Norris(2024)}]{baranoff_closer_2024}
+\bibinfo{author}{Baranoff, O.}, \bibinfo{author}{Norris, Zachary, O.B.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{A closer look at the role of litigation and
+  opposition in transmission projects undergoing federal permitting -
+  {Niskanen} {Center}}.
+\newblock \URLprefix
+  \url{https://www.niskanencenter.org/a-closer-look-at-the-role-of-litigation-and-opposition-in-transmission-projects-undergoing-federal-permitting/}.
+%Type = Article
+\bibitem[{Birchfield et~al.(2017)Birchfield, Xu, Gegner, Shetye and
+  Overbye}]{birchfield_grid_2017}
+\bibinfo{author}{Birchfield, A.B.}, \bibinfo{author}{Xu, T.},
+  \bibinfo{author}{Gegner, K.M.}, \bibinfo{author}{Shetye, K.S.},
+  \bibinfo{author}{Overbye, T.J.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Grid {Structural} {Characteristics} as {Validation}
+  {Criteria} for {Synthetic} {Networks}}.
+\newblock \bibinfo{journal}{IEEE Transactions on Power Systems}
+  \bibinfo{volume}{32}, \bibinfo{pages}{3258--3265}.
+\newblock \URLprefix \url{https://ieeexplore.ieee.org/document/7725528},
+  \DOIprefix\doi{10.1109/TPWRS.2016.2616385}.
+%Type = Article
+\bibitem[{Boffino et~al.(2019)Boffino, Conejo, Sioshansi and
+  Oggioni}]{boffino_two-stage_2019}
+\bibinfo{author}{Boffino, L.}, \bibinfo{author}{Conejo, A.J.},
+  \bibinfo{author}{Sioshansi, R.}, \bibinfo{author}{Oggioni, G.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{A two-stage stochastic optimization planning
+  framework to decarbonize deeply electric power systems}.
+\newblock \bibinfo{journal}{Energy Economics} \bibinfo{volume}{84},
+  \bibinfo{pages}{104457}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0140988319302385},
+  \DOIprefix\doi{10.1016/j.eneco.2019.07.017}.
+%Type = Article
+\bibitem[{Bosisio et~al.(2021)Bosisio, Berizzi, Amaldi, Bovo, Morotti, Greco
+  and Iannarelli}]{bosisio_gis-based_2021}
+\bibinfo{author}{Bosisio, A.}, \bibinfo{author}{Berizzi, A.},
+  \bibinfo{author}{Amaldi, E.}, \bibinfo{author}{Bovo, C.},
+  \bibinfo{author}{Morotti, A.}, \bibinfo{author}{Greco, B.},
+  \bibinfo{author}{Iannarelli, G.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{A {GIS}-based approach for high-level distribution
+  networks expansion planning in normal and contingency operation considering
+  reliability}.
+\newblock \bibinfo{journal}{Electric Power Systems Research}
+  \bibinfo{volume}{190}, \bibinfo{pages}{106684}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0378779620304879},
+  \DOIprefix\doi{10.1016/j.epsr.2020.106684}.
+%Type = Article
+\bibitem[{Brown and Botterud(2021)}]{brown_value_2021}
+\bibinfo{author}{Brown, P.R.}, \bibinfo{author}{Botterud, A.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{The {Value} of {Inter}-{Regional} {Coordination} and
+  {Transmission} in {Decarbonizing} the {US} {Electricity} {System}}.
+\newblock \bibinfo{journal}{Joule} \bibinfo{volume}{5},
+  \bibinfo{pages}{115--134}.
+\newblock \URLprefix
+  \url{https://www.cell.com/joule/abstract/S2542-4351(20)30557-2},
+  \DOIprefix\doi{10.1016/j.joule.2020.11.013}.
+%Type = Article
+\bibitem[{Cai et~al.(2022)Cai, Li, Wang and Ji}]{cai_line_2022}
+\bibinfo{author}{Cai, L.}, \bibinfo{author}{Li, J.}, \bibinfo{author}{Wang,
+  J.}, \bibinfo{author}{Ji, S.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Line {Graph} {Neural} {Networks} for {Link}
+  {Prediction}}.
+\newblock \bibinfo{journal}{IEEE transactions on pattern analysis and machine
+  intelligence} \bibinfo{volume}{44}, \bibinfo{pages}{5103--5113}.
+\newblock \DOIprefix\doi{10.1109/TPAMI.2021.3080635}.
+%Type = Inproceedings
+\bibitem[{Dolatyabi and Khodayar(2025)}]{dolatyabi_graph_2025}
+\bibinfo{author}{Dolatyabi, P.}, \bibinfo{author}{Khodayar, M.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Graph {Neural} {Networks} and {Their} {Applications}
+  in {Power} {Systems}: {A} {Review}}, in: \bibinfo{booktitle}{2025 {IEEE}
+  {International} {Conference} on {Electro} {Information} {Technology}
+  ({eIT})}, pp. \bibinfo{pages}{1--10}.
+\newblock \URLprefix \url{https://ieeexplore.ieee.org/document/11103635},
+  \DOIprefix\doi{10.1109/eIT64391.2025.11103635}. \bibinfo{note}{iSSN:
+  2154-0373}.
+%Type = Inproceedings
+\bibitem[{Gomes and Saraiva(2016)}]{gomes_hybrid_2016}
+\bibinfo{author}{Gomes, P.V.}, \bibinfo{author}{Saraiva, J.T.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Hybrid {Discrete} {Evolutionary} {PSO} for {AC}
+  dynamic {Transmission} {Expansion} {Planning}}, in: \bibinfo{booktitle}{2016
+  {IEEE} {International} {Energy} {Conference} ({ENERGYCON})}, pp.
+  \bibinfo{pages}{1--6}.
+\newblock \URLprefix \url{https://ieeexplore.ieee.org/document/7514130},
+  \DOIprefix\doi{10.1109/ENERGYCON.2016.7514130}.
+%Type = Inproceedings
+\bibitem[{Gong and Cheng(2019)}]{gong_exploiting_2019}
+\bibinfo{author}{Gong, L.}, \bibinfo{author}{Cheng, Q.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Exploiting {Edge} {Features} for {Graph} {Neural}
+  {Networks}}, pp. \bibinfo{pages}{9211--9219}.
+\newblock \URLprefix
+  \url{https://openaccess.thecvf.com/content_CVPR_2019/html/Gong_Exploiting_Edge_Features_for_Graph_Neural_Networks_CVPR_2019_paper.html}.
+%Type = Misc
+\bibitem[{Graulich et~al.(2026)Graulich, Münster, Bramstoft and
+  Ghaddar}]{graulich_efficient_2026}
+\bibinfo{author}{Graulich, T.}, \bibinfo{author}{Münster, M.},
+  \bibinfo{author}{Bramstoft, R.}, \bibinfo{author}{Ghaddar, B.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Efficient {Solutions} for {Optimal} {Transmission}
+  {Switching} using {Graph} {Neural} {Networks}}.
+\newblock \URLprefix \url{https://papers.ssrn.com/abstract=7571890},
+  \DOIprefix\doi{10.2139/ssrn.7571890}.
+%Type = Article
+\bibitem[{Hamann et~al.(2024)Hamann, Gjorgiev, Brunschwiler, Martins, Puech,
+  Varbella, Weiss, Bernabe-Moreno, Massé, Choi, Foster, Hodge, Jain, Kim, Mai,
+  Mirallès, Montigny, Ramos-Leaños, Suprême, Xie, Youssef, Zinflou, Belyi,
+  Bessa, Bhattarai, Schmude and Sobolevsky}]{hamann_foundation_2024}
+\bibinfo{author}{Hamann, H.F.}, \bibinfo{author}{Gjorgiev, B.},
+  \bibinfo{author}{Brunschwiler, T.}, \bibinfo{author}{Martins, L.S.A.},
+  \bibinfo{author}{Puech, A.}, \bibinfo{author}{Varbella, A.},
+  \bibinfo{author}{Weiss, J.}, \bibinfo{author}{Bernabe-Moreno, J.},
+  \bibinfo{author}{Massé, A.B.}, \bibinfo{author}{Choi, S.L.},
+  \bibinfo{author}{Foster, I.}, \bibinfo{author}{Hodge, B.M.},
+  \bibinfo{author}{Jain, R.}, \bibinfo{author}{Kim, K.}, \bibinfo{author}{Mai,
+  V.}, \bibinfo{author}{Mirallès, F.}, \bibinfo{author}{Montigny, M.D.},
+  \bibinfo{author}{Ramos-Leaños, O.}, \bibinfo{author}{Suprême, H.},
+  \bibinfo{author}{Xie, L.}, \bibinfo{author}{Youssef, E.N.S.},
+  \bibinfo{author}{Zinflou, A.}, \bibinfo{author}{Belyi, A.},
+  \bibinfo{author}{Bessa, R.J.}, \bibinfo{author}{Bhattarai, B.P.},
+  \bibinfo{author}{Schmude, J.}, \bibinfo{author}{Sobolevsky, S.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Foundation models for the electric power grid}.
+\newblock \bibinfo{journal}{Joule} \bibinfo{volume}{8},
+  \bibinfo{pages}{3245--3258}.
+\newblock \URLprefix
+  \url{https://www.cell.com/joule/abstract/S2542-4351(24)00470-7},
+  \DOIprefix\doi{10.1016/j.joule.2024.11.002}.
+%Type = Inproceedings
+\bibitem[{Hamilton et~al.(2017)Hamilton, Ying and
+  Leskovec}]{hamilton_inductive_2017}
+\bibinfo{author}{Hamilton, W.}, \bibinfo{author}{Ying, Z.},
+  \bibinfo{author}{Leskovec, J.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Inductive {Representation} {Learning} on {Large}
+  {Graphs}}, in: \bibinfo{booktitle}{Advances in {Neural} {Information}
+  {Processing} {Systems}}, \bibinfo{publisher}{Curran Associates, Inc.}
+\newblock \URLprefix
+  \url{https://proceedings.neurips.cc/paper/2017/hash/5dd9db5e033da9c6fb5ba83c7a7ebea9-Abstract.html}.
+%Type = Article
+\bibitem[{Hedman et~al.(2010)Hedman, Ferris, O'Neill, Fisher and
+  Oren}]{hedman_co-optimization_2010}
+\bibinfo{author}{Hedman, K.W.}, \bibinfo{author}{Ferris, M.C.},
+  \bibinfo{author}{O'Neill, R.P.}, \bibinfo{author}{Fisher, E.B.},
+  \bibinfo{author}{Oren, S.S.}, \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{Co-{Optimization} of {Generation} {Unit} {Commitment}
+  and {Transmission} {Switching} {With} {N}-1 {Reliability}}.
+\newblock \bibinfo{journal}{IEEE Transactions on Power Systems}
+  \bibinfo{volume}{25}, \bibinfo{pages}{1052--1063}.
+\newblock \URLprefix
+  \url{https://ieeexplore.ieee.org/abstract/document/5401077},
+  \DOIprefix\doi{10.1109/TPWRS.2009.2037232}.
+%Type = Article
+\bibitem[{Hess et~al.(2022)Hess, McKane and Pietzryk}]{hess_end_2022}
+\bibinfo{author}{Hess, D.J.}, \bibinfo{author}{McKane, R.G.},
+  \bibinfo{author}{Pietzryk, C.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{End of the line: environmental justice, energy
+  justice, and opposition to power lines}.
+\newblock \bibinfo{journal}{Environmental Politics} \bibinfo{volume}{31},
+  \bibinfo{pages}{663--683}.
+\newblock \URLprefix \url{https://doi.org/10.1080/09644016.2021.1952799},
+  \DOIprefix\doi{10.1080/09644016.2021.1952799}. \bibinfo{note}{\_eprint:
+  https://doi.org/10.1080/09644016.2021.1952799}.
+%Type = Article
+\bibitem[{Jewell et~al.(2009)Jewell, Grossardt, Bailey and
+  Gill}]{jewell_new_2009}
+\bibinfo{author}{Jewell, W.}, \bibinfo{author}{Grossardt, T.},
+  \bibinfo{author}{Bailey, K.}, \bibinfo{author}{Gill, R.S.},
+  \bibinfo{year}{2009}.
+\newblock \bibinfo{title}{A {New} {Method} for {Public} {Involvement} in
+  {Electric} {Transmission}-{Line} {Routing}}.
+\newblock \bibinfo{journal}{IEEE Transactions on Power Delivery}
+  \bibinfo{volume}{24}, \bibinfo{pages}{2240--2247}.
+\newblock \URLprefix \url{https://ieeexplore.ieee.org/document/5235769},
+  \DOIprefix\doi{10.1109/TPWRD.2009.2027490}.
+%Type = Article
+\bibitem[{{Jizhe Dong} et~al.(2025){Jizhe Dong}, {Jianshe Cao}, {Yu Lu},
+  {Yuexin Zhang} and {Jiulong Li}}]{jizhe_dong_transmission_2025}
+\bibinfo{author}{{Jizhe Dong}}, \bibinfo{author}{{Jianshe Cao}},
+  \bibinfo{author}{{Yu Lu}}, \bibinfo{author}{{Yuexin Zhang}},
+  \bibinfo{author}{{Jiulong Li}}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Transmission expansion planning: {A} deep learning
+  approach}.
+\newblock \bibinfo{journal}{Sustainable Energy, Grids and Networks}
+  \bibinfo{volume}{41}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S2352467724003151?casa_token=aJL9DcCnX6IAAAAA:f398ifcm-fmNlbmMDCIQi_taRwC9qRx51ovVxTZpBQmlzRTwoGdAPWejko-kEed05obRHI8},
+  \DOIprefix\doi{https://doi.org/10.1016/j.segan.2024.101585}.
+%Type = Article
+\bibitem[{Li et~al.(2022)Li, Conejo, Liu, Omell, Siirola and
+  Grossmann}]{li_mixed-integer_2022}
+\bibinfo{author}{Li, C.}, \bibinfo{author}{Conejo, A.J.}, \bibinfo{author}{Liu,
+  P.}, \bibinfo{author}{Omell, B.P.}, \bibinfo{author}{Siirola, J.D.},
+  \bibinfo{author}{Grossmann, I.E.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Mixed-integer linear programming models and
+  algorithms for generation and transmission expansion planning of power
+  systems}.
+\newblock \bibinfo{journal}{European Journal of Operational Research}
+  \bibinfo{volume}{297}, \bibinfo{pages}{1071--1082}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0377221721005397},
+  \DOIprefix\doi{10.1016/j.ejor.2021.06.024}.
+%Type = Article
+\bibitem[{Liang and Zhang(2026)}]{liang_tagnn_2026}
+\bibinfo{author}{Liang, M.}, \bibinfo{author}{Zhang, H.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{TAGNN}: topology-aware graph neural network
+  framework for link prediction}.
+\newblock \bibinfo{journal}{Scientific Reports} \bibinfo{volume}{16},
+  \bibinfo{pages}{17292}.
+\newblock \URLprefix \url{https://www.nature.com/articles/s41598-026-48184-0},
+  \DOIprefix\doi{10.1038/s41598-026-48184-0}.
+%Type = Article
+\bibitem[{Luburić et~al.(2020)Luburić, Pandžić and
+  Carrión}]{luburic_transmission_2020}
+\bibinfo{author}{Luburić, Z.}, \bibinfo{author}{Pandžić, H.},
+  \bibinfo{author}{Carrión, M.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Transmission {Expansion} {Planning} {Model}
+  {Considering} {Battery} {Energy} {Storage}, {TCSC} and {Lines} {Using} {AC}
+  {OPF}}.
+\newblock \bibinfo{journal}{IEEE Access} \bibinfo{volume}{8},
+  \bibinfo{pages}{203429--203439}.
+\newblock \URLprefix
+  \url{https://ieeexplore.ieee.org/abstract/document/9250454},
+  \DOIprefix\doi{10.1109/ACCESS.2020.3036381}.
+%Type = Article
+\bibitem[{Ma et~al.(2026)Ma, Ghamizi, Bojchevski, Zhang and
+  Cao}]{ma_safepowergraph_2026}
+\bibinfo{author}{Ma, A.}, \bibinfo{author}{Ghamizi, S.},
+  \bibinfo{author}{Bojchevski, A.}, \bibinfo{author}{Zhang, P.},
+  \bibinfo{author}{Cao, J.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{SafePowerGraph}: {A} safety-aware benchmarking
+  framework for scalable graph neural networks in power flow and optimal power
+  flow}.
+\newblock \bibinfo{journal}{Energy and AI} \bibinfo{volume}{25},
+  \bibinfo{pages}{100819}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S266654682600145X},
+  \DOIprefix\doi{10.1016/j.egyai.2026.100819}.
+%Type = Article
+\bibitem[{{Meisam Mahdavi} et~al.(2019){Meisam Mahdavi}, {Carlos Sabillon
+  Antunez}, {Majid Ajalli} and {Ruben
+  Romero}}]{meisam_mahdavi_transmission_2019}
+\bibinfo{author}{{Meisam Mahdavi}}, \bibinfo{author}{{Carlos Sabillon
+  Antunez}}, \bibinfo{author}{{Majid Ajalli}}, \bibinfo{author}{{Ruben
+  Romero}}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Transmission {Expansion} {Planning}: {Literature}
+  {Review} and {Classification}}.
+\newblock \bibinfo{journal}{IEEE Systems Journal} \bibinfo{volume}{13}.
+\newblock \DOIprefix\doi{10.1109/JSYST.2018.2871793}.
+%Type = Article
+\bibitem[{Millstein et~al.(2021)Millstein, Wiser, Mills, Bolinger, Seel and
+  Jeong}]{millstein_solar_2021}
+\bibinfo{author}{Millstein, D.}, \bibinfo{author}{Wiser, R.},
+  \bibinfo{author}{Mills, A.D.}, \bibinfo{author}{Bolinger, M.},
+  \bibinfo{author}{Seel, J.}, \bibinfo{author}{Jeong, S.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Solar and wind grid system value in the {United}
+  {States}: {The} effect of transmission congestion, generation profiles, and
+  curtailment}.
+\newblock \bibinfo{journal}{Joule} \bibinfo{volume}{5},
+  \bibinfo{pages}{1749--1775}.
+\newblock \URLprefix
+  \url{https://www.cell.com/joule/abstract/S2542-4351(21)00244-0},
+  \DOIprefix\doi{10.1016/j.joule.2021.05.009}.
+%Type = Article
+\bibitem[{Morstyn and Wang(2024)}]{morstyn_opportunities_2024}
+\bibinfo{author}{Morstyn, T.}, \bibinfo{author}{Wang, X.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Opportunities for quantum computing within net-zero
+  power system optimization}.
+\newblock \bibinfo{journal}{Joule} \bibinfo{volume}{8},
+  \bibinfo{pages}{1619--1640}.
+\newblock \URLprefix
+  \url{https://www.cell.com/joule/abstract/S2542-4351(24)00155-7},
+  \DOIprefix\doi{10.1016/j.joule.2024.03.020}.
+%Type = Article
+\bibitem[{Cambier~van Nooten et~al.(2025)Cambier~van Nooten, van~de Poll,
+  Füllhase, Heres, Heskes and Shapovalova}]{cambier_van_nooten_graph_2025}
+\bibinfo{author}{Cambier~van Nooten, C.}, \bibinfo{author}{van~de Poll, T.},
+  \bibinfo{author}{Füllhase, S.}, \bibinfo{author}{Heres, J.},
+  \bibinfo{author}{Heskes, T.}, \bibinfo{author}{Shapovalova, Y.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Graph neural networks for assessing the reliability
+  of the medium-voltage grid}.
+\newblock \bibinfo{journal}{Applied Energy} \bibinfo{volume}{384},
+  \bibinfo{pages}{125401}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S030626192500131X},
+  \DOIprefix\doi{10.1016/j.apenergy.2025.125401}.
+%Type = Article
+\bibitem[{{NREL} and {DOE}(2023)}]{nrel_national_2023}
+\bibinfo{author}{{NREL}}, \bibinfo{author}{{DOE}}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{National {Transmission} {Needs} {Study}}.
+\newblock \bibinfo{journal}{US Dept. of Energy} \URLprefix
+  \url{https://www.energy.gov/sites/default/files/2023-12/National%20Transmission%20Needs%20Study%20-%20Final_2023.12.1.pdf}.
+%Type = Misc
+\bibitem[{Pham and Li(2024)}]{pham_graph_2024}
+\bibinfo{author}{Pham, T.}, \bibinfo{author}{Li, X.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Graph {Neural} {Network}-{Accelerated}
+  {Network}-{Reconfigured} {Optimal} {Power} {Flow}}.
+\newblock \URLprefix \url{http://arxiv.org/abs/2410.17460},
+  \DOIprefix\doi{10.48550/arXiv.2410.17460}. \bibinfo{note}{arXiv:2410.17460
+  [eess.SY]}.
+%Type = Article
+\bibitem[{Reed et~al.(2020)Reed, Dworkin, Vaishnav and
+  Morgan}]{reed_expanding_2020}
+\bibinfo{author}{Reed, L.}, \bibinfo{author}{Dworkin, M.},
+  \bibinfo{author}{Vaishnav, P.}, \bibinfo{author}{Morgan, M.G.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Expanding {Transmission} {Capacity}: {Examples} of
+  {Regulatory} {Paths} for {Five} {Alternative} {Strategies}}.
+\newblock \bibinfo{journal}{The Electricity Journal} \bibinfo{volume}{33},
+  \bibinfo{pages}{106770}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S1040619020300622},
+  \DOIprefix\doi{10.1016/j.tej.2020.106770}.
+%Type = Article
+\bibitem[{{Shengfei Yin} and {Jianhui
+  Wang}(2022)}]{shengfei_yin_generation_2022}
+\bibinfo{author}{{Shengfei Yin}}, \bibinfo{author}{{Jianhui Wang}},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Generation and {Transmission} {Expansion} {Planning}
+  {Towards} a 100\% {Renewable} {Future}}.
+\newblock \bibinfo{journal}{IEEE Transactions on Power Systems}
+  \bibinfo{volume}{37}.
+\newblock \DOIprefix\doi{10.1109/TPWRS.2020.3033487}.
+%Type = Misc
+\bibitem[{Suri and Mangal(2025)}]{suri_powergnn_2025}
+\bibinfo{author}{Suri, D.}, \bibinfo{author}{Mangal, M.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{PowerGNN}: {A} {Topology}-{Aware} {Graph} {Neural}
+  {Network} for {Electricity} {Grids}}.
+\newblock \URLprefix \url{http://arxiv.org/abs/2503.22721},
+  \DOIprefix\doi{10.48550/arXiv.2503.22721}. \bibinfo{note}{arXiv:2503.22721
+  [cs]}.
+%Type = Misc
+\bibitem[{Talebi and Zhou(2025)}]{talebi_graph_2025}
+\bibinfo{author}{Talebi, S.}, \bibinfo{author}{Zhou, K.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Graph {Neural} {Networks} for {Efficient} {AC}
+  {Power} {Flow} {Prediction} in {Power} {Grids}}.
+\newblock \URLprefix \url{http://arxiv.org/abs/2502.05702},
+  \DOIprefix\doi{10.48550/arXiv.2502.05702}. \bibinfo{note}{arXiv:2502.05702
+  [eess.SY] version: 1}.
+%Type = Article
+\bibitem[{Thiam and DeMarco(2016)}]{thiam_automated_2016}
+\bibinfo{author}{Thiam, F.}, \bibinfo{author}{DeMarco, C.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Automated transmission expansion and routing
+  incorporating electric and geographic criteria}.
+\newblock \bibinfo{journal}{IEEE PES Innovative Smart Grid Technologies
+  Conference} \URLprefix
+  \url{https://www.semanticscholar.org/me/library/folder/11542219}.
+%Type = Article
+\bibitem[{{Uzoukwu}(2010)}]{uzoukwu_using_2010}
+\bibinfo{author}{{Uzoukwu}}, \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{Using {GIS} to {Detect} {Changes} in {Land} {Use}
+  {Land} {Cover} for {Electrical} {Transmission} {Line} {Siting} and
+  {Expansion} {Planning} in {Winona} {County}, {Minnesota} {USA}.}
+  \bibinfo{volume}{12}.
+%Type = Article
+\bibitem[{Varbella et~al.(2024)Varbella, Amara, Gjorgiev, El-Assady and
+  Sansavini}]{varbella_powergraph_2024}
+\bibinfo{author}{Varbella, A.}, \bibinfo{author}{Amara, K.},
+  \bibinfo{author}{Gjorgiev, B.}, \bibinfo{author}{El-Assady, M.},
+  \bibinfo{author}{Sansavini, G.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{PowerGraph}: {A} power grid benchmark dataset for
+  graph neural networks}.
+\newblock \bibinfo{journal}{Advances in Neural Information Processing Systems}
+  \bibinfo{volume}{37}, \bibinfo{pages}{110784--110804}.
+\newblock \URLprefix
+  \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/c7caf017cbbca1f4b368ffdc7bb8f319-Abstract-Datasets_and_Benchmarks_Track.html}.
+%Type = Article
+\bibitem[{Vega and Sarmiento(1996)}]{vega_image_1996}
+\bibinfo{author}{Vega, M.}, \bibinfo{author}{Sarmiento, H.},
+  \bibinfo{year}{1996}.
+\newblock \bibinfo{title}{Image processing application maps optimal
+  transmission routes}.
+\newblock \bibinfo{journal}{IEEE Computer Applications in Power}
+  \bibinfo{volume}{9}, \bibinfo{pages}{47--51}.
+\newblock \URLprefix \url{https://ieeexplore.ieee.org/document/491520},
+  \DOIprefix\doi{10.1109/67.491520}.
+%Type = Inproceedings
+\bibitem[{Wang and Chiang(2021)}]{wang_feasibility_2021}
+\bibinfo{author}{Wang, Z.Y.}, \bibinfo{author}{Chiang, H.D.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{On the {Feasibility} of {AC} and {DC} {Optimal}
+  {Power} {Flow} {Models}: {Analytics} and {Comparison}}, in:
+  \bibinfo{booktitle}{2021 {IEEE} {Power} \& {Energy} {Society} {General}
+  {Meeting} ({PESGM})}, pp. \bibinfo{pages}{1--5}.
+\newblock \URLprefix
+  \url{https://ieeexplore.ieee.org/abstract/document/9638005},
+  \DOIprefix\doi{10.1109/PESGM46819.2021.9638005}.
+%Type = Inproceedings
+\bibitem[{Xia and Birchfield(2026)}]{xia_preliminary_2026}
+\bibinfo{author}{Xia, J.}, \bibinfo{author}{Birchfield, A.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Preliminary {Analysis} of a {Graph} {Neural}
+  {Network} {Approach} to {Transmission} {Expansion} {Planning}}, in:
+  \bibinfo{booktitle}{2026 {IEEE} {Texas} {Power} and {Energy} {Conference}
+  ({TPEC})}, pp. \bibinfo{pages}{1--6}.
+\newblock \URLprefix
+  \url{https://ieeexplore.ieee.org/abstract/document/11513212},
+  \DOIprefix\doi{10.1109/TPEC67884.2026.11513212}.
+%Type = Article
+\bibitem[{Zhang et~al.(2024)Zhang, Lu, Ding and
+  Zhang}]{zhang_physics-informed_2024}
+\bibinfo{author}{Zhang, H.F.}, \bibinfo{author}{Lu, X.L.},
+  \bibinfo{author}{Ding, X.}, \bibinfo{author}{Zhang, X.M.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Physics-informed line graph neural network for power
+  flow calculation}.
+\newblock \bibinfo{journal}{Chaos: An Interdisciplinary Journal of Nonlinear
+  Science} \bibinfo{volume}{34}, \bibinfo{pages}{113123}.
+\newblock \URLprefix \url{https://doi.org/10.1063/5.0235301},
+  \DOIprefix\doi{10.1063/5.0235301}.
+%Type = Article
+\bibitem[{Zipf et~al.(2019)Zipf, Kumar, Scharf, Zöphel, Dierstein and
+  Möst}]{zipf_multi-criteria_2019}
+\bibinfo{author}{Zipf, M.}, \bibinfo{author}{Kumar, S.},
+  \bibinfo{author}{Scharf, H.}, \bibinfo{author}{Zöphel, C.},
+  \bibinfo{author}{Dierstein, C.}, \bibinfo{author}{Möst, D.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Multi-{Criteria} {High} {Voltage} {Power} {Line}
+  {Routing}—{An} {Open} {Source} {GIS}-{Based} {Approach}}.
+\newblock \bibinfo{journal}{ISPRS International Journal of Geo-Information}
+  \bibinfo{volume}{8}.
+\newblock \URLprefix \url{https://www.mdpi.com/2220-9964/8/8/316},
+  \DOIprefix\doi{10.3390/ijgi8080316}.
+
+\end{thebibliography}

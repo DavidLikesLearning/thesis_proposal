@@ -1,0 +1,2494 @@
+Transmission constraints and electricity demand growth
+              Doctoral Dissertation Proposal
+                 Carnegie Mellon University
+
+
+
+
+                David Jose Florez Rodriguez
+
+                     6 December 2026
+Dissertation Committee
+
+Joseph F. DeCarolis (Chair)
+Department Head and Professor, Engineering and Public Policy
+Carnegie Mellon University
+
+M. Granger Morgan
+Hamerschlag University Professor of Engineering
+Engineering and Public Policy; Electrical and Computer Engineering
+Carnegie Mellon University
+
+Paulina Jaramillo
+Trustee Professor, Engineering and Public Policy
+Carnegie Mellon University
+
+External Committee Member (Options)
+
+• Aayushya Agarwal — Professor, McGill University .
+• Bo Zeng — Professor, University of Pittsburgh.
+• Anderson de Queiroz — Professor, North Carolina State University.
+
+
+
+
+                                                i
+Contents
+
+1 Introduction                                                                                      1
+
+2 Can High Voltage Direct Current Help Solve the U.S. Transmission Crisis?                           3
+  2.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     3
+  2.2 New Technology and New Opportunities . . . . . . . . . . . . . . . . . . . . . . .             4
+  2.3 Private Developers Have Been Leading the Way on VSC-HVDC . . . . . . . . . .                   5
+  2.4 Transmission Project Costs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         6
+  2.5 Is Buried, and Out of Sight, Easier to Site? . . . . . . . . . . . . . . . . . . . . .         8
+  2.6 Regulatory Issues . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     12
+  2.7 Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       12
+
+3 Grid Cost and Emissions Externalities of US Data Center Loads with Temoa 16
+  3.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+  3.2 Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+  3.3 Discussion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+  3.4 Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+  3.5 Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+
+4 Exploring Power Transmission Link Prediction with GNNs for Congested
+  Electric Grids                                                                                  33
+  4.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+  4.2 Methodology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+  4.3 Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+  4.4 References . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+
+5 Proposed research: Siting and transmission expansion under BAAJA                                  47
+  5.1 Research question and contribution . . . . . . . . . . . . . . . . . . . . . . . . . .        47
+  5.2 Related methods and the research gap . . . . . . . . . . . . . . . . . . . . . . . .          47
+  5.3 Legislation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   48
+  5.4 Study design and scope . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        49
+  5.5 Geographic siting and candidate construction . . . . . . . . . . . . . . . . . . . .          50
+  5.6 Stage 1: Initial zonal Temoa runs . . . . . . . . . . . . . . . . . . . . . . . . . . .       50
+  5.7 Stage 2: Required DC validation and expansion . . . . . . . . . . . . . . . . . . .           51
+  5.8 Stage 3: Optional AC OPF validation and repair . . . . . . . . . . . . . . . . . .            51
+  5.9 Objectives, health, and ecological outcomes . . . . . . . . . . . . . . . . . . . . .         52
+  5.10 Validation and expected contribution . . . . . . . . . . . . . . . . . . . . . . . . .       52
+
+6 Timeline for Dissertation Completion                                                              57
+  6.1 Work plan and completion gates . . . . . . . . . . . . . . . . . . . . . . . . . . .          57
+
+
+
+
+                                                  ii
+Chapter 1
+
+Introduction
+
+This thesis examines how transmission constraints and electricity demand growth affect grid
+investment and public policy. Chapter 2, under review in Energy Policy, examines whether
+buried high-voltage direct-current transmission can help address the U.S. transmission
+crisis, including the value of reducing construction delays and uncertainty in equipment
+costs. Chapter 3 is an existing paper draft evaluating the bulk-system costs and emissions of
+forecast data-center loads and how three-pillars clean-electricity procurement can mitigate
+those impacts. That analysis uses Temoa, a regional linear capacity-expansion model of
+the U.S. energy system.
+    Chapter 4, coauthored with Sven Neubauer at ETH Zurich, contains the existing paper
+draft on transmission expansion and optimal transmission switching in congested grids.
+It combines geographic corridor cost proxies derived from Open Street Maps data with
+optimal-power-flow studies on subgraphs of a synthetic Texas network. This work explores
+graph neural networks for identifying useful network actions with lower compute than full,
+mixed-integer power flow solves. This chapter provides a methodological foundation for
+geographically informed candidate construction and network-action screening.
+    Chapter 5 presents the proposed next stage: under projected large-load growth and
+expanded transmission-permitting authority with BAAJA, how do economic, ecological,
+and public-health objectives change the location and buildout of reconductoring and
+new transmission, and how do zonal-to-nodal siting choices affect our estimates of those
+outcomes? Initial Temoa plans will be followed by a required DC OPF siting, validation,
+and expansion algorithm. An optional AC OPF validation and repair algorithm will test
+whether more detailed physics changes the selected sites and investments. The proposed
+study will focus on PJM, New York, and New England in the Eastern Interconnection.
+PJM will be the starting region. Connections to neighboring systems will be retained to
+represent imports and exports. The proposed study connects the regional planning in
+Chapter 3 with the geographic and network methods in Chapter 4.
+    The connecting question is how the physical and institutional constraints on electricity
+infrastructure shape the costs and consequences of keeping our lights on. Chapter 2
+considers transmission technologies’ costs and delays under a reluctant expansion policy;
+Chapter 3 considers generation procurement policy in a regional planning model; Chapter 4
+examines computational methods for geographically informed transmission expansion;
+and Chapter 5 tests the local investment, ecological, and public-health implications of
+alternative planning objectives now that the then-inmovable barriers of transmission siting
+appear to disappear with BAAJA’s Federal backstop in permitting.
+    Chapter 6 presents the staged work plan for completing the proposed research. Calendar
+
+
+                                             1
+dates and the dissertation defense schedule remain to be agreed on with the committee.
+
+
+
+
+                                          2
+Chapter 2
+
+Can High Voltage Direct Current
+Help Solve the U.S. Transmission
+Crisis?
+
+Dávid Jose Florez Rodriguez1 and M. Granger Morgan2
+
+
+Abstract
+For many decades high voltage DC transmission (HVDC) was only cost-effective for
+moving large blocks of power over very long distances. However, the emergence of newer
+VSC-HVDC technology has begun to make high voltage DC viable over shorter distances.
+Unlike high voltage AC (HVAC), high voltage DC cables can be buried for long distances,
+making them particularly attractive for moving power to shore from offshore wind. In
+terrestrial applications, buried cables may be installed in a timelier manner if they face less
+public opposition than conventional overhead transmission. Most existing and proposed
+applications of VSC-HVDC in the U.S. have been undertaken by independent transmission
+developers. This paper summarizes existing and proposed U.S. projects, reviews available
+cost data, and explores the possibility that in some situations buried HVDC may be a
+preferred strategy to meet at least some of the urgent U.S. need to build new high voltage
+transmission.
+
+
+2.1      Introduction
+Until the mid-1970s electricity demand in the United States grew at an exponential rate
+of over 5% per year. Then in the 1980s growth slowed to a nearly linear rate until about
+2007, after which growth almost stopped.
+    Those days have now ended (Figure 1). Demand for electricity in the United States
+has begun to grow rapidly as heat pumps are used to heat and cool buildings, electric
+vehicles need to be charged, heavy industry moves to electrify, and power demand from
+data centers and AI has begun to soar. Simultaneously, the US curtailed 20,000 TWh
+  1
+   Department of Engineering and Public Policy, Carnegie Mellon University.
+  2
+   Department of Engineering and Public Policy and Department of Electrical and Computer Engineering,
+Carnegie
+  Mellon University.
+
+
+                                                 3
+of non-dispatchable generation in 2024 due to transmission congestion (Wilson, 2025).
+Meeting the growing demand in a manner that is resilient and affordable will require a
+substantial expansion of U.S. transmission capacity.
+    In its national transmission needs study, the U.S. Department of Energy concluded
+that interregional transmission capacity in the U.S. may need to grow by three times
+or more by 2040. Other expert studies have reached similar conclusions. (DOE, 2023,
+2024; NASEM, 2021; Shreve et al., 2024) Yet for a variety of reasons, including mixed and
+often counterproductive incentives that confront key players, institutional and regulatory
+obstacles, and frequent public opposition to new construction, to date the US has been
+unable to rise to the challenge of meeting this need (Yozwiak et al., 2026; Americans for a
+Clean Energy Grid, 2023; NASEM, 2021)
+    In this paper, we explore whether newer, more flexible, high-voltage DC technology,
+especially in the form of buried cables, may be able to play a significant role in meeting
+the need to expand the capacity of the US transmission system.
+
+
+
+
+      Figure 1: Evolution of U.S. electricity demand since 1950. For a variety of
+      reasons demand is once again growing rapidly. Meeting this new demand in a
+      resilient and affordable way will require new transmission.
+
+
+
+
+2.2      New Technology and New Opportunities
+Historically, it was only cost effective to use high-voltage direct current technology to move
+large blocks of power from point-to-point over long distances (with no “tap-off” along the
+way). These systems employed line commutated converters to convert between AC and
+DC and are called LCC-HVDC systems. For example, since 1970 in the US the 1360 km
+Pacific Intertie has used LCC technology to move hydro power from the Bonneville Power
+Administration in the Pacific Northwest to Southern California - and now often during
+the day, to move excess solar power from California back to the northwest.
+    When they were first adopted in the 1950s, LCC systems used mercury arc “valves”
+(rectifiers). Beginning in the 1970s that technology was replaced by solid state thyristors.
+Today thyristors used in such applications are a mature technology (Pavlidis et al., 2006)
+and are still used for lines intended to make large transfers over long distances such as in
+the 3,324 km ±1100 kV 12 GW Changji-Guquan east-west line in China.
+
+                                              4
+    The development of insulated gate bipolar transistors (IGBTs) has brought a trans-
+formation in high-voltage DC (Pavlidis et al., 2025). Today, using a strategy that is
+termed voltage source conversion, or VSC-HVDC, several dozen new systems have been
+installed around the world to move modest amounts of power over distances of 10s to
+many hundreds of kilometers.
+    Because of capacitance effects and associated losses, it is not technically feasible to
+move HVAC significant distances in underwater or underground cables. However, HVDC
+can be moved many hundreds of kilometers using such cables. For this reason, one of the
+earliest and largest applications of VSC-HVDC has been to move power along the seabed
+into shore from offshore wind facilities, initially in the North Sea and now widely around
+the world.3 In transmission losses, HVDC can also outperform HVAC by a few percentage
+points per 1,000 km (ICF, 2018; MacDonald, 2025). This can lead to additional tens of
+millions of present-day dollars in wholesale energy sales over the project lifetime4 . VSC
+has also been proposed in the literature and deployed in practice to target the instability
+of strained HVAC grids where there is a need to manage renewable energy and reactive
+power (Hamidi, 2025; Pan, 2008).
+
+
+2.3      Private Developers Have Been Leading the Way
+         on VSC-HVDC
+While many VSC-HVDC systems are being installed today, to date in the United States
+most such projects are being undertaken by independent transmission developers (Table
+1) and not by the major investor-owned utilities (IOUs) that own and operate much of the
+US high voltage system.
+    These projects fall into three broad categories: 1) overhead HVDC lines such as the
+Sun Zia project being built by Pattern Energy Inc. to move solar power from Central
+New Mexico to load centers further west; 2) overhead HVDC lines such as three being
+developed by Grid United Inc. to create asynchronous connections between the Eastern
+and Western interconnection, and 3) buried HVDC cables, such as the Champlain-Hudson
+Power Express project now completed that Transmission Developers Inc. has built to move
+power from Quebec to New York City and the SOO Green project proposed by energyRe
+Inc. that would move wind power from the mid-west region (MISO) to the eastern region
+(PJM).
+    The Champlain-Hudson Power Express project should begin operation within the
+coming year. In contrast, while it has secured needed state approvals, the SOO Green
+project has experienced difficulties in securing an interconnection to PJM. In an extensive
+econometric analysis, Ham et al. (2026) have shown that incumbent generators have
+a strong incentive to work to block interregional interconnections that could introduce
+lower-cost power to their market. It is unclear whether this has been a factor in the case of
+SOO Green’s efforts to secure an interconnection. Additionally, both overhead and buried
+HVDC require a smaller corridor than the equivalent HVAC transmission project, which
+can help secure right of way (MacDonald, 2025; ICF, 2018).
+    There have been relatively few VSC-HVDC projects proposed by U.S. investor-owned
+   3
+     See a global list of LCC and VSC projects: https://en.wikipedia.org/wiki/List_of_HVDC_pro
+jects
+  For a map of projects see: https://www.hvdcworld.com/hvdc-map?authReq=true
+   4
+     Assuming a 1.8 GW line with average 50%-line loading over 40 years with a 7% discount rate.
+
+
+                                               5
+utilities (IOUs). One recent exception is the proposal by Minnesota Power to upgrade the
+converter stations on the Square Butte HVDC line, which allows them to import power
+from North Dakota. The converter stations for this line, which was originally built in 1977
+using LCC-HVDC, are now being replaced with VSC-HVDC technology. In considering
+Minnesota Power’s application the Minnesota PUC (MI, 2024) noted:
+
+       [upgrading with] LCC HVDC converters [would] require additional supporting
+       system upgrades, the cost of which tends to result in a more equal cost
+       comparison between the two technologies, particularly in the rapidly changing
+       operational environment created by the clean energy transition. Even then,
+       the inherent advantages of VSC technology make it
+       nearly impossible to develop a comprehensive alternative utilizing LCC con-
+       verters. . .
+       Accordingly, Minnesota Power’s proposed use of VSC converters is reasonable
+       and prudent for the modernization project.
+
+    Another proposal by an IOU to build a VSC-HVDC line involves an underground
+HVDC cable project to be built by Dominion Energy within the state of Virginia along an
+existing transmission right of way. This project recently received planning approval from
+PJM (Howland, 2026)
+
+
+2.4       Transmission Project Costs
+Figure 2 displays the main elements that make up the cost of HVAC and HVDC transmission
+lines. The cost per km of single circuit HVAC and HVDC overhead transmission lines
+varies considerably depending on terrain, local land use, and the cost of materials.5 These
+costs include the cost of supporting structures (~25% of total cost), conductors, labor, and
+the cost of acquiring right of way.
+    Based on data available from the literature, industry and regional transmission orga-
+nizations (MacDonald, 2025; MISO, 2024; NextGen, 2020; AEP, 2007) we assume the
+average cost per km of 345kV HVAC lines to be approximately $2.4 million in 2026 dollars
+and the average cost per km of 500kV HVAC lines to be approximately $2.9 million in
+2026 dollars. Because they involve only two conductors the cost per km of HVDC lines
+is typically somewhat lower than that of an equivalent HVAC line in the same setting,
+averaging around 2.5 to 5 million 2026 dollars per km for a 500 kV line (MISO, 2024).
+    While the cost per km of overhead HVDC lines themselves may be cheaper, they
+require AC/DC converters at each end of the line or wherever along the line there is a
+tap-off to the HVAC system. The several global companies that are marketing VSC-HVDC
+converter station technology have been very reluctant to provide even approximate costs
+for such stations. This absence of solid data is significantly impeding public discourse on
+whether, and how much, the use of VSC-HVDC can help to meet the need for expanded
+transmission capacity in the U.S.
+
+
+
+
+   5
+    . Over recent decades steel prices have sometimes varied from year to year by more than a factor of
+two.
+
+
+                                                  6
+        Table 1: Summary of VSC-HVDC systems operating, under development, or proposed in the U.S., by entities that are not investor-owned utilities. Data sources for this
+    table are listed in the SI.
+
+    Project               Status              Voltage              Capacity             Overhead              UG/UW Length         Est. or orig. cost Present cost 106
+                                              kV                   MW                   length                km                   106 US$            US$
+                                                                                        km
+    Cascade Renewable     P                                        1100                 0                     ~130                 1600                 ~1700
+    Transmission                                                                                                                   Yr=2023
+    Champlain Hudson      UC                  ±400                 1250                 0                     546                  4500                 $6000
+    Cross Sound cable     O                   ±150                 330                  0                     39                   125                  $220
+                                                                                                                                   Yr=2002
+    Gran Belt Express     P                   ±600                 5000                 1294                  0                    11000                $11000
+    Hudson Project        O                   345                  660                  12                    12                   850                  ~$1200
+                                                                                                                                   Yr=2013
+    Inter Mountain        Up                  ±500                 2,400                785                   0                    2,700                2,700
+    project
+    N Planes connector    P                   ±525                 3000                 676                   0                    3600                 3600
+    NE Clean Power        P                   ±345                 1000                 0                     247
+    link
+    Neptune project       O                   500                  660                  0                     105                  600                  ~930
+                                                                                                                                   Yr=2007
+7   Pecos West Intertie   P                   ±525                 1500                 ~450                  0                    >1000
+    SFO Trans Bay         O                   ±200                 400                  0                     85                   505                  ~750
+    cable                                                                                                                          Yr=2010
+    SOO Green             P                   ±525                 2100                 0                     563                  2500                 2500
+    Southern Spirit       P                   ±525                 3000                 ~515                  0                    >2600                >2600
+    S. Spirit converter   P                   na                   na                   na                    na                   300                  300
+    station
+    Square Bute           P                   ±250                 900                  740                   na                   600-940              600-940
+    Upgrade
+    Sun Zia               UC                  ±525                 3000                 890                   0                    1800                 1800
+    Three Corners         P                   ±525                 3000                 ~480                  0                    ~1500                ~1500
+    connector
+
+
+        Status: P = proposed; UC = under construction; Up = LCC to VSC upgrade; O = Operating as of <Yr. = date>
+ Figure 2: Cost elements of HVAC transmission lines (above) and HVDC transmission
+lines (below). An HVAC line can support power flow in either direction. In most cases the
+ same is true for an HVDC line. The converter stations required for the HVDC line are
+ substantially more expensive than the substations for the HVAC line. Since the typical
+DC line only requires two primary conductors the cost per kilometer of such a line can be
+lower than the AC line which requires a separate conductor for each of the three phases.
+
+    We have found a handful of publicly available statements about the cost of specific
+VSC-HVDC converter stations in the U.S. First, a 2010 filing with the New York Public
+Service Commission in connection with their ±400kV 1.25 GW Champlain Hudson Express
+project, Transmission Developers Inc. reported that the “. . . turn-key contract [from
+ABB] for the manufacture and installation of the 1 GW Yonkers HVDC converter station
+is $207 million (~$310 in 2026 dollars). Second, a news story (McRae, 2026) reporting on
+a change in plans for Pattern Energy Inc., the ±525 kV 3 GW Southern Spirit project
+references “a $300 million converter station in Lowndes County.” Third, a 2022 report by
+NextGen Highways and The Ray (2020) reported a “conservatively estimated $200M/GW
+per converter” (~$250 in 2026 dollars). Fourth, planning filings with Dominion Energy
+regarding a recent PJM buried HVDC project cite a cost of $250M/GW per converter
+(Howland, 2026). Fifth, a linear cost model derived from European projects reported a
+fixed cost of $54M and an additional $143M/GW (Hartel, 2018). Sixth, MISO reports
+costs of $490M and $660M respectively for the two power capacities we study here. And
+finally, MacDonald (2025) reports costs of 1 GW VSC converter station costs in the UK
+of up to $430 million.
+    Together, these estimates suggest a necessary investment of between $230M and $430M
+per GW per converter.
+
+
+2.5     Is Buried, and Out of Sight, Easier to Site?
+Virtually every proposal to build a new overhead transmission line, whether it is HVAC or
+HVDC, encounters public opposition, typically based on concerns about aesthetics, land
+
+
+
+
+                                           8
+use,6 property values, and potential risks from exposure to electric and magnetic fields7
+(Furby et al. 1988, Keir et al., 2014). While there is a lot of anecdotal discussion, to
+date the only refereed literature on public attitudes toward buried HVDC lines is from
+studies conducted in Europe almost a decade ago (Lienert et al., 2018; Mueller et al. 2017,
+2019a&b; Menges & Beyer, 2014).
+    Despite the lack of systematic empirical evidence that the U.S. public may be less
+concerned about high voltage transmission when it uses buried cables, the fact that both
+the Champlain-Hudson Power Express and SOO Green projects (Table 1) involve the use of
+underground or underwater cables, suggests that these developers believe undergrounding
+will make otherwise difficult or impossible siting more straightforward.
+    There are limited public data on the cost of buried HVDC cable. NextGen and The
+Ray (2022) report the cost for buried cable as “$1-2 million per GW-mile” or 0.7 to 1.4
+million per GW-km in 2026 dollars. Subtracting converter costs and then dividing by
+project wattage and distance, using converter costs between $230M and $430M per GW
+from our summary above in Table 1, we infer a similar range of $1.2M to $1.9M per
+GW-km from the values reported in Table 1 for the SOO Green project.8 Because we do
+not consider it plausible that in the foreseeable future buried HVDC cables will be less
+expensive than equivalent overhead HVDC lines, in the analysis that follows we use the
+overhead line cost as a lower bound on the cost of buried cable and adopt an upper bound
+of $2M per GW-km.
+    Most of the proposed 563 km SOO Green project would be built within railroad
+right-of-way. A WRI report (Hack and Rogers, 2025) on that project notes that “. . . the
+conspicuous lack of opposition to SOO Green - one of the few undergrounded long-distance
+lines in the U.S. - shows the potential value of undergrounding as a tool for quelling
+resistance in host communities.”
+    As Terry Boston, (2026), former CEO of PJM has noted, when construction of a major
+new line “is delayed by eight to ten years. . . losses compound into tens of billions of dollars.”
+    To further elaborate the choice between overhead transmission that could face significant
+delays and buried HVDC cable systems that might be built more rapidly, we conduct a
+series of parametric analyses. We focus on AC and DC line voltages of ~345 kV and ~500
+kV and assume capacities of 1.8 GW and 2.6 GW respectively. Table 2 reports the other
+values assumed.
+    Figure 3 compares the approximate cost of 345kV and 500kV HVAC overhead lines
+along with the approximate cost of an overhead HVDC line based on the values in Table 2.
+
+
+
+
+   6
+     An HVDC line of a given capacity typically uses somewhat less land for right of way than an equivalent
+HVAC line, however we are not aware of evidence in the limited literature on public preferences that this
+has made them more publicly acceptable.
+   7
+     Of course, an HVDC line does not create AC electric or magnetic fields, but this fact gets lost in most
+public discourse about exposure to transmission line fields.
+   8
+     Because the Champlain-Hudson, NE Clean Power, Trans-Bay, and Cross Sound projects all involve
+underwater systems we do not include similar back calculations in our range for buried HVDC costs.
+
+
+                                                     9
+   Table 2: values in parametric analysis.
+
+Voltage                        ~345 kV                       ~500 kV
+
+AC overhead line, $M/km * 2.4                                2.9
+DC overhead line, $M/km * 1.7                                1.8
+DC buried cable,               Lo = $1.7 Hi = $3.6           Lo =$1.8 Hi = $5.2
+$M-km. **
+Line capacity, GW †            1.8                           2.6
+2X AC substation, $M *         40                            60
+2X DC Converter, $M ††         Lo = 830 Hi = 1,500           Lo = 1,200 Hi = 2,200
+
+    * Averages from Table 4.1 in MISO (2024) updated to 2026 dollars.
+    ** Summary of review of cost ranges in this paper.
+    †. Capacity of HVAC lines is a function of length, line design and network context.
+    These values come from Table 3.1 1 in MISO (2024) updated to 2026 dollars and are
+relevant for
+    lines of a few hundred km for which stability is not a major constraint.
+    †† Summary of review in this paper that cost ranges from $230M to $430M per GW
+
+
+
+
+Figure 3: Comparison of the approximate cost of A. (left) ~345 kV HVAC overhead line
+with a capacity of a 1.8 GW with buried HVDC cable of similar capacity and B. (right)
+ ~500 kV HVAC overhead line with a capacity of 2.6 GW with buried HVDC cable of
+similar capacity. The ranges of values for converter stations and line cost per kilometer
+       are based on the preceding discussion with values summarized in Table 2.
+
+    To explore the possibility that a buried cable line might be built with less delay than
+an overhead line, in each case we compute the net present value of the project assuming a
+delay of five and ten years between the time the buried cable can be completed and when
+the HVAC or HVDC overhead line can be completed.
+    If we assume that each year of delay imparts a delay cost Cdelay , the present cost of
+such delay over N years with a discount rate of r is:
+
+                                             10
+                                          ,
+   then the cost of a buried HVDC cable would be equivalent to the NPV of a delayed
+overhead HVAC line when
+
+
+   Or,
+
+
+                                   .
+    Figure 4 explores the minimum annual delay costs that would motivate choosing a
+more costly buried HVDC cable over a lower cost but delayed overhead HVAC line. This
+figure assumes 345 kV and 500 kV lines that can only be built after delays of 5 and 10
+years with respect to when the HVDC buried cable could be installed assuming r = 0.07.
+The reason that the lo/lo plots decrease with distance and the hi/hi plots increase with
+distance is that the low cost/km of buried cable assumed in Table 2 is less than that of
+the cost/km of an overhead HVAC line while the reverse is true for the high cost/km.
+    For calibration, note that the average cost of bulk power in the United States has been
+running between $30 and $60 per MWh. At a line capacity factor of 50% and a bulk power
+cost of $45 per MWh the annual value of power moved through the ~345kV line with a
+capacity of 1.8GW would be roughly $350 million. The analogous number for the ~500kV
+line with a capacity of 2.6GW is over $500 million,
+    Hence for all but the highest converter and buried cable costs, for lines of a several
+hundred kilometers the buried cable HVDC option would be preferred if it could be built
+promptly.
+
+
+
+
+  Figure 4: The minimum annual delay cost at which a buried HVDC cable would be
+ preferred to an overhead HVAC line that is delayed by 5 years (solid lines) or 10 years
+(dashed lines). As explained in the text, for most lines of a few hundred kilometers, the
+       buried cable HVDC option would be preferred if it could be built promptly.
+
+
+
+                                            11
+2.6      Regulatory Issues
+All transmission projects being built in the U.S. require a variety of environmental and other
+regulatory approvals. While some that are being built by private transmission developers
+may not require approval by public utility commissions, virtually all transmission lines
+proposed by an investor-owned utility will require such approval. Public utility commissions
+are anxious to hold costs down, so all other things being equal they will choose the lowest
+cost option.
+    Whether a commission would approve a more expensive underground HVDC cable
+project over a less expensive above ground HVAC line that is likely to face significantly
+greater delays due to environmental permitting and public opposition, will depend upon
+the strength of the arguments that can be developed and the make-up and perspectives of
+the commission. There are circumstances under which a commission has approved higher
+cost projects over a lower cost alternative. These include situations in which a project
+that is more expensive in the short run will result in lower costs and/or other consumer or
+system benefits in the long run. For example, commissions in both Texas and California
+have approved such projects (e.g. PUCT, 2025;
+    CPUC, 2009). At the same time, there have been recent disagreements about such
+issues among the PUCs in several Midwestern states (ICC et al., 2025).
+    More expensive alternatives may sometimes be approved over lower cost alternatives
+when they provide higher reliability, lower outage risk, and various technical benefits, such
+as greater transfer capability, lower losses, and better voltage support. Finally, commissions
+have also worked to better advance state policy goals such as decarbonization, and equity
+for disadvantaged customers (CPUC, 2025a, b).
+    If the U.S. is to see wider adoption of more expensive HVDC buried cable projects built
+by investor-owned utilities, project developers, academics and others will need to develop
+strategies by which the probability and cost of delay can be better and more reliably
+estimated. Since interstate lines will require approval from two or more commissions, it
+will be important for regulators to develop a shared view of how these issues can be best
+addressed. In the U.S., given the urgency of expanding the country’s transmission capacity,
+this would be a good topic for consideration by a working group in NARUC (the National
+Association of Regulatory Utility Commissioners).
+
+
+2.7      Summary
+The U.S. faces an urgent need to expand the capacity of the high-voltage transmission
+system. In some situations, newer HVDC cables that could be buried, appear to offer an
+advantage over conventional overhead HVAC, if those systems can be installed with less
+delay. Both public and private transmission developers should include serious consideration
+of this alternative as they work to meet the rapidly growing need.
+
+
+Acknowledgment
+We thank Paulina Jaramillo, Ramteen Sioshansi, Madeline Yozwiak and Patti Steranchak
+for assistance with this work. Support has come from the Carnegie Mellon Electricity
+Industry Center and the Alfred P. Sloan Foundation.
+
+
+
+                                             12
+References
+D. Arent, L. Heath, N. Kaufman (2026). Unlocking Transmission Efficiency through Grid
+Enhancement Solutions. Columbia Center on Global Energy Policy. Available online at:
+https://www.energypolicy.columbia.edu/publications/unlocking-transmissio
+n-efficiency-through-grid-enhancement-solutions/
+    Boston, T. (2026). Speed-to-power pays for itself, T&D World, March issue, p 42
+    E. Chojkiewicz, U. Paliwal, N. Abhyankar, C. Baker, R. O’Connell, D. Callaway,
+& A. Phadke (2024). Accelerating transmission capacity expansion by using advanced
+conductors in existing right-of-way, Proc. Natl. Acad. Sci. U.S.A. 121 (40) e2411207121.
+Available online at: https://doi.org/10.1073/pnas.2411207121
+    CPUC (2009). Decision Granting a Certificate of Public Convenience and Necessity
+for the Tehachapi Renewable Transmission Project
+(Segments 4-11).
+    CPUC (2025a). CPUC Advances building decarbonization with customer focused
+reforms. Available online at: https://www.cpuc.ca.gov/news-and-updates/all-new
+s/cpuc-advances-building-decarbonization-with-customer-focused-reforms#:
+~:text=The%20California%20Public%20Utilities%20Commission%20(CPUC)%20has,
+no%20cost%20for%20income%2Dqualified%20and%20under%2Dserved%20customers
+    CPUC (2025b). CPUC Streamlines Electric Transmission Permitting Process. Available
+online at:
+    https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-streamlines-ele
+ctric-transmission-permitting-process
+    DOE (2023). National Transmission Needs Study,162pp.
+    DOE (2024). National Transmission Planning Study, Chapter 2: https://www.ener
+gy.gov/gdo/national-transmission-planning-study
+    Furby, L., Slovic, P., Fischhoff, B., & Gregory, R. (1988). Public perceptions of electric
+power transmission lines. Journal of Environmental Psychology, 8 (1), 19-43.
+    Hack, J., & Rogers, J. (2025). Community Benefits Snapshot: SOO Green Transmission
+Line Community Engagement and Benefits. WRI report. Available online at:
+    https://www.wri.org/snapshots/community-benefits-snapshots-soo-green-t
+ransmission-line-community-engagement
+    Ham, D., Kay, O., & Hausman, C. (2026). Transmission lowers US generation costs,
+but generator incentives are not aligned. Proceedings of the National Academy of Sci-
+ences, 123 (9), e2524463123.
+    Hamidi, M, & Asadbeygi, A. "Optimal Planning of Flexible Hybrid Renewable Energy
+Microgrids for Decarbonized Multi-Vector Energy Systems." Proceedings of the ASME
+2025 International Mechanical Engineering Congress and Exposition. Volume 6: Energy.
+Memphis, Tennessee, USA. November 16–20, 2025. V006T09A022. ASME. https:
+//doi.org/10.1115/IMECE2025-167056
+    Howland, E (2026). PJM board approves $11.8B transmission expansion plan, Utility
+Drive. Available online at:
+    https://www.utilitydive.com/news/pjm-rtep-transmission-expansion-pla
+n-dominion-nextera-exelon/812311/#:~:text=Dominion%20Energy%20utility%20l
+ands%20$4.8,Mid%2DAtlantic%20and%20Midwest%20footprint.
+    Hu, M., Safari, N. & Waenink, J. (2023). Transmission System Utilization Concepts
+and 2022 Assessment. Alberta Electric System Operator. Available online at: https:
+//www.aeso.ca/assets/Uploads/grid/transmission-utilization-map/Tx-Utiliza
+
+
+                                             13
+tion-Assessment-2023.pdf
+    ICC et al. (2025). Comments to the FERC from the Illinois Commerce Commis-
+sion, Michigan Public Service Commission, Minnesota Public Utilities Commission, And
+Public Service Commission of Wisconsin in opposition to the complaint of the concerned
+commissions. FERC
+    Docket No. EL25-109-000.
+    ICF, EIA (2018). Assessing HVDC Transmission for Impacts of Non-Dispatchable
+Generation. Available online at: https://www.eia.gov/analysis/studies/electrici
+ty/hvdctransmission/
+    Keir, L., Watts, R., & Inwood, S. (2014). Environmental justice and citizen perceptions
+of a proposed electric transmission line. Community Development, 45 (2), 107-1
+    Kemp, J.M., Millstein, D., Gorman, W., Jeong, S. & Wiser R. (2025). Electric
+transmission value and its drivers in United States power markets. Nat Commun 16, 8055.
+    https://doi.org/10.1038/s41467-025-63143-5
+    Lienert, P., Sütterlin, B., & Siegrist, M. (2018). Public acceptance of high-voltage
+power lines: The influence of information provision on undergrounding. Energy Policy, 112,
+305-315.
+    MacDonald, M. (2025). A Comparison of Electricity Transmission Technologies: Costs
+and Characteristics. Report prepared for the Institute of Engineering and Technology.
+Available online at:
+https://www.theiet.org/impact-society/sustainability-and-climate-change/
+iet-electricity-transmission-technologies-report
+    McRae, E (2026). Ask The Dispatch: What happened to the $700M transmission
+line planned to cut through the Golden Triangle? The Dispatch. Available online at:
+https://cdispatch.com/news/ask-the-dispatch-what-happened-to-the-700m-tra
+nsmission-line-planned-to-cut-through-the-golden-triangle/
+    Menges, R., & Beyer, G. (2014). Underground cables versus overhead lines: Do cables
+increase social acceptance of grid development? Results of a Contingent Valuation survey
+in Germany. International Journal of Sustainable Energy Planning and Management, 3,
+33-48.
+    MI (2024). State Of Minnesota Office of Administrative Hearings, In the Matter of the
+Application of Minnesota Power for a Certificate of Need for the HVDC Modernization
+Project in Hermantown, Saint Louis County. Available online at:
+    https://apps.commerce.state.mn.us/eera/web/project-file/12867
+    MISO (2024). Transmission Cost Estimation Guide for MTEP24, 47pp. Available
+online at
+    https://cdn.misoenergy.org/20240501%20PSC%20Item%2004%20MISO%20Transmi
+ssion%20Cost%20Estimation%20Guide%20for%20MTEP24632680.pdf
+    Moseman, A. (2024). This Essential Element of the Power Grid Is in Critically Short
+Supply. IEEE Spectrum. Available online at: https://spectrum.ieee.org/transforme
+r-shortage
+    Mueller, C. E., Keil, S. I., & Bauer, C. (2017). Effects of spatial proximity to
+proposed high-voltage transmission lines: Evidence from a natural experiment in Lower
+Saxony. Energy Policy, 111, 137-147.
+    Mueller, C. E., Keil, S. I., & Bauer, C. (2019a). Underground cables vs. overhead
+lines: Quasi-experimental evidence for the effects on public risk expectations, attitudes,
+and protest behavior. Energy Policy, 125, 456-466.
+    Mueller, C. E. (2019b). Effects of spatial proximity to proposed electric power lines
+
+
+                                            14
+on residents’ expectations, attitudes, and protest behavior: A replication study. Energy
+Policy, 130, 341-346.
+    NASEM (2021). The Future of Electric Power in the United States, 317pp. Available
+online at:”
+    https://www.nationalacademies.org/projects/DEPS-BEES-17-02
+    NextGen Highways (2022). Fact sheet: Introduction to Buried High-Voltage Direct
+Current Transmission for Departments of Transportation. Available online at:
+    https://nextgenhighways.org/wp-content/uploads/2023/01/NGH_Introductio
+n-Buried-HVDC-Transmission-DOTs.pdf
+    NIAC (2024). Addressing the Critical Shortage of Power Transformers to Ensure
+Reliability of the U.S. Grid. Available online at: https://www.cisa.gov/sites/defau
+lt/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power
+%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Rep
+ort_06112024_508c_pdf_0.pdf
+    Pan, J., Nuqui, R., Srivastava, K., Jonsson, T., Holmberg, P., & Hafner, Y. J. (2008,
+November). AC grid with embedded VSC-HVDC for secure and efficient power delivery.
+In 2008 IEEE Energy 2030 Conference (pp. 1-6). IEEE.
+    Pavlidis, S., Reed, L., & Morgan, M. G. (2026). Expert views of power electronics in
+the future high voltage power system. Progress in Energy, 8 (1), 015003.
+    Shreve, N., Zimmerman, Z., & Gramlich, R. (2024). Fewer New Miles: The US
+Transmission Grid in the 2020s. Americans for a clean energy grid. Available on-
+line at: cleanenergygrid.org/wp-content/uploads/2024/07/GS_ACEG-Fewer-New-Miles-
+Report-July-2024.pdf
+    PUCT (2025). PUCT Approves Plan for the First Extra High Voltage Transmission
+Lines in ERCOT Region. Available online at: https://ftp.puc.texas.gov/public/p
+uct-info/agency/resources/pubs/news/2025/PUCT_Approves_Plan_for_the_First
+_Extra_High_Voltage_Transmission_Lines_in_ERCOT_Region.pdf
+    Transmission Developers Inc (2014). Exhibit 9 on Cost of Proposed Facility in a filing
+with the New York Public Service Commission. Available online at:
+    https://documents.dps.ny.gov/public/MatterManagement/CaseMaster.aspx?M
+atterCaseNo=10-T-0139
+    Wilson, A. (2025) Grid congestion remains key issue as data center load growth stresses
+system. S&P Global: Market Intelligence. Available online at: https://www.spglobal
+.com/market-intelligence/en/news-insights/research/2025/10/grid-congestio
+n-remains-key-issue-as-data-center-load-growth-stresses-system
+    Yozwiak, M., Victor, D.G and Morgan, M. G. (2026). Fixing the Power Transmission
+Crisis,
+    working paper Department of Engineering and Public Policy, Carnegie Mellon Univer-
+sity.
+
+
+
+
+                                            15
+Chapter 3
+
+Grid Cost and Emissions
+Externalities of US Data Center
+Loads with Temoa
+
+David J. Florez Rodriguez, Paulina Jaramillo and Joseph Decarolis
+   This chapter contains the three-pillars paper draft dated 5 December 2026.
+
+
+
+
+                                          16
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                                   Author et al
+
+
+                 Journal Name
+
+                 PAPER
+Crossmark
+RECEIVED
+dd Month yyyy
+                 Grid Cost and Emissions Externalities of US Data Center Loads
+REVISED
+dd Month yyyy
+                 with Temoa
+                 David J. Florez Rodriguez1 , Paulina Jaramillo1,2           and Joseph Decarolis1
+                 1 Engineering and Public Policy, Carnegie Mellon University, Pittsburgh, PA, USA
+                 2 Civil and Environmental Engineering, Carnegie Mellon University, Pittsburgh, PA, USA
+                 ∗ Author to whom any correspondence should be addressed.
+
+
+
+                 E-mail: @gmail.com
+
+                 Keywords: energy modeling, grid planning, data centers, emissions,
+
+
+                 Abstract
+                 Data centers may add gigawatts of load to the US grid in the coming years. New
+                 generation will be necessary to feed their data centers and cooling. The type of generation
+                 that grid regulators and industry actors decide to build will impact the nation’s grid
+                 reliability, public electricity costs, and national emissions. We model possible grid futures
+                 exploring ‘three pillars’ regulation that would require data center loads to be met with
+                 renewable energy that is (1) additional, (2) hourly-matched, and (3) deliverable.
+                 Additional scenarios also explore partial regulation of data centers and uncertainties in
+                 future demand, electricity prices, and grid development. These simulations find higher
+                 local energy prices and emissions without regulation supporting renewable generation to
+                 supply data center loads. If properly regulated, data center load growth over future
+                 decades can add valuable resiliency to the grid and keep its electricity affordable to all.
+
+                 1 Introduction
+                 Data center loads made up about 1% of global energy use [1] and 2% of US energy use in 2020 [2].
+                 By 2024, these data centers consumed almost 5% of US electricity generation [2]. The US Energy
+                 Information Agency (EIA) estimates they’ll consume between 8% and 10% of US Electricity in
+                 2050 [3]. This large electric load requires large infrastructure investments. Industry reports see
+                 40% higher annual utility investments in 2026 compared to 2020 [4], with data center’s exponential
+                 growth in a time of grid stress as one reason. In the last PJM capacity auction, new data center
+                 loads have comprised 40% of the total cost, and the capacity auction fell 6 GW short of their
+                 reliability goal [5]. On the ground, data center perception struggles as about $130B across 75
+                 projects have been blocked or delayed in 2026 [6], and dozens of municipalities across various states
+                 have passed bans on new data center construction [7]. AI does have some benefits, from Alpha Fold
+                 [8, 9] to improved grid optimization [10, 11]. Nevertheless, since data centers impact the grid,
+                 environment, and the lives around these systems, regulation can prevent data center growth from
+                 “moving too fast, and breaking things”.
+                     One method of regulation may be the three pillars. Deployed in the US, Europe, and partially
+                 in Canda, for regulating and alloting tax credits to green hydrogen [12, 13, 14]. There’s
+                 international academic literature already exploring why each of the three pillars is needed to control
+                 emissions of electrolytic hydrogen [15, 16]. data center grid siting [17], regulation [18, 19], emissions
+                 [20] and derived health impacts have also been explored in academic literature [21]. Moreover,
+                 regulators have already mobilized to regulate data center loads. E3 notes dozens of large load tariffs
+                 in response to data center loads weighting down the public grid [22], the Ratepayer Protection Act
+                 passed the U.S. House of Representatives this September [23], and various industry, and regulatory,
+                 actors are currently exploring how to manage these new sizeable data center loads [24].
+                     Our contribution is evaluating a number of regulatory policies for the regulation of new data
+                 center loads. To the best of our knowledge, we are the first work to evaluate policy impacts on data
+                 center load adoption throughout the continuous US. We do this at an hourly resolution and for 26
+                 regions defined by ISO/RTO boundaries and NERC assessment areas. We produce national and
+                 per-region estimates for costs, emissions, capacity expansion and generation profile impacts of
+
+                                                            17
+
+                                                               1
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                                Author et al
+
+
+
+                 explored policies. We do this at various ‘coverage’ levels. These are the percents of data center load
+                 under three pillars regulation to procure renewable energy.
+
+                 2 Results
+                 We compare electricity-system outcomes without data centers, with unregulated data center
+                 demand, and with three-pillars clean electricity requirements applied to a fraction of each region’s
+                 hourly data center load. Coverage denotes this required fraction; the completed policy cases test
+                 10, 20, 30, 40, 60, 80, 90, and 100%, with selected figures displaying the 20-percentage-point subset.
+                 The following results distinguish outcomes in the final modeled year, 2040, from annual averages
+                 over the represented years 2027–2044; costs and electricity used to calculate average system costs
+                 are discounted to 2027 at 2% annually.
+
+                 2.1 Clean procurement expands renewable generation and storage capacity
+                 Standing generation and storage capacity rises from about 1.27 TW in 2027 to 1.84 TW in 2040
+                 without data centers, 2.02 TW with unregulated data centers, and 2.23 TW with full three-pillars
+                 coverage (figure 1). These totals correspond to growth of approximately 45, 59, and 76%,
+                 respectively, relative to the 2027 fleet. Relative to unregulated data centers, full coverage adds
+                 approximately 135 GW of solar and 104 GW of battery capacity, while wind capacity falls by
+                 about 19 GW and natural-gas capacity by about 11 GW; battery capacity consequently increases
+                 by about 79%.
+
+                 2.2 Public average costs fall as procurement requirements increase
+                 Unregulated data centers raise the national public average system cost from approximately $37.8 to
+                 $42.1/MWh, an increase of about 11% (figure 2). Increasing coverage to 60% brings this cost close
+                 to the no-data-center benchmark, at $38.1/MWh, and 80% is the first tested level below it; full
+                 coverage lowers it to $35.8/MWh. Full coverage therefore reduces public average system cost by
+                 approximately 15% relative to unregulated data centers and by 5% relative to the no-data-center
+                 case.
+                     Data center average system cost increases from approximately $53/MWh at 20% coverage to
+                 $106/MWh at full coverage. The 20% case is slightly below the combined-cycle gas comparison of
+                 $55/MWh, whereas higher coverage increasingly shifts procurement costs to data centers. These
+                 modeled cost allocations describe average system costs under the assumed payment arrangement,
+                 rather than observed retail tariffs.
+                     National annual-average CO2 emissions over 2027–2044 rise from approximately 1.59 Gt/year
+                 without data centers to 1.71 Gt/year without procurement requirements. Full coverage lowers the
+                 annual average to 1.58 Gt/year, about 7% below the unregulated case and slightly below the
+                 no-data-center benchmark. This annual-average result does not imply that emissions return to the
+                 benchmark in every modeled year.
+
+                 2.3 Total system costs increase despite lower public average costs
+                 Total discounted system cost increases from approximately $2.80 trillion without data centers to
+                 $3.12 trillion with unregulated demand and $3.43 trillion with full three-pillars coverage (figure 3).
+                 Spreading the additional system cost above the no-data-center case over discounted data center
+                 electricity implies a flat charge of approximately $43/MWh without requirements and $85/MWh at
+                 full coverage. This incremental system-cost recovery charge differs from the data center average
+                 cost in figure 2, which follows the assumed allocation of procurement costs.
+                     In 2040, unregulated data centers increase national CO2 emissions by approximately
+                 96 Mt/year relative to the no-data-center case. Full coverage reduces this excess to approximately
+                 21 Mt/year, compared with 175 Mt/year for combined-cycle gas and 301 Mt/year for combustion
+                 turbines. Thus, although full coverage brings annual-average emissions below the benchmark, a
+                 positive emissions gap remains in 2040.
+
+                 2.4 Regional benefits and remaining impacts differ
+                 Projected data center electricity demand is unevenly distributed across regions (figure 4). PJMD
+                 has the largest individual regional load in the map, about 185 TWh in 2040, while TREW has
+                 about 37 TWh; data centers account for approximately 56% and 60% of total regional demand,
+                 respectively. Regions with smaller absolute data center loads can still have substantial demand
+                 shares, so absolute demand alone does not characterize regional exposure.
+                     Full coverage brings public average system cost to or below the no-data-center benchmark in 23
+                 of the 25 assessed regions (figure 5). The largest reductions include TREW (approximately
+                                                        18
+
+                                                          2
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                                           Author et al
+
+
+
+
+                 Figure 1. National standing generation and storage capacity in 2027 and 2040 across demand and procurement
+                 scenarios. Hatched segments identify capacity built for data centers, and the diamond marks their average power
+                 demand; CC denotes the combined-cycle natural-gas comparison.
+
+
+
+
+                 Figure 2. Public and data center average system costs across procurement scenarios, with national annual-average
+                 CO2 emissions over 2027–2044. Data center costs combine covered and uncovered electricity, while CC and CT
+                 denote separate combined-cycle and combustion-turbine natural-gas comparisons.
+
+
+
+
+                                                             19
+
+                                                               3
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                                            Author et al
+
+
+
+
+                 Figure 3. Discounted total system cost across demand and procurement scenarios. Labels give the flat charge per
+                 MWh of data center electricity that recovers each scenario’s additional system cost relative to the no-data-center
+                 case.
+
+
+
+
+                 Figure 4. Projected regional data center electricity demand in 2040, in TWh/year. Parentheses show data centers’
+                 shares of total regional electricity demand; the map describes model inputs.
+
+
+
+
+                                                             20
+
+                                                                4
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                             Author et al
+
+
+
+                 $7.8/MWh), PJMC ($7.5/MWh), and PJMW ($7.4/MWh), whereas CASO remains approximately
+                 $2.2/MWh above the benchmark and MISE approximately $0.3/MWh above it. Regional cost
+                 accounting excludes payments for electricity imports and exports, so these differences describe the
+                 modeled allocation of regional system costs.
+                     Full coverage reduces annual-average public CO2 emissions in 15 of the 25 assessed regions,
+                 with ten remaining above the no-data-center benchmark (figure 6). The mapped net reduction is
+                 approximately 9.3 Mt/year, equivalent to about 167 Mt over 2027–2044; the largest reduction is in
+                 SRCA (about 7.4 Mt/year), while the largest increase is in PJMW (about 7.0 Mt/year). Residual
+                 increases range from less than 0.01 Mt/year in FRCC to about 3.5% of baseline emissions in
+                 PJMW, showing that national mitigation does not guarantee mitigation in every region.
+
+                 2.5 Coverage needed for sustained mitigation varies by outcome
+                 The minimum coverage that meets a regional benchmark can differ across average cost, marginal
+                 cost, and emissions (figure 7). Public average system cost is mitigated at the lowest tested
+                 coverage, 10%, in ten regions: BASN, CANO, NYUP, PJMC, PJMD, PJME, PJMW, SPPN,
+                 SRSG, and TREW. At full coverage, 23 regions meet the average-cost benchmark, 23 meet the
+                 marginal-cost benchmark, and 15 meet the emissions benchmark.
+                     These thresholds require an outcome to remain at or below the no-data-center benchmark at
+                 every higher tested coverage. Consequently, an initial improvement does not establish sustained
+                 mitigation: NYUP and PJME cross their emissions benchmarks at low coverage but exceed them
+                 again at full coverage. NYUP marginal cost excludes the 2030–2034 period because of a
+                 documented battery-cycling artifact; this reporting adjustment does not remove any effect the
+                 artifact may have had on investment decisions.
+
+                 2.6 Generation and transmission shifts accompany regional emissions increases
+                 The regional energy balance helps explain why full coverage leaves some emissions above the
+                 no-data-center benchmark (figure 8). In PJMW, annual-average public clean generation falls by
+                 approximately 70 TWh, while additional data center surplus and net imports contribute
+                 approximately 18 and 40 TWh, respectively; coal and gas generation increase by approximately 4.4
+                 and 7.9 TWh. In MISE, lower public clean generation and net imports accompany an increase of
+                 approximately 2.3 TWh/year in gas generation, illustrating how regional adjustments can offset
+                 part of the emissions benefit from clean procurement.
+
+
+
+
+                                                       21
+
+                                                         5
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                                              Author et al
+
+
+
+
+                 Figure 5. Change in regional public average system cost under full three-pillars coverage relative to no data centers.
+                 NYCW is excluded because its data center demand is served by model slack; the map’s 2027–2040 label identifies
+                 modeled period starts, whose represented years extend through 2044.
+
+
+
+
+                 Figure 6. Annual-average public CO2 emissions change under full three-pillars coverage relative to no data centers,
+                 weighted by represented period duration over 2027–2044. Checks identify regions at or below the benchmark, crosses
+                 identify increases, and hatching excludes NYCW.
+
+                                                              22
+
+                                                                6
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                                             Author et al
+
+
+
+
+                 Figure 7. Lowest tested coverage that meets each region’s no-data-center benchmark at every higher tested
+                 coverage for emissions, marginal cost, and average system cost. Hatched bars show outcomes still above the
+                 benchmark at full coverage, with labels indicating the remaining percentage excess. NYUP marginal cost omits
+                 2030–2034 and reweights the remaining periods.
+
+
+
+
+                 Figure 8. Annual-average changes in public clean generation, surplus clean electricity supplied by data centers, net
+                 transmission inflows, and fossil generation in regions with residual emissions increases under full coverage. Values
+                 compare full coverage with no data centers over 2027–2044; labels below the bars give the corresponding emissions
+                 changes.
+
+                                                             23
+
+                                                                7
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                                  Author et al
+
+
+
+                 3 Discussion
+                 Results vary by region
+
+                 4 Methods
+                 Temoa is an large scale energy model. Our experiments use the CONUS 26 zone dataset published
+                 in may 2025 and available at (source needed: OEO CONUS 26-zone dataset, 2026). We represent
+                 the US as 26 zones roughly defined by RTO / ISO and other grid governing boundaries. Demand is
+                 at an hourly resolution and sourced from [25] (source needed: Princeton REPEAT), these are
+                 projected to 2040 from (source needed: EIA AEO demand-growth inputs; edition unconfirmed).
+                 Generation, also at hourly resolution is regionally based. Each region has a collection of built and
+                 potential energy sources based on (sources needed: EIA generation inputs; PowerGenome).
+                 Transmisison between regions is lossy and based on the overall energy flow between these regions in
+                 the existing grid [26] (source needed: PUDL processing). The linear program behind temoa sees the
+                 demand for a representative 3360 hour (20 week) year and chooses which generation capacity to
+                 build, retire, and dispatch to fulfill the period in question. We model four periods: 2027-2030,
+                 2030-2035, 2035-2040, and 2040-2045. The objective is minimal present cost.
+
+                 4.1 Three Pillars in Temoa
+                 We build simulations including every combination of the three pillars.
+                     We model additionality by constraining the electricity that feeds the data centers to come from
+                 renewable sources built after 2027. We create a special ”data center electricity” that can only be
+                 made by these eligible plants. When relaxing additionality, we do not take a plant’s creation year
+                 into account.
+                     Hourly-matching is native to temoa; this hourly-resolution energy model enforces that electric
+                 demand meets supply at each hour. When we code the data center load such that it can only be
+                 met by renewables, hourly-matching is automatically enforced. When relaxing hourly-matching, we
+                 allow data centers to be fed with both data center-electricity and regular electricity. If not
+                 hourly-matched, we require that the total, annual generated data center-electricity from eligible
+                 plants equal the total, annual demand of the data centers.
+                     We enforce deliverability by forcing the data center load to come from generators in its same
+                 NERC [CHECK] region. We do not build transmission for data center-electricity. When relaxing
+                 deliverability, we build data center-transmission lines in the model such that eligible data
+                 center-electricity to feed data centers can move across regions.
+                     We also include a data center-electricity to electricity converter. This allow leftover data
+                 center-electricity to flow into the regular grid and meet the load of other sectors like transportation
+                 and industry.
+                     One noteworthy decision here is relaxing hourly matching whenever deliverability is relaxed.
+                 This is because without deliverability, energy procurement becomes an accounting exercise rather
+                 than a simulation of the grid graph’s flows. Hourly matching without deliverability would thus
+                 enforce deploying data center-electricity across hours with batteries and overbuilt renewables, and
+                 doing so up to thousands of miles away from where the load is.
+
+                 4.1.1 Partial Coverage We model the complete regulation of data centers under the three pillars,
+                 and we also model regulating various percetages data center load at every region and hour. In some
+                 cases, it is not necessary to regulate every MWh of data center load to keep average costs, marginal
+                 costs, and CO2 emissions ”unimpacted” from the addition of data centers.
+
+                 4.1.2 Two-Step Solve Each coverage level is solved twice (figure 9): step 1 removes the converter
+                 so the data center and public sides each build their own optimal fleet, and step 2 fixes data
+                 center-side capacity (generators and batteries) at the step-1 result, restores the converter (efficiency
+                 0.99) and lets the public grid re-optimize its build and dispatch. All results are from step 2, where
+                 data center dispatch is free and only data center capacity is fixed.
+
+                 5 Conclusions
+                 Hourly matching has the largest impact in the grid’s total present cost and emissions and how
+                 much generation gets built. Deliverability is also impactful, though the model herein does not
+                 capture all transmission congestion issues facing our current and future grid. Additionality, here
+                 applied as a rule that energy must come from newly-built generators, does not change total costs,
+                 emissions or built generators much. This is because within the eligible generators, there are only a
+                                                         24
+
+                                                           8
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                                             Author et al
+
+
+
+
+                 Figure 9. Two-step solve. Step 1: the data center and public paths are disconnected, giving separate, individually
+                 optimal buildouts. Step 2: the data center to elec converter is added and the data center-side build is fixed at the
+                 step-1 result (*); the public grid re-optimizes around it.
+
+
+
+
+                                                             25
+
+                                                                9
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                              Author et al
+
+
+
+                 few hundred [CHECK] GWh’s available as of the present grid. Whether we enforce new
+                 construction of renewable generators or not, they must be built to feed the TWh’s of data center
+                 load seen by the grid.
+
+                 Acknowledgments
+                 Sample text inserted for demonstration.
+
+                 Funding
+                 Sample text inserted for demonstration.
+
+                 Author contributions
+                 Sample text inserted for demonstration.
+
+                 Data availability
+                 Sample text inserted for demonstration.
+                    This energy model of the contiguous United States is available at
+                 https://datadocs.openenergyoutlook.org/en/latest/datasets.html.
+                    The code underlying our implementation of three-pillars and its analysis is available at
+                 https://github.com/DavidLikesLearning/temoa-dataCenter-3Pillars.
+
+                 Supplementary data
+                 Sample text inserted for demonstration.
+
+                 References
+                  [1] Masanet E, Shehabi A, Lei N, Smith S and Koomey J 2020 Science 367 984–986 URL
+                      https://www.science.org/doi/10.1126/science.aba3758
+                  [2] Shehabi A, Newkirk A, Smith S J, Hubbard A, Lei N, Siddik M A B, Holecek B, Koomey J,
+                      Masanet E and Sartor D 2024 Energy Analysis & Environmental Impacts Division URL
+                      https://escholarship.org/uc/item/32d6m0d1
+                  [3] US EIA 2026 Annual Energy Outlook 2026 URL https://www.eia.gov/outlooks/aeo/
+
+                  [4] Edison Electric Institute 2025 Strengthening America’s Energy Infrastructure to Increase
+                      Reliability and Lower Costs
+                  [5] Ethan Howland 2026 Data centers were 40% of PJM capacity costs in last auction URL
+                      https://www.utilitydive.com/news/data-centers-pjm-capacity-auction/808951/
+
+                  [6] Data Center Watch Report Q2 2025 UPDATE URL
+                      https://www.datacenterwatch.org/q1-2026
+                  [7] Teale C 2026 Many localities have tried data center moratoriums, tracker finds URL
+                      https://www.route-fifty.com/artificial-intelligence/2026/08/
+                      many-localities-have-tried-data-center-moratoriums-tracker-finds/415696/
+
+                  [8] Abramson J, Adler J, Dunger J, Evans R, Green T, Pritzel A, Ronneberger O, Willmore L,
+                      Ballard A J, Bambrick J, Bodenstein S W, Evans D A, Hung C C, O’Neill M, Reiman D,
+                      Tunyasuvunakool K, Wu Z, Žemgulytė A, Arvaniti E, Beattie C, Bertolli O, Bridgland A,
+                      Cherepanov A, Congreve M, Cowen-Rivers A I, Cowie A, Figurnov M, Fuchs F B, Gladman
+                      H, Jain R, Khan Y A, Low C M R, Perlin K, Potapenko A, Savy P, Singh S, Stecula A,
+                      Thillaisundaram A, Tong C, Yakneen S, Zhong E D, Zielinski M, Žı́dek A, Bapst V, Kohli P,
+                      Jaderberg M, Hassabis D and Jumper J M 2024 Nature 630 493–500 ISSN 1476-4687 URL
+                      https://www.nature.com/articles/s41586-024-07487-w
+                  [9] Nobel Prize in Chemistry 2024 URL
+                      https://www.nobelprize.org/prizes/chemistry/2024/press-release/
+
+                 [10] Baker K, Kay J, Zgubicˇ M, Toni L, Bohez S, Perim E, Deisenroth M P, Liguori S,
+                      Madjiheurem S, Witherspoon S, Elster S, Levin K and Piloto L
+
+
+
+                                                       26
+
+                                                         10
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                                Author et al
+
+
+
+                 [11] Owerko D, Gama F and Ribeiro A 2020 Optimal Power Flow Using Graph Neural Networks
+                      ICASSP 2020 - 2020 IEEE International Conference on Acoustics, Speech and Signal
+                      Processing (ICASSP) pp 5930–5934 ISSN 2379-190X iSSN: 2379-190X URL
+                      https://ieeexplore.ieee.org/document/9053140
+
+                 [12] US Department of the Treasury Internal Revenue Service 2025 Credit for Production of Clean
+                      Hydrogen and Energy Credit URL https://www.federalregister.gov/documents/2025/
+                      01/10/2024-31513/credit-for-production-of-clean-hydrogen-and-energy-credit
+                 [13] European Union 2024 Commission Delegated Regulation (EU) 2023/1184 of 10 February 2023
+                      supplementing Directive (EU) 2018/2001 of the European Parliament and of the Council by
+                      establishing a Union methodology setting out detailed rules for the production of renewable
+                      fuels of non-biological origin legislative Body: OP DATPRO URL
+                      http://data.europa.eu/eli/reg_del/2023/1184/2024-06-10
+                 [14] Sam Bartlett and Joe Williams 2024 The “three pillars” are gaining momentum in the green
+                      hydrogen industry URL https://gh2.org/sites/default/files/2024-01/GH2%
+                      20briefing%20three%20pillars%20CAN-EU-US.pdf
+                 [15] Ricks W, Xu Q and Jenkins J D 2023 Environmental Research Letters 18 014025 ISSN
+                      1748-9326 URL https://doi.org/10.1088/1748-9326/acacb5
+                 [16] Zeyen E, Riepin I and Brown T 2024 URL
+                      https://depositonce.tu-berlin.de/handle/11303/22486
+
+                 [17] Vabson M, Zater M E, Sajadi A, Baker K and Hodge B M 2026 Optimal County-Level Siting
+                      of Data Centers in the United States arXiv:2601.16315 [eess.SY] URL
+                      http://arxiv.org/abs/2601.16315
+                 [18] Park C and Jin G 2026 When Should Green Data Centres Receive Preferential Grid Access?
+                      Renewable Procurement Claims, Utility Regulation and Grid-Positive Evidence URL
+                      https://papers.ssrn.com/abstract=7119970
+                 [19] Senga J R L, Wang S and Knittel C R 2026 iScience 29 116497 ISSN 2589-0042 URL
+                      https://www.sciencedirect.com/science/article/pii/S2589004226018729
+                 [20] Johnson J X, Wade C, Blackhurst M, DeCarolis J F, de Queiroz A R, Posen I D and Jaramillo
+                      P 2026 Environmental Research Letters 21 114007 ISSN 1748-9326 URL
+                      https://doi.org/10.1088/1748-9326/ae6c3d
+                 [21] Muller N Z 2026 Measuring the Impact of Data Centers in the United States Economy:
+                      Monetary Damage from Air Pollution and Greenhouse Gas Emissions URL
+                      https://www.nber.org/papers/w35100
+
+                 [22] Linus Beer 2026 Understanding the Drivers of Rising Electricity Rates and the Role of Data
+                      Centers
+                 [23] House passes ratepayer protection bill to limit data center cost shifts | Utility Dive URL
+                      https://www.utilitydive.com/news/
+                      house-passes-ratepayer-protection-bill-data-centers/830658/
+
+                 [24] Viswanath T 2026 The state of large load rate design: Insights from the DELTa database URL
+                      https://www.cobank.com/knowledge-exchange/
+                      the-state-of-large-load-rate-design-insights-from-the-delta-database
+                 [25] Mai T, Jadun P, Logan J, McMillan C, Muratori M, Steinberg D, Vimmerstedt L, Jones R,
+                      Haley B, Nelson B, Murphy C and Sun Y 2020 Electrification Futures Study Load Profiles
+                      published: NREL, National Renewable Energy Laboratory,
+                      https://data.nlr.gov/submissions/126 URL https://data.nlr.gov/submissions/126
+                 [26] EIA 2026 Preliminary Monthly Electric Generator Inventory (based on Form EIA-860M as a
+                      supplement to Form EIA-860) URL https://www.eia.gov/electricity/data/eia860m/
+
+
+
+
+                                                        27
+
+                                                         11
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                              Author et al
+
+
+
+                 A Supplementary figures and supporting context
+                 The presentation includes additional dispatch examples, resource information, and earlier model
+                 results. The hourly dispatch and resource-capacity figures support the national and regional
+                 analysis; the generation-mix and Texas network figures use earlier model configurations and are
+                 retained as separate supporting evidence. Technology screening costs describe model inputs rather
+                 than solved electricity-system outcomes.
+
+                 A.1 Hourly dispatch and renewable resources
+                 The representative-week comparisons show contrasting renewable profiles in TREW and FRCC,
+                 together with changes in electricity supplied to the public grid (figures 10 and 11). These examples
+                 describe week 14 of the 2030 modeled period and do not establish annual or national reliability
+                 outcomes. Figure 12 provides regional context for wind and solar resource availability and the
+                 investment costs of selected resource bins.
+
+                 A.2 Earlier generation-mix comparison
+                 Figure 13 retains the presentation’s generation comparison from an earlier model configuration. It
+                 shows renewable generation increasing and natural-gas generation decreasing under full coverage,
+                 with battery discharge reported separately from primary generation. Its numerical totals are not
+                 combined with the main Results.
+
+                 A.3 Technology-cost context
+                 A.4 Exploratory Texas network analysis
+                 A separate Texas study maps earlier capacity-expansion scenarios to the synthetic ACTIVSg2000
+                 transmission network (figures 15 and 16). These results illustrate network-constrained dispatch and
+                 candidate transmission additions; they do not validate the transmission representation of the
+                 national analysis. The recorded calibration and expansion runs include iteration-limit terminations,
+                 so the additions should be treated as exploratory solutions rather than demonstrated minimum
+                 requirements.
+
+
+
+
+                                                       28
+
+                                                         12
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                                              Author et al
+
+
+
+
+                 Figure 10. Hourly dispatch in TREW for representative week 14 of 2030, comparing unregulated data centers with
+                 full three-pillars coverage. Stacked areas show solar and wind generation, with lines for total load, public-grid
+                 generation excluding storage, imports, and surplus data center electricity supplied to the grid.
+
+
+
+
+                 Figure 11. Hourly dispatch in FRCC for representative week 14 of 2030 under unregulated demand and full
+                 three-pillars coverage. The comparison illustrates regional differences in renewable output and public-grid supply
+                 over the same representative week.
+
+
+
+
+                                                              29
+
+                                                                13
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                                               Author et al
+
+
+
+
+                 Figure 12. Regional shares of wind and solar resource capacity used in 2040 under unregulated data center demand
+                 and full three-pillars coverage. Markers identify selected investment-cost bins and their cumulative resource capacity;
+                 resource availability is an input to the capacity-expansion model.
+
+
+
+
+                 Figure 13. Generation mix in the presentation’s earlier model comparison, with unregulated data centers and full
+                 three-pillars coverage at each modeled period start. Hatched bars denote full coverage, squares show battery
+                 discharge separately, and diamonds indicate data center demand.
+                                                              30
+
+                                                                14
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                                             Author et al
+
+
+
+
+                 Figure 14. First-year technology screening costs for 2035 in the model’s input assumptions. The ranges reflect the
+                 chart’s resource and operating assumptions and are not levelized costs calculated from optimized model dispatch.
+
+
+
+
+                 Figure 15. Exploratory Texas dispatch outcomes on a synthetic network calibrated to 2025, comparing earlier
+                 baseline and three-pillars scenarios for 2027–2040. Panels report renewable curtailment, gas generation, operating
+                 cost relative to unconstrained transmission, and congested lines.
+
+
+
+
+                                                              31
+
+                                                               15
+IOP Publishing   Journal vv (yyyy) aaaaaa                                                                           Author et al
+
+
+
+
+                 Figure 16. Exploratory line and transformer additions and resulting dispatch outcomes for the earlier Texas
+                 network scenarios. Additions are relative to the synthetic network’s 2025 calibration, and iteration-limit
+                 terminations prevent interpreting the plotted solutions as proven minimum investments.
+
+
+
+
+                                                            32
+
+                                                              16
+Chapter 4
+
+Exploring Power Transmission Link
+Prediction with GNNs for Congested
+Electric Grids
+
+Sven Neubauer and David J. Florez Rodriguez
+   This chapter contains the grid-expansion paper rebuilt from the updated LaTeX sources
+on 6 December 2026.
+
+
+
+
+                                          33
+Highlights
+Exploring Power Transmission Link Prediction with GNNs for Congested Electric Grids
+Sven Neubauer, David J Florez Rodriguez
+
+
+   • Applying the GIS-based siting approach on the large scale of the state of Texas and integrating the socioeconomic
+     costs into an OPF model for TEP.
+
+   • Analyzing the performance of different GNN approaches on both DC OPF and AC OPF results for minimizing
+     load shedding and minimizing socio-economic costs at the same time.
+   • Interpreting TEP and OTS as link prediction tasks with the help of GNNs across various heterogeneous grids
+     for enhanced generalization.
+
+
+
+
+                                                         34
+Exploring Power Transmission Link Prediction with GNNs for
+Congested Electric Grids⋆
+Sven Neubauera,∗,1 , David J Florez Rodriguezb,2
+a, , , , ,
+b, , , , ,
+
+
+
+ARTICLE INFO                                     ABSTRACT
+Keywords:                                        We explore graph neural networks’ capacity to emulate the mixed integer problems of transmis-
+                                                 sion expansion and optimal line switching. We explore computational improvements to near-
+                                                 optimal discrete decisions these problems that may allow efficient modeling of uncertain future
+                                                 scenarios. The training input data are connected subgraphs of the synthetic Texas 2000 bus
+                                                 system, and their ground truth solutions are previously computed optimal new-line or line-
+                                                 switching decisions selected to minimize a weighted combination of load-shedding and cost.
+                                                 Cost is only present in transmission expansion and depends on transmission length and the terrain
+                                                 types over which the corridor runs, simulating construction and citing difficulty. We find that
+                                                 combining DC heuristics with trained models delivers near optimal solutions to AC transmission
+                                                 expansion at a fraction of the computing time. We share our models and results as a benchmark
+                                                 for computationally efficient solutions to topology optimization in power flow, and we share our
+                                                 dataset of several thousand non-convex power flow solutions for general electric grid simulation
+                                                 research of any kind.
+
+
+
+
+1. Introduction
+     The United States (US) Department of Energy, alongside several national laboratories, highlights the need for
+more transmission capacity NREL and DOE (2023),Millstein, Wiser, Mills, Bolinger, Seel and Jeong (2021), Brown
+and Botterud (2021). Similar needs are present across the world in wealthy countries and nations seeking more
+widespread and stable electrification. In the US diminishing grid investments over previous decades, increased grid
+stress from spiking demand growth and unprecedented extreme weather motivate optimally advancing or reconfiguring
+our electric network. However, there are intersecting jurisdictions with regulatory barriers and misaligned incentives
+for investment (CITE). Despite the infrastructural need, costs allocations and public opposition regularly delay projects
+Reed, Dworkin, Vaishnav and Morgan (2020), Hess, McKane and Pietzryk (2022), Baranoff and Norris (2024). Thus we
+work on computationally efficient models that recognize the grid’s electrical dynamics and the human and geographic
+constraints guiding its expansion.
+     Traditionally, there are optimal power flow (OPF) methods to solve the transmission expansion question of where
+to add a line to reduce load-shedding or costs, in the grid Boffino, Conejo, Sioshansi and Oggioni (2019), Hedman,
+Ferris, O’Neill, Fisher and Oren (2010), Shengfei Yin and Jianhui Wang (2022), Li, Conejo, Liu, Omell, Siirola
+and Grossmann (2022), Luburić, Pandžić and Carrión (2020). Traditional optimization models before the advent of
+Artificial Intelligence (AI) in the last decade often modeled AC OPF or its linearized sibling, DC OPF. There are
+strong comprehensive reviews of such methods, Meisam Mahdavi, Carlos Sabillon Antunez, Majid Ajalli and Ruben
+Romero (2019), and comparison of AC and DC OPF, which are just two approaches out of infinite formulations and
+relaxations of electric grid power flow Wang and Chiang (2021). Now, neural networks, genetic evolution models, and
+even quantum computing framework have been used to tackle AC OPF transmission expansion (which is originally
+a tricky, mixed integer, non-convex optimization) Jizhe Dong, Jianshe Cao, Yu Lu, Yuexin Zhang and Jiulong Li
+(2025), Hamann, Gjorgiev, Brunschwiler, Martins, Puech, Varbella, Weiss, Bernabe-Moreno, Massé, Choi, Foster,
+      ⋆
+
+      ∗ Corresponding author
+
+             (S. Neubauer); (D.J.F. Rodriguez)
+             (S. Neubauer); (D.J.F. Rodriguez)
+          ORCID (s): 0009-0008-7084-0052 (S. Neubauer); 0009-0007-7270-839X (D.J.F. Rodriguez)
+      1
+
+
+                                                                     35
+: Preprint submitted to Elsevier                                                                                                  Page 1 of 12
+Hodge, Jain, Kim, Mai, Mirallès, Montigny, Ramos-Leaños, Suprême, Xie, Youssef, Zinflou, Belyi, Bessa, Bhattarai,
+Schmude and Sobolevsky (2024)|, Gomes and Saraiva (2016), Morstyn and Wang (2024).
+     Graph Neural networks (GNN), as their deep counterparts, have enjoyed recent popularity in machine learning
+literature (Gong and Cheng (2019), Hamilton, Ying and Leskovec (2017)). GNNs have been applied to power systems
+for fault-scenario applications, time-series prediction, power-flow prediction, transient-instability simulation, data
+generation, and topology optimization (Cambier van Nooten, van de Poll, Füllhase, Heres, Heskes and Shapovalova
+(2025), Suri and Mangal (2025), Varbella, Amara, Gjorgiev, El-Assady and Sansavini (2024), Dolatyabi and Khodayar
+(2025)). The advances in power flow modeling are especially helpful due to the significant reduction in system
+evaluation time once the network has been trained. Zhang et al. compare various neural network types for solving
+the OPF problem and find physics-informed GNNs to outperform classical models such as Deep Neural Networks
+(DNNs) Zhang, Lu, Ding and Zhang (2024). Ma, Ghamizi, Bojchevski, Zhang and Cao (2026) use node sampling and
+aggregation (GraphSAGE) and Graph Attention (GAT) models to evaluate OPF and N-1 on five benchmark networks
+ranging from 9 to 13,659 buses. Their results continuously show GAT networks to have the mean squared error (MSE)
+and constraint violation rates. GAT networks appear promising in the OPF model by Talebi and Zhou (2025) when
+training different operating conditions of a medium-sized power grid. However, GraphSAGE outperforms this model
+on large graphs, indicating higher capabilities of generalization.
+     The high accuracy of OPF modeling with GNNs can be exploited for optimal transmission line switching (OTS)
+(Dolatyabi and Khodayar (2025)). Pham and Li (2024) describe an accelerated line selection process for various loading
+conditions in the IEEE 73-bus system using GNNs. A similar approach for ACOTS is taken by Graulich, Münster,
+Bramstoft and Ghaddar (2026), who apply a GNN to efficiently test and evaluate feasibility of candidate network
+topographies. Their model is based on a Chebyshev network architecture, a type of GNN that is suited especially well
+for capturing nonlinear relationships within a graph. Notice that both Pham and Li (2024) and Graulich et al. (2026)
+have not yet been published in a peer-reviewed journal at the time of this writing.
+     TEP can also be tackled by finding all possible candidate network configurations as the large number of
+combinations can be solved efficiently with neural networks. Xia and Birchfield (2026) train a GNN model to solve
+the TEP problem on the basis of the 37-bus synthetic grid from the Texas A&M Electric Grid Dataset Repository. The
+network layers within the GNN are modified such that a weight matrix is applied to the edge features of the grid and
+a projection of the node features is added afterwards. Finally, a greedy algorithm chooses the suggested line out of all
+candidates.
+     Instead of predicting optimal power flow, which has been demonstrated to be effectively solved by GNNs, we pursuit
+a link prediction approach for TEP and OTS. With this approach, we aim to explore the generalization capabilities of
+the neural network. Link prediction has been successfully applied to protein structures by removing all node features
+and including an adjacency matrix in the GNN network layers instead. This topology aware GNN by Liang and Zhang
+(2026) shows exceptional capabilities of using information between distant nodes. Cai, Li, Wang and Ji (2022) train a
+model on line graphs to turn the link prediction task of the original network into a node classification task of the related
+line graph. This approach outperforms node embedding algorithms on all analyzed datasets that range from citation
+graphs to power grids. They reach an area under curve (AUC) score of 82% for power grids, the lowest among all other
+datasets. Simultaneously, power grids show the lowest average node degree out of all tested graphs, illustrating the
+need for feeding more information to the GNN such as physical properties of the nodes and edges.
+     Finally, the solution of our TEP model is not solely based on power flow, but also on actual siting and construction
+hurdles. These non-electrical factors in expansion planning can be as important as the electrical ones Thiam and
+DeMarco (2016). Jewell, Grossardt, Bailey and Gill (2009) elicit and quantify community values to create a heatmap
+of public acceptance scores overlaid on a map. Only after potential corridors with high public acceptance have
+been identified is the actual routing performed using geographical information system (GIS) data to develop realistic
+engineering solutions. The GIS-based approach for automatic routing has been reported in combination with a least
+cost algorithm by Uzoukwu (2010). Zipf, Kumar, Scharf, Zöphel, Dierstein and Möst (2019) quantify socioeconomic
+factors on a rasterized map by categorizing data into an acceptance, an environment, and an infrastructure dimension.
+In the second step, recent line expansion projects are analyzed on their weighting of these three dimensions. Vega and
+Sarmiento (1996) and Bosisio, Berizzi, Amaldi, Bovo, Morotti, Greco and Iannarelli (2021) break down the expansion
+planning into a two-step process of gathering GIS data and running an optimization algorithm thereafter.
+     We contribute to the existing literature by:
+
+
+                                                            36
+: Preprint submitted to Elsevier                                                                              Page 2 of 12
+    • Applying the GIS-based siting approach on the large scale of the state of Texas and integrating the socioeconomic
+      costs into an OPF model for TEP.
+    • Analyzing the performance of different GNN approaches on both DC OPF and AC OPF results for minimizing
+      load shedding and minimizing socio-economic costs at the same time.
+    • Interpreting TEP and OTS as link prediction tasks with the help of GNNs across various heterogeneous grids
+      for enhanced generalization.
+
+
+2. Methodology
+     We perform the link prediction task on subsets of the synthetic Texas 2k test grid from the Texas A&M test grid
+database 1 provided by Birchfield, Xu, Gegner, Shetye and Overbye (2017), Baek and Birchfield (2023). These are
+transmission expansion planning (TEP) and optimal line switching (OTS) tasks. The expansion is corridor aware and we
+determine corridor costs by using 100m resolution Open Street Map data of the Texas region under the ACTIVSg2000
+test grid. We sample thousands of subgraphs in the region and solve the TEP and OTS problems in DC powerflow and
+AC powerflow with a minimal shed power objective. The TEP cases have an additional obective element in the cost of
+a transmission corridor for a new line, and we explore various relative weights between shed power and corridor cost.
+These are the ground truth data on which we train various machine learning models. We also evaluate the performance
+of several DC heuristics on the AC TEP and OTS tasks and the performance of model suggestions filtered through said
+DC heuristics and vice versa.
+
+Geographical cost derivation
+    The geographical cost value of each candidate line represents the effort to build the line in the terrain. A candidate
+line in the Texas 2k grid is any pair of nodes with the same voltage, and an aerial distance between 10m and 600km.
+This way, we exclude transformers and unrealistically long AC connections in a conservative manner.
+
+    Geographic costs are obtained by rasterizing GIS data of Texas into squares, assigning each square a geographical
+score, and finding the minimum total score between two nodes analogously to Zipf et al. (2019). The cost of each
+cell, 𝑆𝑔𝑒𝑜 , thus is the weighted sum of the three dimensions; acceptance (𝐷𝑎𝑐𝑐 ), environment (𝐷𝑒𝑛𝑣 ), and infrastructure
+(𝐷𝑖𝑛𝑓 ) (1). Values in any dimension range from 0 to 10. Any data are available either in EPSG4326 or EPSG5070
+format. In the latter case, we transform the data into EPSG4326 using OpenGIS.
+
+               𝑤𝑎𝑐𝑐 𝐷𝑎𝑐𝑐 + 𝑤𝑒𝑛𝑣 𝐷𝑒𝑛𝑣 + 𝑤𝑖𝑛𝑓 𝐷𝑖𝑛𝑓
+      𝑆𝑔𝑒𝑜 =          ∑                                                                                               (1)
+                         𝑖∈[𝑎𝑐𝑐,𝑒𝑛𝑣,𝑖𝑛𝑓 ] |𝑤𝑖 |
+
+    Public acceptance of high voltage lines is low in highly urbanized areas and power lines crossing cities are
+uncommon. The NASA black marble dataset contains the luminescence of large areas at night and therefore indirectly
+reflects the population density.
+
+    The environmental dimension asserts higher geographical scores to raster squares with land that is less favorable
+for the construction of a power line. We obtain data on waterways in Texas from openstreetmap , on protected areas
+from the World Database on Protected Areas (WDPA) , and on land use from ?? . The first and second data are binary,
+so either 0 or 10. Table 1 shows the cost value by land type. We take the average of all three data masks as 𝐷𝑒𝑛𝑣 .
+
+    Data on existing infrastructure include motorways and trunks, railroads, and 345kV lines. We fetch all data from
+openstreetmap. Like before, 𝐷𝑖𝑛𝑓 is composed of the average value in these subcategories. Since the existence of
+infrastructure facilitates the construction of a new line, we assign a negative weight 𝑤𝑖𝑛𝑓 to this dimension. Our choice
+of weights is summarized in table 2. The path with the lowest cost leads to plausible results in this case.
+    We compute the lowest cost path using the A* algorithm that finds the trajectory between any two nodes . During
+the forward loop, any of the eight directions of movement are theoretically allowed. To avoid unrealistic corners, only
+the previous direction or an adjacent one is allowed within the forward loop. Therefore, the maximum turning angle
+    1 https://electricgrids.engr.tamu.edu/electric-grid-test-cases/
+                                                           37
+: Preprint submitted to Elsevier                                                                             Page 3 of 12
+                                      Land type                         Cost value
+                                      Developed high intensity              2
+                                      Developed medium intensity            4
+                                      Developed low intensity               6
+                                      Developed open space                  7
+                                      Grassland/Herbaceous                  7
+                                      Pasture/Hay                           7
+                                      Cultivated Crops                      7
+                                      Decidiuous forest                     8
+                                      Evergreen forest                      8
+                                      Mixed forest                          8
+                                      Shrub/Scrub                           8
+                                      Barren land (rock/sand/clay)          9
+                                      Woody wetlands                        9
+                                      Emergent herbaceous wetlands          9
+                                      Open water                           10
+                                      Perennial ice/snow                   10
+Table 1
+Classification of land from the land use dataset and the according geographical weight assigned from a scale of 0 to 10.
+
+                                                   Parameter    Value
+                                                      𝑤𝑎𝑐𝑐        1
+                                                      𝑤𝑒𝑛𝑣        1
+                                                      𝑤𝑖𝑛𝑓       -2
+Table 2
+Weight parameter choices for equation 1
+
+
+is 45◦ . Additionally, the algorithm’s heuristic weighs the euclidean distance to the destination node with the weighted
+geographical score of the next square. That weight is a hyperparameter that we choose to be 3, because the algorithm
+finds mostly straight connections that adapt to the geographical cost for that case. Moreover, only nodes that have the
+same voltage level and an aerial distance of more than 10 m or less than 600 km are considered possible connections.
+
+Subgraph Sampling
+    • Region split: a 431-bus Houston and south-coast region is held out. Training graphs are drawn from the other
+      1,569 buses. The training and test graphs share no buses, existing lines, or candidate corridors.
+    • Sampler: a seeded random walk retains an adjacent bus with probability 0.95, followed by leaf patching, sizing
+      generation 20% above demand, and pass-through contraction. Each graph has at least four (no islanding) OTS
+      actions and one TEP action (geographic-cost candidate corridor).
+    • Testing: training and test subgraphs are disjoint. There is a mixed-test dataset which includes subgraphs with
+      buses in and outside of Houston. These subgraphs’s buses are between 10% and 80% test region buses. No
+      mixed-test subgraphs were used in training.
+
+Dataset creation
+    • Graph sizes: Generated subgraphs included AC networks with 40–158 buses and DC networks with 27–623
+      buses; model fitting used graphs with at most 96 buses, while testing included larger networks.
+    • Training data: We generated and solved subgraphs to train the models: 3,668 for AC OTS, 3,730 for AC TEP,
+      and 7,385 for each DC task.
+    • Test data: Across all evaluated sizes, the resolved AC datasets contained 1,477 test and 960 mixed-test graphs
+      for OTS, and 1,474 test and 957 mixed-test graphs for TEP at 𝛼shed = 0.9; each DC task contained 1,969 test
+      and 1,757 mixed-test graphs. With solutions for all TEP and OTS options for these, we then made data for the
+      other 𝛼shed values.
+                                                           38
+: Preprint submitted to Elsevier                                                                            Page 4 of 12
+    • Unimprovable graphs: Among these test and mixed-test graphs, respectively, only 66 and 104 were improvable
+      for AC OTS, 248 and 131 for AC TEP, 206 and 327 for DC OTS, and 461 and 426 for DC TEP.
+    • Incomplete solves: Roughly an additional 8% of AC subgraphs were attempted but couldn’t be solved in time.
+    • Global certification: Of 933 audited AC baselines, 777 were numerically certified: 641 through global search
+      and 136 through SOC bounds, and 156 remained uncertified. Audits certified 54 OTS choices and 58 TEP
+      choices, leaving 9 and 5 open, respectively, with none overturned. This gives us confidence in the remaining
+      thousands of subgraphs solved with local AC OPF methods.
+    • Certificate scope: Baseline certificates establish the dispatch/load-shedding objective for a fixed topology, while
+      action-choice certificates concern the switching or expansion decision; baseline certification required a bound
+      within 0.001 MW or 0.01% of an admitted feasible value.
+    • Solution admission and labels: AC solutions passed an independent physics check, SOC bounds supported
+      action pruning, and failed solves remained unknown; positive actions improved on doing nothing by more than
+      0.01 and lay within 0.01 of the best action, using MW for OTS and score units for TEP.
+    • Generator sparsity and overuse : To add stress in grid conditions, generators that can run at 0 MWs in the
+      ACTIVSg2000 were left there and other generators’ maximum capacity were inflated ensure congestion limits
+      and shedding without generation infeasibility.These single snapshot solves are closest to ‘perfect-storm’ cases
+      with some generation out for maintenance inducing load shed in the grid.
+
+Unified TEP and OTS formulation
+    • One on/off line model covers both tasks: TEP decides whether to build a candidate line, and OTS whether to
+      keep an existing non-bridge line.
+    • OTS minimizes load shed. TEP scores 𝛼𝑠ℎ𝑒𝑑 ⋅shed +(1 − 𝛼𝑠ℎ𝑒𝑑 )⋅geographic cost.
+    • The formulation states the general problem. Our labels evaluate doing nothing and each single action; they do
+      not solve a joint multi-line integer program.
+    • DC labels come from fixed-topology LPs with a 𝜋∕6 angle limit on energized lines. AC labels come from
+      loop-consistent AC OPF with no explicit 𝜋∕6 limit.
+    • AC choices are the best found by local solvers and are not proven globally optimal.
+
+    We use the same on/off network model for transmission expansion planning (TEP) and optimal transmission
+switching (OTS). Let 𝑓 be lines that must remain in service and 𝑣 be lines whose status is decided. In TEP, 𝑓 = 𝑒
+and 𝑣 = 𝑐 ; 𝑧𝑙 = 1 means build candidate 𝑙. In OTS, 𝑓 contains nonswitchable existing lines and 𝑣 contains
+switchable existing lines; 𝑧𝑙 = 1 means retain line 𝑙. Thus the network constraints do not change between tasks. The
+OTS objective omits construction cost. We use the DC approximation for the formulation below and give the AC
+replacement afterward.
+    Sets and Indices:
+
+
+                        Set of buses, indexed by 𝑛
+                      Set of generators, indexed by 𝑔
+                  𝑓     Fixed, energized lines, indexed by 𝑙
+                     
+                     𝑣
+                         Lines with variable status, indexed by 𝑙
+                 (𝑛)    Generators at bus 𝑛
+      𝛿 (𝑛), 𝛿 (𝑛) Lines directed out of/into bus 𝑛
+        +        −
+
+
+    Parameters
+
+            𝑑𝑛   Load demand at bus 𝑛      [MW]
+                                                                39
+: Preprint submitted to Elsevier                                                                            Page 5 of 12
+            𝑔̄𝑔      Maximum output of generator 𝑔                  [MW]
+            𝑏𝑙       DC flow coefficient on a consistent power base [MW/rad]
+            𝑓̄𝑙      Thermal limit of line 𝑙         [MW]
+            𝑐𝑙       Geographic corridor cost score of line 𝑙 (TEP only)
+         𝑀𝑙          Flow-equation relaxation for variable line 𝑙
+      𝛼𝑠ℎ𝑒𝑑          Trade-off parameter in [0, 1]
+
+    Decision Variables
+
+      𝑔𝑔      Active power output of generator 𝑔                    [MW]
+       𝑓𝑙     Active power flow on line 𝑙               [MW]
+       𝜃𝑛     Voltage phase angle at bus 𝑛 [rad]
+       𝑠𝑛     Load shedding at bus 𝑛 [MW]
+       𝑧𝑙     On/off decision for variable line 𝑙                  ∈ {0, 1}
+
+    Formulation
+
+                                  ∑                          ∑
+         min             𝛼𝑠ℎ𝑒𝑑         𝑠𝑛 + (1 − 𝛼𝑠ℎ𝑒𝑑 )           𝑐𝑙 𝑧𝑙                                                  (2a)
+      𝑔, 𝑓 , 𝜃, 𝑠, 𝑧
+                                                            𝑙∈𝑣
+
+                                                                                                     ∀𝑛 ∈ 
+                                 𝑛∈
+                          ∑                            ∑                  ∑
+                  s.t.            𝑔𝑔 − 𝑑 𝑛 + 𝑠 𝑛 −               𝑓𝑙 +               𝑓𝑙 = 0,                              (2b)
+                         𝑔∈(𝑛)                      𝑙∈𝛿 + (𝑛)          𝑙∈𝛿 − (𝑛)
+
+                         𝑓𝑙 = 𝑏𝑙 (𝜃𝑖 − 𝜃𝑗 ),                                                  ∀𝑙 = (𝑖, 𝑗) ∈ 𝑓            (2c)
+                         − 𝑀𝑙 (1 − 𝑧𝑙 ) ≤ 𝑓𝑙 − 𝑏𝑙 (𝜃𝑖 − 𝜃𝑗 ) ≤ 𝑀𝑙 (1 − 𝑧𝑙 ),                  ∀𝑙 = (𝑖, 𝑗) ∈ 𝑣           (2d)
+                         − 𝑓̄𝑙 ≤ 𝑓𝑙 ≤ 𝑓̄𝑙 ,                                                          ∀𝑙 ∈    𝑓
+                                                                                                                          (2e)
+                         − 𝑓̄𝑙 𝑧𝑙 ≤ 𝑓𝑙 ≤ 𝑓̄𝑙 𝑧𝑙 ,                                                     ∀𝑙 ∈   𝑣
+                                                                                                                          (2f)
+                         0 ≤ 𝑔𝑔 ≤ 𝑔̄𝑔 ,                                                               ∀𝑔 ∈              (2g)
+                         0 ≤ 𝑠𝑛 ≤ 𝑑𝑛 ,                                                               ∀𝑛 ∈               (2h)
+                         − 𝜋 ≤ 𝜃𝑛 ≤ 𝜋,                                                               ∀𝑛 ∈                (2i)
+                         − ≤ 𝜃𝑖 − 𝜃𝑗 ≤ ,                                                      ∀𝑙 = (𝑖, 𝑗) ∈ 𝑓            (2j)
+                            𝜋           𝜋
+                            6           6
+                         − − 2𝜋(1 − 𝑧𝑙 ) ≤ 𝜃𝑖 − 𝜃𝑗 ≤ + 2𝜋(1 − 𝑧𝑙 ),                           ∀𝑙 = (𝑖, 𝑗) ∈ 𝑣           (2k)
+                            𝜋                       𝜋
+                            6                       6
+                         𝑧𝑙 ∈ {0, 1},                                                                 ∀𝑙 ∈ 𝑣             (2l)
+                         𝜃ref = 0                                                                                        (2m)
+
+    We select the reference bus in (2m) as the bus of the generator with the largest capacity, using the smallest bus
+index to split ties. The bound on 𝜃𝑛 permits the valid choice 𝑀𝑙 = 2𝜋|𝑏𝑙 | when an open line has 𝑓𝑙 = 0. The 𝜋∕6 angle
+limit applies only to energized lines. If switching creates islands, one reference angle per energized component can be
+fixed without changing the flows.
+    For TEP, single actions are scored with the raw weighted sum in (2a): load shedding is in MW and 𝑐𝑙 is a geographic
+cost score, with no additional normalization of either term. Consequently, the effect of 𝛼𝑠ℎ𝑒𝑑 depends on the numerical
+scale of the cost scores; it is not a dimensionless economic exchange rate. Demand scaling, when used to construct a
+stressed subgraph, changes 𝑑𝑛 before optimization and does not rescale the objective terms. In OTS we set 𝛼𝑠ℎ𝑒𝑑 = 1
+and omit the cost term. Several actions can tie for the best value; the labeling rule below marks all of them as positive.
+
+AC OPF replacement. For the AC variant, replace DC active-power flows and angle relations with complex bus
+voltages 𝑉𝑛 , generator outputs 𝑃𝑔 + j𝑄𝑔 , and directed complex line powers 𝑆𝑖𝑗 . For series admittance 𝑦𝑖𝑗 and total
+
+                                                                                    40
+: Preprint submitted to Elsevier                                                                                  Page 6 of 12
+line-charging susceptance 𝑏𝑐𝑖𝑗 , the branch 𝜋 model used by our AC solver is summarized by
+
+                                                                                           ∀𝑛 ∈  ,
+        ∑                                                       ∑
+             (𝑃𝑔 + j𝑄𝑔 ) − (𝑑𝑛 − 𝑠𝑛 ) − j(𝑞𝑛 − 𝑟𝑛 ) =                     𝑆𝑛𝑗 ,                                       (3a)
+      𝑔∈(𝑛)                                             𝑗∶{𝑛,𝑗}∈𝑓 ∪𝑣
+                                                        [                           ]∗
+                                                𝑆𝑖𝑗 = 𝑉𝑖 (𝑦𝑖𝑗 + j𝑏𝑐𝑖𝑗 ∕2)𝑉𝑖 − 𝑦𝑖𝑗 𝑉𝑗 ,     𝑙 = (𝑖, 𝑗) energized,     (3b)
+                                        𝑆𝑖𝑗 = 𝑆𝑗𝑖 = 0,                                     𝑙 = (𝑖, 𝑗) open,           (3c)
+                                       |𝑆𝑖𝑗 |, |𝑆𝑗𝑖 | ≤ 𝑆̄𝑙 ,                              𝑙 = (𝑖, 𝑗) energized,     (3d)
+                                       𝑉 𝑛 ≤ |𝑉𝑛 | ≤ 𝑉̄𝑛 ,      𝑄 ≤ 𝑄𝑔 ≤ 𝑄̄ 𝑔 ,            ∀𝑛, 𝑔.                     (3e)
+                                                                 𝑔
+
+Here 𝑞𝑛 is reactive demand. The AC solver uses 𝑟𝑛 = (𝑞𝑛 ∕𝑑𝑛 )𝑠𝑛 at buses with 𝑑𝑛 > 0. At zero-demand buses it allows
+0 ≤ 𝑟𝑛 ≤ 10 MVAr as a penalized reactive-balance slack. It retains 0 ≤ 𝑃𝑔 ≤ 𝑔̄𝑔 , generator reactive limits, voltage
+bounds, and apparent-power limits at both branch ends. The reverse flow 𝑆𝑗𝑖 has the corresponding reverse expression.
+Transformer records enter as series impedances and ratings with zero line charging; off-nominal tap ratios, phase shifts,
+magnetizing branches, branch-end shunts, and switched bus shunts are not represented. Thus line charging is modeled,
+but the full transformer and shunt models in the RAW file are not.
+    In the AC data pipeline, we enumerate fixed topologies (the baseline and one added or opened line at a time) and
+                                                                                                      ∑            ∑
+solve each with the exact nonconvex AC branch equations. Each fixed-topology solve minimizes 𝑛 𝑠𝑛 + 103 𝑛 𝑟𝑛 ;
+geographic cost and 𝛼𝑠ℎ𝑒𝑑 are applied afterward when scoring TEP alternatives. This is a restricted, single-line topology
+search, not a joint mixed-integer AC solve over arbitrary line combinations. The AC equations above describe each
+topology; the on/off status selects which lines enter it.
+    The input graph describes the network before optimization: existing lines remain input edges in OTS. The decoder
+scores only the action lines and receives no optimized statuses or post-solution flows.
+
+Models
+    AC-OTS, AC-TEP, DC-OTS, and DC-TEP were the ground truths. The models aiming to replicate their mixed
+integer decisions in lesser time were logistic regression, gradient-boosted trees, an edge-aware GATv2 attention
+network, and a two-way node–edge GraphSAGE-style network.
+    • Search design: Separate random searches were conducted for each task and model family, with TEP tuning
+      performed at 𝛼𝑠ℎ𝑒𝑑 = 0.9. Each task used 40 configurations per tabular family and 30 per GNN family;
+      the selected configurations were subsequently fixed across training-size, data-fraction, and penalty-weight
+      comparisons.
+
+    • Feature representations: Tabular models combined each action’s edge features with the node features of
+      its two endpoints, comparing the original feature values with within-graph feature ranks. Logistic regression
+      additionally explored pairwise interaction products among the eight input features with the highest training-set
+      variance.
+
+    • Logistic regression search: Tuning varied the inverse regularization strength over 10−3 –102 , compared 𝓁1 , 𝓁2 ,
+      and elastic-net penalties, and considered balanced versus unweighted classes. Elastic-net mixing ratios ranged
+      from 0.1 to 0.9.
+    • Boosting search: Candidates included histogram gradient boosting, LightGBM classification and ranking,
+      and XGBoost ranking with pairwise or NDCG objectives. Tuning varied learning rate, tree depth, leaf count,
+      minimum leaf size, 𝓁2 regularization, and class weighting.
+    • GNN architecture search: Both GNN families explored 1–4 message-passing layers, hidden dimensions of 32,
+      64, 96, or 128, dropout rates of 0–0.4, and dot-product versus multilayer-perceptron decoders. The attention
+      network additionally explored 2, 4, or 8 heads and attention dropout rates of 0–0.3.
+    • GNN training search: Training compared binary cross-entropy, focal, and listwise losses, with learning rates
+      sampled logarithmically over 10−3 –10−2 and weight decay over 10−6 –10−3 . Batch size was fixed at 16 graphs,
+      with a search-time cap of 40 epochs and early-stopping patience of five epochs.
+                                                                 41
+: Preprint submitted to Elsevier                                                                              Page 7 of 12
+    • Configuration selection: Searches used five-fold cross-validation within the training pool, grouping graphs by
+      bus set. Configurations were shortlisted by mean per-graph average precision on improvable graphs, and the best
+      three per task and family were compared by the fraction of achievable objective improvement recovered through
+      top-three screening. One configuration per task and family was frozen before held-out test evaluation.
+    • Cross-validation: four grid-area folds and three seeds, giving 912 fits each for AC and DC (for DC, 852
+      completed and 60 were skipped). The held-out area also drives GNN early stopping, so cross-validation scores
+      are optimistic. One AC-TEP boosting variant instead stopped on a random split.
+    • Settings: training size limits of 32, 48 (main setting), and 96 buses; at 48 buses, data fractions of 100, 70, 50,
+      25, 12, and 6%, and TEP models at the other 𝛼𝑠ℎ𝑒𝑑 values.
+    • Final models: 380 each for AC and DC (19 task–setting combinations × 4 families × 5 seeds), refit on each
+      setting’s full training pool.
+
+Graph Neural Network
+     Our literature research has shown that GAT and GraphSAGE models perform well on power grids, consistently
+leading to the lowest RMS values for power flow predictions across different research. Especially GraphSAGE was
+demonstrated to show high capability of generalization. Across pure link prediction papers, GraphSAGE ranks high in
+regard to AUC scores compared to other GNN architectures. Thus, we choose GraphSAGE as the baseline and compare
+it to other models.
+     For each model layer of GraphSAGE, all neighbors defined by the edges are aggregated by an aggregation function
+and then embedded by a nonlinear encoder. Additionally, we add message passing such that the edge attributes, i.e.,
+the physical line properties, are included in the aggregation. Between each layer, we add a dropout to avoid overfitting
+on small graphs in the data set.
+
+DC heuristics
+    Several heuristics rank actions using one DC optimal-power-flow solve of the unchanged grid. This provides bus
+voltage angles, line flows, and sensitivity information without solving each candidate action. This is much faster than
+the mixed integer and branch-and-bound required for even linear DC TEP or DC OTS.
+    • Angle difference: Rank actions by the absolute voltage-angle difference between their buses, largest first. For
+      TEP, this favors connecting buses with a large angle separation.
+    • Price difference (TEP): Rank candidate additions by the absolute difference between endpoint marginal values,
+      where a marginal value measures the additional load shedding caused by an extra unit of demand. Larger
+      differences indicate locations where an added connection may relieve a bottleneck.
+    • Signed switching score (OTS): Rank existing connections by signed power flow multiplied by the difference in
+      endpoint marginal values, summed over parallel lines. Higher scores favor opening connections carrying power
+      from the higher-value endpoint toward the lower-value endpoint.
+    • Loading and utilization (OTS): Rank connections by either absolute flow divided by capacity or absolute angle
+      difference divided by its allowed limit, largest first.
+    • Constraint sensitivity (OTS): Rank connections by the sensitivity of total load shedding to relaxing their line
+      limits, scaled by the corresponding limit.
+    • Cost-adjusted scores (TEP): Evaluate additional versions of the angle- and price-difference heuristics that
+      divide their scores by construction cost.
+
+
+3. Results
+    In most cases, AI does not match the performance of transmission expansion or optimal line switching in DC
+powerflow, DC heuristics for AC powerflow, or AC powerflow. The GAT model as a suggestion generator for DC
+heuristics often rivals and sometimes beats the performance of DC heuristics alone on AC TEP problems, offering a
+faster solution time for the quadratic mixed integer problem of line expansion.
+                                                          42
+: Preprint submitted to Elsevier                                                                           Page 8 of 12
+Table 3
+Best recorded screening results on test data. TEP uses 𝛼 = 0.9. Methods and settings are selected separately on each test
+task.
+ Task      Test data    Selected model or combination                𝑁imp   Gain (%)   Random (%)   Best DC heuristic (%)   Shed prevented (MW)
+ DC OTS    Test         Logistic regression (≤ 96 buses)             206         43            37                     97                    25
+ DC OTS    Test         DC switching price → Two-way GraphSAGE       206         93            22                     93                    54
+                        (≤ 48 buses), 𝑀 = 10
+ DC OTS    Mixed-Test   Logistic regression (≤ 48 buses, 12% data)   327         54            28                     95                    40
+ DC OTS    Mixed-Test   DC switching price → Two-way GraphSAGE       327         90            20                     89                    66
+                        (≤ 48 buses), 𝑀 = 10
+ DC TEP    Test         Two-way GraphSAGE (≤ 48 buses)               461         65            27                     85                    82
+ DC TEP    Test         DC price difference/cost → Two-way Graph-    461         86            23                     82                   110
+                        SAGE (≤ 48 buses), 𝑀 = 40
+ DC TEP    Mixed-Test   Two-way GraphSAGE (≤ 32 buses)               426         45            25                     75                   110
+ DC TEP    Mixed-Test   DC price difference → Two-way GraphSAGE      426         82            19                     66                   180
+                        (≤ 48 buses), 𝑀 = 40
+ AC OTS    Test         GAT (≤ 48 buses, 50% data)                    66         69            35                     94                    13
+ AC OTS    Test         DC shed reduction → GAT (≤ 48 buses),         66         94            23                     89                    18
+                        𝑀 =5
+ AC OTS    Mixed-Test   Two-way GraphSAGE (≤ 48 buses)               104         74            40                     87                    11
+ AC OTS    Mixed-Test   DC shed reduction → Two-way GraphSAGE        104         89            27                     83                    13
+                        (≤ 48 buses), 𝑀 = 5
+ AC TEP    Test         GAT (≤ 96 buses)                             248         88            25                     85                    71
+ AC TEP    Test         DC net benefit → Two-way GraphSAGE (≤        248         95            19                     79                    76
+                        48 buses), 𝑀 = 5
+ AC TEP    Mixed-Test   GAT (≤ 96 buses)                             131         84            29                     82                    96
+ AC TEP    Mixed-Test   Two-way GraphSAGE (≤ 48 buses) → DC          131         97            25                     80                   110
+                        net benefit, 𝑀 = 40
+
+Each method pools the distinct top-three actions from five seeds and screens their suggestions with power flow solves. Gain is the
+ratio of summed achieved objective reduction to summed best-known objective reduction over improvable graphs (> 1 objective unit);
+for OTS this is MW, while TEP minimizes 0.9𝐿 + 0.1𝐶, where 𝐿 is MW shed and 𝐶 is geographic expansion cost. Random is the
+exact expected gain from uniformly drawing the same number of distinct actions on each graph. Best DC heuristic is the highest-gain
+heuristic based on one DC baseline LP, using the same number of screened actions as the selected method on each graph; exhaustive
+DC search is excluded. These comparisons are selected separately for each row. Shed prevented is the mean physical MW reduction
+per improvable graph under the selected objective, which is not the TEP objective reduction. AC optima are best-known feasible
+results. Unresolved graphs are excluded. Needed actions with failed solves receive no improvement. In combination strategies, 𝑀 is
+the number of candidates suggested from the first tool to the second. Combination settings were evaluated only for training graphs
+up to 48 buses using all training data. Percentages and shed prevented are rounded to two significant figures.
+
+
+
+4.
+CRediT authorship contribution statement
+    Sven Neubauer: Conceptualization of this study, GIS data pipeline, transmission corridor algorithms and costs,
+GNN + GAT literature review, subgraph sampling algorithm, writing. David J Florez Rodriguez: Conceptualization
+of this study, power flow pipeline, power flow literature review, logistic regression and gradient boost literature review,
+writing.
+
+
+References
+Baek, J., Birchfield, A.B., 2023. A Tuning Method for Exciters and Governors in Realistic Synthetic Grids with Dynamics. 2023 North
+   American Power Symposium (NAPS) , 1–6URL: https://ieeexplore.ieee.org/document/10318771/, doi:10.1109/NAPS58826.
+   2023.10318771. conference Name: 2023 North American Power Symposium (NAPS) ISBN: 9798350315097.
+Baranoff, O., Norris, Zachary, O.B., 2024.                   A closer look at the role of litigation and opposition in transmis-
+   sion projects undergoing federal permitting - Niskanen Center.                                URL: https://www.niskanencenter.org/
+   a-closer-look-at-the-role-of-litigation-and-opposition-in-transmission-projects-undergoing-federal-permitting/.
+Birchfield, A.B., Xu, T., Gegner, K.M., Shetye, K.S., Overbye, T.J., 2017. Grid Structural Characteristics as Validation Criteria for Synthetic
+   Networks. IEEE Transactions on Power Systems 32, 3258–3265. URL: https://ieeexplore.ieee.org/document/7725528, doi:10.
+   1109/TPWRS.2016.2616385.
+Boffino, L., Conejo, A.J., Sioshansi, R., Oggioni, G., 2019. A two-stage stochastic optimization planning framework to decarbonize deeply electric
+   power systems. Energy Economics 84, 104457. URL: https://www.sciencedirect.com/science/article/pii/S0140988319302385,
+   doi:10.1016/j.eneco.2019.07.017.
+
+                                                                       43
+: Preprint submitted to Elsevier                                                                                                 Page 9 of 12
+Table 4
+Recorded compute expenditure for training, data generation and global certification. Used CPU hours are summed across
+Slurm jobs and are not elapsed campaign wall time.
+
+                      Activity                                Physics                  Data                      Used CPU-h
+                      Cross-validation                        AC                       train                                 16
+                      Cross-validation                        DC                       train                                 39
+                      Final fits                              AC + DC                  train                                 14
+                      Training subtotal                                                                                      69
+                      Data generation                         AC + paired DC           all splits                           630
+                      Data generation                         DC only                  all splits                            43
+                      Additional action solves                AC                       all splits                           130
+                      Generation subtotal                                                                                   800
+                      Global certification                    AC                       all splits                         2300
+                      Model scoring and evaluation            AC + DC                  test + mixed test                       5
+                      Total recorded expenditure                                                                         3,180
+All splits denotes train, test and mixed test together. AC generation includes SOC bounds, physical AC solves and paired DC labels,
+whose CPU usage cannot be separated from these records. Additional action solves fill previously skipped AC outcomes. Data-
+generation costs include failed or timed-out work, including data not ultimately admitted for training or testing. Training includes
+912 AC and 852 DC completed cross-validation fits and 380 final fits. Used CPU-h is Slurm TotalCPU. Entries are rounded to two
+significant figures and whole hours.
+
+
+Bosisio, A., Berizzi, A., Amaldi, E., Bovo, C., Morotti, A., Greco, B., Iannarelli, G., 2021. A GIS-based approach for high-level distribution
+   networks expansion planning in normal and contingency operation considering reliability. Electric Power Systems Research 190, 106684. URL:
+   https://www.sciencedirect.com/science/article/pii/S0378779620304879, doi:10.1016/j.epsr.2020.106684.
+Brown, P.R., Botterud, A., 2021. The Value of Inter-Regional Coordination and Transmission in Decarbonizing the US Electricity System. Joule
+   5, 115–134. URL: https://www.cell.com/joule/abstract/S2542-4351(20)30557-2, doi:10.1016/j.joule.2020.11.013.
+Cai, L., Li, J., Wang, J., Ji, S., 2022. Line Graph Neural Networks for Link Prediction. IEEE transactions on pattern analysis and machine intelligence
+   44, 5103–5113. doi:10.1109/TPAMI.2021.3080635.
+Dolatyabi, P., Khodayar, M., 2025. Graph Neural Networks and Their Applications in Power Systems: A Review, in: 2025 IEEE International
+   Conference on Electro Information Technology (eIT), pp. 1–10. URL: https://ieeexplore.ieee.org/document/11103635, doi:10.
+   1109/eIT64391.2025.11103635. iSSN: 2154-0373.
+Gomes, P.V., Saraiva, J.T., 2016. Hybrid Discrete Evolutionary PSO for AC dynamic Transmission Expansion Planning, in: 2016 IEEE International
+   Energy Conference (ENERGYCON), pp. 1–6. URL: https://ieeexplore.ieee.org/document/7514130, doi:10.1109/ENERGYCON.
+   2016.7514130.
+Gong, L., Cheng, Q., 2019. Exploiting Edge Features for Graph Neural Networks, pp. 9211–9219. URL: https://openaccess.thecvf.com/
+   content_CVPR_2019/html/Gong_Exploiting_Edge_Features_for_Graph_Neural_Networks_CVPR_2019_paper.html.
+Graulich, T., Münster, M., Bramstoft, R., Ghaddar, B., 2026. Efficient Solutions for Optimal Transmission Switching using Graph Neural Networks.
+   URL: https://papers.ssrn.com/abstract=7571890, doi:10.2139/ssrn.7571890.
+Hamann, H.F., Gjorgiev, B., Brunschwiler, T., Martins, L.S.A., Puech, A., Varbella, A., Weiss, J., Bernabe-Moreno, J., Massé, A.B., Choi, S.L.,
+   Foster, I., Hodge, B.M., Jain, R., Kim, K., Mai, V., Mirallès, F., Montigny, M.D., Ramos-Leaños, O., Suprême, H., Xie, L., Youssef, E.N.S.,
+   Zinflou, A., Belyi, A., Bessa, R.J., Bhattarai, B.P., Schmude, J., Sobolevsky, S., 2024. Foundation models for the electric power grid. Joule 8,
+   3245–3258. URL: https://www.cell.com/joule/abstract/S2542-4351(24)00470-7, doi:10.1016/j.joule.2024.11.002.
+Hamilton, W., Ying, Z., Leskovec, J., 2017.                  Inductive Representation Learning on Large Graphs, in: Advances in Neural
+   Information Processing Systems, Curran Associates, Inc.                      URL: https://proceedings.neurips.cc/paper/2017/hash/
+   5dd9db5e033da9c6fb5ba83c7a7ebea9-Abstract.html.
+Hedman, K.W., Ferris, M.C., O’Neill, R.P., Fisher, E.B., Oren, S.S., 2010. Co-Optimization of Generation Unit Commitment and Transmission
+   Switching With N-1 Reliability. IEEE Transactions on Power Systems 25, 1052–1063. URL: https://ieeexplore.ieee.org/abstract/
+   document/5401077, doi:10.1109/TPWRS.2009.2037232.
+Hess, D.J., McKane, R.G., Pietzryk, C., 2022. End of the line: environmental justice, energy justice, and opposition to power lines. Environmental
+   Politics 31, 663–683. URL: https://doi.org/10.1080/09644016.2021.1952799, doi:10.1080/09644016.2021.1952799. _eprint:
+   https://doi.org/10.1080/09644016.2021.1952799.
+Jewell, W., Grossardt, T., Bailey, K., Gill, R.S., 2009. A New Method for Public Involvement in Electric Transmission-Line Routing. IEEE
+   Transactions on Power Delivery 24, 2240–2247. URL: https://ieeexplore.ieee.org/document/5235769, doi:10.1109/TPWRD.2009.
+   2027490.
+Jizhe Dong, Jianshe Cao, Yu Lu, Yuexin Zhang, Jiulong Li, 2025. Transmission expansion planning: A deep learning approach. Sustainable
+   Energy, Grids and Networks 41.                    URL: https://www.sciencedirect.com/science/article/pii/S2352467724003151?
+   casa_token=aJL9DcCnX6IAAAAA:f398ifcm-fmNlbmMDCIQi_taRwC9qRx51ovVxTZpBQmlzRTwoGdAPWejko-kEed05obRHI8,
+                                                                         44
+: Preprint submitted to Elsevier                                                                                                     Page 10 of 12
+Table 5
+Mean computational time to recommend a grid decision, in seconds. The full-problem benchmark uses MILP for DC and
+enumeration of all single-line actions for AC. Screening methods use the best-performing DC heuristics and model–heuristic
+combinations from Table 3.
+ Task         Buses       Full problem (DC MILP / AC enumeration)           Best DC heuristic + solves      Best heuristic + model + solves
+ DC OTS       < 32                                                0.0086                            0.13                                  0.15
+ DC OTS       32–63                                                0.013                           0.092                                  0.12
+ DC OTS       64–95                                                0.096                           0.090                                  0.11
+ DC OTS       96–𝑁max                                                 10                            0.14                                  0.16
+ DC TEP       < 32                                                 0.052                           0.042                                 0.067
+ DC TEP       32–63                                                0.046                           0.057                                 0.083
+ DC TEP       64–95                                                 0.12                           0.091                                  0.12
+ DC TEP       96–𝑁max                                                 38                            0.16                                  0.19
+ AC OTS       < 32                                                   8.7                             6.9                                   7.1
+ AC OTS       32–63                                                   46                              22                                    23
+ AC OTS       64–95                                                   69                              37                                    37
+ AC OTS       96–𝑁max                                                500                             120                                   120
+ AC TEP       < 32                                                    24                             6.7                                   6.9
+ AC TEP       32–63                                                   92                              17                                    18
+ AC TEP       64–95                                                  310                              39                                    40
+ AC TEP       96–𝑁max                                               1200                             110                                   110
+DC full-problem times are measured locally with Gurobi 12.0.3, one thread. DC MILPs permit multiple line changes, whereas AC
+enumeration and screening select one line action, so the decision spaces differ. 𝑁max = 601 for DC MILPs, 196 for DC screening
+estimates, and 159 for AC; values summarize the available coverage, not a common upper size limit. AC totals estimate one baseline
+plus all candidate solves, extrapolating solved-action runtimes to actions pruned during data generation; AC outcomes are best-known
+feasible solutions. Screening averages pool resolved test and mixed test graphs, including non-improvable graphs. Best DC heuristic
+means the best one-baseline-LP heuristic under the performance-table definition, at the same per-graph screening budget as the
+selected combination. The combination includes its own five-seed scoring, distinct screened actions and all required DC ranking
+LPs, sharing baseline work where possible. All solve and scoring work needed by these method definitions is included in the totals.
+Model scoring averages were below 50 ms per graph for five seeds, as low as approximately 1 ms for logistic regression (1.0–4.8 ms);
+gradient boosting took 1.6–35 ms, GAT 6.1–24 ms and two-way GraphSAGE 3.4–27 ms. Scoring includes amortized loading and
+prediction preparation. Raw graph/physics feature construction, heuristic sorting overhead and killed attempts lacking runtime records
+are untimed and excluded, so screening totals are estimates of recommendation time. Solves are serial; entries have two significant
+figures.
+
+
+   doi:https://doi.org/10.1016/j.segan.2024.101585.
+Li, C., Conejo, A.J., Liu, P., Omell, B.P., Siirola, J.D., Grossmann, I.E., 2022. Mixed-integer linear programming models and algorithms for
+   generation and transmission expansion planning of power systems. European Journal of Operational Research 297, 1071–1082. URL:
+   https://www.sciencedirect.com/science/article/pii/S0377221721005397, doi:10.1016/j.ejor.2021.06.024.
+Liang, M., Zhang, H., 2026. TAGNN: topology-aware graph neural network framework for link prediction. Scientific Reports 16, 17292. URL:
+   https://www.nature.com/articles/s41598-026-48184-0, doi:10.1038/s41598-026-48184-0.
+Luburić, Z., Pandžić, H., Carrión, M., 2020. Transmission Expansion Planning Model Considering Battery Energy Storage, TCSC and Lines
+   Using AC OPF. IEEE Access 8, 203429–203439. URL: https://ieeexplore.ieee.org/abstract/document/9250454, doi:10.1109/
+   ACCESS.2020.3036381.
+Ma, A., Ghamizi, S., Bojchevski, A., Zhang, P., Cao, J., 2026. SafePowerGraph: A safety-aware benchmarking framework for scalable graph neural
+   networks in power flow and optimal power flow. Energy and AI 25, 100819. URL: https://www.sciencedirect.com/science/article/
+   pii/S266654682600145X, doi:10.1016/j.egyai.2026.100819.
+Meisam Mahdavi, Carlos Sabillon Antunez, Majid Ajalli, Ruben Romero, 2019. Transmission Expansion Planning: Literature Review and
+   Classification. IEEE Systems Journal 13. doi:10.1109/JSYST.2018.2871793.
+Millstein, D., Wiser, R., Mills, A.D., Bolinger, M., Seel, J., Jeong, S., 2021. Solar and wind grid system value in the United States: The effect
+   of transmission congestion, generation profiles, and curtailment. Joule 5, 1749–1775. URL: https://www.cell.com/joule/abstract/
+   S2542-4351(21)00244-0, doi:10.1016/j.joule.2021.05.009.
+Morstyn, T., Wang, X., 2024. Opportunities for quantum computing within net-zero power system optimization. Joule 8, 1619–1640. URL:
+   https://www.cell.com/joule/abstract/S2542-4351(24)00155-7, doi:10.1016/j.joule.2024.03.020.
+Cambier van Nooten, C., van de Poll, T., Füllhase, S., Heres, J., Heskes, T., Shapovalova, Y., 2025. Graph neural networks for assessing the
+   reliability of the medium-voltage grid. Applied Energy 384, 125401. URL: https://www.sciencedirect.com/science/article/pii/
+   S030626192500131X, doi:10.1016/j.apenergy.2025.125401.
+NREL, DOE, 2023. National Transmission Needs Study. US Dept. of Energy URL: https://www.energy.gov/sites/default/files/
+   2023-12/National%20Transmission%20Needs%20Study%20-%20Final_2023.12.1.pdf.
+
+                                                                      45
+: Preprint submitted to Elsevier                                                                                                Page 11 of 12
+Pham, T., Li, X., 2024. Graph Neural Network-Accelerated Network-Reconfigured Optimal Power Flow. URL: http://arxiv.org/abs/2410.
+   17460, doi:10.48550/arXiv.2410.17460. arXiv:2410.17460 [eess.SY].
+Reed, L., Dworkin, M., Vaishnav, P., Morgan, M.G., 2020. Expanding Transmission Capacity: Examples of Regulatory Paths for Five Alternative
+   Strategies. The Electricity Journal 33, 106770. URL: https://www.sciencedirect.com/science/article/pii/S1040619020300622,
+   doi:10.1016/j.tej.2020.106770.
+Shengfei Yin, Jianhui Wang, 2022. Generation and Transmission Expansion Planning Towards a 100% Renewable Future. IEEE Transactions on
+   Power Systems 37. doi:10.1109/TPWRS.2020.3033487.
+Suri, D., Mangal, M., 2025. PowerGNN: A Topology-Aware Graph Neural Network for Electricity Grids. URL: http://arxiv.org/abs/2503.
+   22721, doi:10.48550/arXiv.2503.22721. arXiv:2503.22721 [cs].
+Talebi, S., Zhou, K., 2025. Graph Neural Networks for Efficient AC Power Flow Prediction in Power Grids. URL: http://arxiv.org/abs/
+   2502.05702, doi:10.48550/arXiv.2502.05702. arXiv:2502.05702 [eess.SY] version: 1.
+Thiam, F., DeMarco, C., 2016. Automated transmission expansion and routing incorporating electric and geographic criteria. IEEE PES Innovative
+   Smart Grid Technologies Conference URL: https://www.semanticscholar.org/me/library/folder/11542219.
+Uzoukwu, 2010. Using GIS to Detect Changes in Land Use Land Cover for Electrical Transmission Line Siting and Expansion Planning in Winona
+   County, Minnesota USA. 12.
+Varbella, A., Amara, K., Gjorgiev, B., El-Assady, M., Sansavini, G., 2024. PowerGraph: A power grid benchmark dataset for graph neural
+   networks. Advances in Neural Information Processing Systems 37, 110784–110804. URL: https://proceedings.neurips.cc/paper_
+   files/paper/2024/hash/c7caf017cbbca1f4b368ffdc7bb8f319-Abstract-Datasets_and_Benchmarks_Track.html.
+Vega, M., Sarmiento, H., 1996. Image processing application maps optimal transmission routes. IEEE Computer Applications in Power 9, 47–51.
+   URL: https://ieeexplore.ieee.org/document/491520, doi:10.1109/67.491520.
+Wang, Z.Y., Chiang, H.D., 2021. On the Feasibility of AC and DC Optimal Power Flow Models: Analytics and Comparison, in: 2021 IEEE
+   Power & Energy Society General Meeting (PESGM), pp. 1–5. URL: https://ieeexplore.ieee.org/abstract/document/9638005,
+   doi:10.1109/PESGM46819.2021.9638005.
+Xia, J., Birchfield, A., 2026. Preliminary Analysis of a Graph Neural Network Approach to Transmission Expansion Planning, in: 2026
+   IEEE Texas Power and Energy Conference (TPEC), pp. 1–6. URL: https://ieeexplore.ieee.org/abstract/document/11513212,
+   doi:10.1109/TPEC67884.2026.11513212.
+Zhang, H.F., Lu, X.L., Ding, X., Zhang, X.M., 2024. Physics-informed line graph neural network for power flow calculation. Chaos: An
+   Interdisciplinary Journal of Nonlinear Science 34, 113123. URL: https://doi.org/10.1063/5.0235301, doi:10.1063/5.0235301.
+Zipf, M., Kumar, S., Scharf, H., Zöphel, C., Dierstein, C., Möst, D., 2019. Multi-Criteria High Voltage Power Line Routing—An Open
+   Source GIS-Based Approach. ISPRS International Journal of Geo-Information 8. URL: https://www.mdpi.com/2220-9964/8/8/316,
+   doi:10.3390/ijgi8080316.
+
+
+
+
+                                                                     46
+: Preprint submitted to Elsevier                                                                                             Page 12 of 12
+Chapter 5
+
+Proposed research: Siting and
+transmission expansion under
+BAAJA
+
+5.1     Research question and contribution
+      Under projected large-load growth and expanded transmission-
+      permitting authority with BAAJA, how do economic, ecological,
+      and public-health objectives change the location and buildout of
+      reconductoring and new transmission? How do zonal-to-nodal siting
+      choices affect our estimates of these policy-scenario outcomes?
+
+    This research will begin with regional capacity-expansion plans from Temoa and
+translate them into alternative higher resolution electric grid plans. A direct-current
+optimal-power-flow (DC OPF) validation and expansion algorithm will choose locations for
+Temoa-planned generation and load, select necessary reconductoring and new transmission
+to make grid DC feasible, and re-evaluate costs and non-monetary constraints. An optional
+alternating-current optimal-power-flow (AC OPF) validation algorithm will
+examine whether voltage, reactive-power, losses, and apparent-power limits change those
+choices.
+    The contribution is a study of state policies’ potential in enforcing BAAJA’s state
+laws around economic cost, ecological disturbance, and public-health damages through
+energy system planning. The study asks which investments prevail across objectives, what
+it costs to reduce particular harms, and when a policy comparison changes after nodal
+siting choices.
+
+
+5.2     Related methods and the research gap
+Temoa provides the framework for energy-system investment [11]. Like regional energy
+modeling, zonal-to-nodal translation has academic precedent: the National Transmis-
+sion Planning Study translated regional scenarios into nodal portfolios and examined
+selected AC conditions, while the Macro Grid study evaluated large-scale U.S. transmission
+expansion [20, 21, 23]. Disaggregation is not unique and can affect operational feasibil-
+ity [7]. Glista and colleagues examine aggregation-induced investment distortions on a
+California-based network with more than 8,000 buses [9].
+
+                                           47
+    DC-based coordinated generation, storage, and transmission expansion includes treat-
+ments of losses and changing impedances [13]. Chojkiewicz and colleagues, including
+Duncan Callaway, study advanced conductors in a national planning model. They find
+that reconductoring can meet much of the added transmission need between zones when
+construction of new lines is limited [3]. Wu and colleagues specifically co-optimize recon-
+ductoring and storage across planning periods on the 2,000-bus Texas ACTIVSg network
+[22]. AC transmission expansion has benchmark optimization formulations [8]; recent
+GenX work compares investment decisions under transport, DC, and AC formulations on
+aggregated German and Texas systems with limited nodes [2]. Multi-objective expansion
+with local air-pollution externalities also exists [12], as do geographic routing methods
+representing competing criteria [24]. This proposal connects these strands to large-load
+siting and BAAJA applicability and explores how siting heuristics in moving from zonal
+to nodal expansion shapes modeling results.
+
+
+5.3      Legislation
+The Bipartisan American Affordability and Jobs Act of 2026 (BAAJA), signed Decem-
+ber 3, links expanded federal transmission-permitting authority with regional planning,
+coordinated infrastructure development, and evaluation of grid-enhancing technologies
+[18, 19]. Section 2101 expands the federal permitting backstop for qualifying transmission
+projects. Section 2103, through new Federal Power Act Section 225(i), connects planning to
+permitting by treating selection in a qualifying regional or interregional plan as satisfying
+goals like consumer benefits, reliability, and rates. The regional planning framework
+accounts for applicable state laws and policies when identifying transmission needs and
+evaluating cost-effective solutions. Note that ERCOT is excluded from the new backstop
+and regional-planning provisions, and other entity exemptions and voluntary participation
+can be assessed (this confuses me)[19].
+    Cost-effective planning must account for the policy requirements that shape future
+electricity supply and demand. Section 2103, through new Federal Power Act Section
+225(h), recognizes existing regional planning orders, including Orders 1920, 1920-A, and
+1920-B. These orders require long-term scenarios to incorporate applicable state laws
+and policies. Transmission alternatives are then evaluated for their ability to address
+the resulting needs efficiently or cost-effectively. This means that while BAAJA gives
+the federal government the power to approve interregional transmission, or intra-state
+transmission affecting interstate flows, it empowers the states to write policy evaluating
+which projects will be preferable. Additional benefit metrics may inform evaluation and
+cost allocation, possibly costing ratepayers in states with strict constraints on their energy
+future [4–6]. Thus different state policies can impact what infrastructure is built and
+which ratepayers fund it.
+    Section 2106 adds a coordinated planning requirement through new Federal Power
+Act Section 228. It directs FERC to require Transmission Organizations to establish
+consolidated interconnection and regional transmission planning processes that jointly
+evaluate transmission and anticipated generation needs over the next 20 years. These
+processes must be conducted at least every two years and aim to co-optimize solutions for
+demand growth and the integration of new generation and storage [19]. This provision
+motivates evaluating near-term transmission investments within a longer planning horizon
+and coordinating their selection with generation, storage, and load location.
+    Finally, section 2109 complements this planning framework by requiring covered public
+
+                                             48
+utilities to evaluate grid-enhancing advanced transmission technologies and deploy them
+when benefits exceed costs. New Federal Power Act Section 232(e)(2)(A)(ii) requires
+recurring evaluations of whether costs sought through rates achieve the “highest net benefit
+at least cost” for covered projects [19]. The proposed research will therefore compare
+reconductoring and other eligible technologies with new transmission under common
+operational and policy requirements.
+
+
+5.4      Study design and scope
+Geography. The study will focus on the northern and northeastern Eastern Interconnec-
+tion: PJM, the New York Independent System Operator (NYISO), and ISO New England
+(ISO-NE). PJM will be the starting region. The study will then include New York and
+New England to examine transmission within and between these regions. Connections to
+neighboring U.S. regions and Canada will remain represented so that imports, exports,
+and outside supply affect the results. The scenarios will identify which state policies and
+federal provisions apply to each project and utility.
+    The nodal model will use the Eastern synthetic network, with an initial focus on the
+PJM area [17]. Bus locations will be mapped to planning regions and state boundaries. A
+smaller network may be needed for investment searches. Its results will be checked on a
+larger connected network, including flows across the study boundary. The synthetic grid
+supports comparisons of planning choices. Specific routes and upgrades will be treated as
+research candidates [1]. Texas and the Western Interconnection are outside the proposed
+study.
+    Time. Existing 2027, 2030, and 2035 model years provide a starting structure.
+New regional scenarios will extend from 2027 through 2047 to cover a 20-year horizon.
+Results through 2035 will show the near-term choices. Later years will test whether those
+investments remain useful. Investments will carry forward between periods. The model
+will track construction dates, retirements, costs over time, and the remaining value of
+assets at the end of the study. These choices support the coordinated planning questions
+raised by BAAJA [19].
+    Hourly operation. Initial Temoa runs will retain their existing representative hours.
+The DC investment model will use representative weeks and periods of high system stress.
+Storage charging and discharging will follow their time order. The selected plans will then
+be tested over full hourly profiles, initially for 2030 and 2035. Hours with unmet demand
+or other violations will be added to the investment model. Different weather years will
+test periods when renewable output and demand create difficult conditions.
+    The main comparison will combine reference and high large-load growth with economic,
+ecological, and public-health objectives. Each case will use the same alternative siting
+rules. State requirements will be applied within the relevant parts of PJM, NYISO, and
+ISO-NE. Additional cases will test a clearly labeled hypothetical annual wind-and-solar
+requirement. Its accounting will specify eligible generation, imports, exports, storage
+losses, and curtailed energy. Paired permitting cases will vary construction lead times for
+eligible projects while holding other assumptions fixed. Uncommitted large loads will also
+vary in size and service date.
+
+
+
+
+                                            49
+5.5      Geographic siting and candidate construction
+Generation sites will draw on existing and retired plants, renewable resources, land
+cover, protected areas, and access to substations. Committed projects will retain their
+documented locations and earliest service dates. Flexible loads will have candidate sites
+based on land, infrastructure, and needs such as cooling water. Each load will have an
+hourly profile. Storage will have candidate locations and limits on its size and duration.
+    OpenStreetMap can supply roads, rail corridors, mapped power lines, substations,
+and land-use features. Plant inventories, terrain, renewable resources, protected-area
+boundaries, and population data will supplement these records. Electrical ratings and
+legal rights-of-way will require separate sources. Each geographic dataset will retain its
+source, date, and mapping checks [14, 24].
+    The routing methods developed in Electrical-grid-expansion-using-AI will be
+adapted to the new study area. Existing cost layers will be rebuilt for PJM, New York, and
+New England. Protected-area boundaries and coordinate alignment will be checked before
+use. The workflow will join bus and substation identifiers, screen possible connections,
+and calculate routes. Route length and suitability scores will be recorded separately.
+    Each candidate line will have endpoints, route options, voltage, conductor choices,
+cost, construction time, and ecological measures. Initial screening will consider nearby
+substations at compatible voltages. Broader searches and transformer options will test
+whether that screening misses useful connections. Reconductoring will follow existing
+branches. Its achievable capacity will reflect conductor, tower, substation, and outage
+limits. The advanced-conductor study by Chojkiewicz and colleagues will inform cost and
+capacity assumptions [3].
+    Several routes will be considered for the same endpoints. This gives the ecological
+objective a choice of corridors. Binding exclusions will apply in every case. Additional
+habitat protection will be varied explicitly. All objectives will use the same set of candidate
+routes where possible. Suitability scores will be converted to dollars only where calibration
+supports that conversion. Tribal lands will receive separate treatment based on applicable
+rights and restrictions.
+
+
+5.6      Stage 1: Initial zonal Temoa runs
+Temoa will estimate additions and retirements of generation and storage. It will also
+provide generation, demand, and transfers between zones for each policy and load case. A
+least-cost run will establish the reference. State requirements will follow the relevant legal
+boundaries. If a Temoa zone crosses a state or planning-region boundary, the model will
+use separate policy accounting or divide the zone.
+    These regional investments will provide the starting plan for the nodal model. Three
+comparisons will test how much they constrain the results. The first will fix additions
+by zone. The second will allow limited changes and include their costs. The third will
+allow broader changes on a smaller test network. All three will begin with the same
+Temoa scenario. Annual policy requirements will be checked again after nodal dispatch.
+Generation by technology, imports, emissions, and curtailment will be compared with
+Temoa’s results.
+
+
+
+
+                                              50
+5.7      Stage 2: Required DC validation and expansion
+The DC model will choose generation and storage locations, flexible load sites, and
+transmission upgrades. It will also choose when investments enter service. Hourly dispatch
+will test whether each plan can serve demand. Existing assets and committed projects
+will stay fixed except in cases that explicitly test retirement or cancellation. Regional
+additions will follow the selected treatment of the Temoa plan.
+
+1. Map and diagnose. Place the Temoa investments under each siting rule and solve
+   nodal dispatch. Record overloads, curtailment, unmet demand, policy compliance, and
+   costs before upgrades.
+2. Choose sites and upgrades. Select generation and load sites, new lines, reconduc-
+   toring, and transformer upgrades. Apply budgets, construction dates, power balances,
+   generator limits, storage schedules, and network limits.
+3. Check operation. Test the plan on separate hours and weather cases. Screen
+   selected single-line and equipment outages. Add difficult cases to the investment model.
+   Unserved energy will have an explicit limit and penalty.
+4. Update and repeat. Update electrical parameters when upgrades change the network.
+   Repeat the investment and dispatch steps until the operational, policy, and numerical
+   requirements pass, or a stated computing limit is reached. Report remaining violations
+   and the solver’s gap from its best bound.
+
+    Reconductoring assumptions will specify both capacity ratings and changes in resistance
+and reactance. New circuits will change how power flows through the network. Small
+test cases will check these updates. Tower, transformer, and substation limits will also
+constrain the gains from a conductor upgrade [3, 13, 22].
+    Benders decomposition may help split investment choices from dispatch calculations.
+It will be used where the mathematical structure supports valid information exchange
+between those problems. Smaller problems solved together, or by testing all available
+options, will provide checks. Simpler upgrade rules will provide comparisons, such as
+choosing the largest congestion reduction per dollar. The study will report their costs and
+remaining violations alongside those of the investment model.
+
+
+5.8      Stage 3: Optional AC OPF validation and repair
+The AC stage is optional. Selected DC plans will be checked for voltage, reactive
+power, losses, and equipment limits. MATPOWER or another available nonlinear solver
+will provide a baseline. Equivalent-circuit and homotopy methods will also be explored
+where available [15]. Failed solves will be reported as unresolved cases. These steady-state
+checks will assess operation at the tested conditions.
+    Where a DC plan fails an AC check, the study will compare possible repairs. These
+may include moving flexible generation or load, choosing another route or conductor,
+upgrading another line, or adding transformer or reactive-power support. Each change
+will be tested under the same operating conditions. Costs, regional totals, resource limits,
+project commitments, and policy requirements will remain part of the comparison. Changes
+beyond the allowed regional additions will return to the Temoa and DC stages.
+
+
+                                            51
+    Initial checks will cover high demand, high transfers, low renewable output, and periods
+of high renewable exports. Storage and generator schedules will first come from the DC
+model. Those schedules will be reconsidered if they cause an AC failure. Each accepted
+repair will be checked again. Results will report the cases that pass, added costs, moved
+projects, and changes in the ranking of plans [2, 8].
+
+
+5.9     Objectives, health, and ecological outcomes
+Every objective will face the same binding laws and reliability requirements. The economic
+case will minimize investment and operating costs over time, including stated reliability
+penalties. Ecological cases will minimize disturbance within a cost budget, or minimize
+cost within a disturbance limit. Health cases will do the same for damages from PM2.5 .
+Combined cases will vary the health and ecological limits.
+   Let C(x) be system cost over time, E(x) an ecological measure, and H(x) health
+damages for a set of investments and locations x. After finding the least-cost value C ∗ ,
+one ecological comparison is
+
+                        min E(x) subject to C(x) ≤ (1 + ϵ)C ∗ ,                        (5.1)
+                        x∈F
+
+where F contains the network, policy, siting, and reliability requirements. The parameter
+ϵ sets the allowed cost increase. Health and combined cases will use corresponding limits.
+Cost and health values will be discounted consistently. Budgets, ecological measures, and
+monetary values will be stated before the main comparison.
+    Ecological results will include new corridor length, disturbed area, and overlap with
+sensitive or protected habitat. Habitat weights and fragmentation measures will be used
+where data support them. Reconductoring will include its construction and outage effects.
+These measures will support comparisons of plans and routes.
+    Plant dispatch will be used to estimate CO2 , SO2 , NOx , and primary particulate
+emissions where data are available. Historical emissions monitoring will help check the
+modeled emissions. InMAP will estimate changes in annual PM2.5 exposure and health
+damages. The existing AP4 method will provide a comparison [10, 16]. Downwind
+populations outside PJM, New York, and New England will be included. Existing plants
+will retain their known coordinates. New thermal plants will use their candidate sites and
+stated stack assumptions.
+    The investment model may use precomputed estimates of damage per unit of emissions.
+Final plans will then receive the same detailed health evaluation. The study will vary
+emissions rates, weather, population, exposure response, and monetary values. It will
+check for overlap between policy-compliance savings and monetized health gains. County
+and demographic results will accompany regional totals.
+
+
+5.10      Validation and expected contribution
+Paired runs will use the same demand, weather, technology costs, and candidate projects.
+They will change the objective or siting rule. The comparison will track the regional plan,
+its initial nodal operation, DC upgrades, and optional AC repairs. Cases with fixed and
+flexible regional additions will show whether differences come from location or the amount
+built.
+
+
+                                            52
+    Results will include reconductored line length and branch capacity changes, new routes,
+moved generation and load, costs, curtailment, unserved energy, emissions, health damages,
+and ecological measures. Transfer capability will be evaluated through network operation.
+The study will also compare plans with similar costs to see whether they depend on the
+same investments.
+    Historical checks will compare generation, curtailment, monitored emissions, and
+congestion for PJM, NYISO, and ISO-NE where records permit. Separate years will be
+used to fit assumptions and test the model. Regional generation and energy balances will
+be checked before comparing policy cases. The study will also test how its results change
+with network size and assumptions about neighboring systems.
+    The study asks whether plans with similar costs differ in location and harm, whether
+health and ecological objectives change the choice between reconductoring and new lines,
+and how much siting assumptions affect those conclusions. The core study will include
+Temoa scenarios, checked geographic candidates, DC siting and expansion, separate hourly
+validation, and comparisons across the three objectives in PJM, New York, and New
+England. AC checks will remain optional. Inputs, siting rules, routes, investments, solver
+records, and unresolved cases will be saved with their sources.
+
+
+
+
+                                            53
+References for the Proposed Research
+
+[1] Adam B. Birchfield, Ti Xu, Kathleen M. Gegner, Komal S. Shetye, and Thomas J.
+    Overbye. Grid structural characteristics as validation criteria for synthetic networks.
+    IEEE Transactions on Power Systems, 32(4):3258–3265, 2017. doi: 10.1109/TPWRS.
+    2016.2616385.
+
+[2] Lara Booth, Shiva Madadkhani, Ruaridh Macdonald, and Priya L. Donti. Time to
+    AC-t: When AC-transmission changes capacity expansion planning. arXiv preprint
+    2611.04088, 2026. URL https://arxiv.org/abs/2611.04088. GenX with AC OPF;
+    20-zone Germany and Texas applications; submitted to Joule.
+
+[3] Emilia Chojkiewicz, Umed Paliwal, Nikit Abhyankar, Casey Baker, Ric O’Connell,
+    Duncan Callaway, and Amol Phadke. Accelerating transmission capacity expansion
+    by using advanced conductors in existing right-of-way. Proceedings of the National
+    Academy of Sciences, 121(40):e2411207121, 2024. doi: 10.1073/pnas.2411207121.
+    URL https://doi.org/10.1073/pnas.2411207121.
+
+[4] Federal Energy Regulatory Commission. Building for the future through electric
+    regional transmission planning and cost allocation. Order No. 1920, 187 FERC
+    paragraph 61,068; 89 Federal Register 49280, 2024. URL https://www.federalr
+    egister.gov/documents/2024/06/11/2024-10872/building-for-the-future-t
+    hrough-electric-regional-transmission-planning-and-cost-allocation.
+    Issued May 13; published June 11. Read with Orders 1920-A and 1920-B. Accessed
+    December 6, 2026.
+
+[5] Federal Energy Regulatory Commission. Building for the future through electric re-
+    gional transmission planning and cost allocation: Order on rehearing and clarification.
+    Order No. 1920-A, 189 FERC paragraph 61,126; Docket RM21-17-001, 2024. URL
+    https://public-inspection.federalregister.gov/2024-27982.pdf. Issued
+    November 21; published December 6. Especially paragraphs 362, 364–366, 414–416,
+    767, and 780. Accessed December 6, 2026.
+
+[6] Federal Energy Regulatory Commission. Building for the future through electric re-
+    gional transmission planning and cost allocation: Order on rehearing and clarification.
+    Order No. 1920-B, 191 FERC paragraph 61,026; Docket RM21-17-003; 90 Federal
+    Register 17692, 2025. URL https://www.ferc.gov/sites/default/files/2025-0
+    4/20250411-3071.PDF. Issued April 11; published April 28. Read with Order 1920-A.
+    Accessed December 6, 2026.
+
+[7] Martha Maria Frysztacki, Veit Hagenmeyer, and Tom Brown. Inverse methods:
+    How feasible are spatially low-resolved capacity expansion modelling results when
+
+
+                                           54
+    disaggregated at high spatial resolution? Energy, 281:128133, 2023. doi: 10.1016/j.en
+    ergy.2023.128133. URL https://arxiv.org/abs/2209.02364.
+
+ [8] Bissan Ghaddar and Rabih Jabr. AC transmission network expansion planning: A
+     semidefinite programming branch-and-cut approach. arXiv preprint 1711.03471, 2017.
+     URL https://arxiv.org/abs/1711.03471.
+
+ [9] Elizabeth Glista, Bernard Knueven, and Jean-Paul Watson. From zonal to nodal
+     capacity expansion planning: Spatial aggregation impacts on a realistic test-case. arXiv
+     preprint 2510.23586, version 2, 2026. URL https://arxiv.org/abs/2510.23586.
+     First submitted October 2025; revised June 22, 2026.
+
+[10] Andrew L. Goodkind, Christopher W. Tessum, Jay S. Coggins, Jason D. Hill, and
+     Julian D. Marshall. Fine-scale damage estimates of particulate matter air pollution
+     reveal opportunities for location-specific mitigation of emissions. Proceedings of the
+     National Academy of Sciences, 116(18):8775–8780, 2019. doi: 10.1073/pnas.1816102
+     116.
+
+[11] Kevin Hunter, Sarat Sreepathi, and Joseph F. DeCarolis. Modeling for insight using
+     tools for energy model optimization and analysis (Temoa). Energy Economics, 40:
+     339–349, 2013. doi: 10.1016/j.eneco.2013.07.014.
+
+[12] Saroj Khanal, Christoph Graf, Zhirui Liang, Yury Dvorkin, and Burçin Ünel. Multi-
+     objective transmission expansion: An offshore wind power integration case study.
+     IEEE Transactions on Energy Markets, Policy and Regulation, 2024. doi: 10.1109/
+     TEMPR.2024.3390760. URL https://arxiv.org/abs/2311.09563.
+
+[13] Fabian Neumann, Veit Hagenmeyer, and Tom Brown. Approximating power flow and
+     transmission losses in coordinated capacity expansion problems. Applied Energy, 2022.
+     doi: 10.1016/j.apenergy.2022.118859. URL https://arxiv.org/abs/2008.11510.
+
+[14] OpenStreetMap contributors. OpenStreetMap: Copyright and license, 2026. URL
+     https://www.openstreetmap.org/copyright. Open Database License; data
+     extracts will receive their actual extraction dates and attribution. Accessed December
+     6, 2026.
+
+[15] Amritanshu Pandey, Aayushya Agarwal, and Larry Pileggi. Incremental model
+     building homotopy approach for solving exact AC-constrained optimal power flow. In
+     Proceedings of the 54th Hawaii International Conference on System Sciences, 2021.
+     doi: 10.24251/HICSS.2021.398. URL https://arxiv.org/abs/2011.00587.
+
+[16] Christopher W. Tessum, Jason D. Hill, and Julian D. Marshall. InMAP: A model for
+     air pollution interventions. PLOS ONE, 12(4):e0176131, 2017. doi: 10.1371/journal.
+     pone.0176131.
+
+[17] Texas A&M University Electric Grid Test Case Repository. ACTIVSg70k: 70,000 bus
+     synthetic grid on footprint of eastern united states. Synthetic test network. URL https:
+     //electricgrids.engr.tamu.edu/electric-grid-test-cases/activsg70k/.
+     Accessed December 6, 2026. Synthetic network; does not represent the actual regional
+     grid.
+
+
+
+                                            55
+[18] The White House. Congressional bill H.R. 2347 signed into law, December 2026. URL
+     https://www.whitehouse.gov/briefings-statements/2026/12/congressiona
+     l-bill-h-r-2347-signed-into-law/. December 3. Accessed December 6, 2026.
+
+[19] United States Congress. Bipartisan American Affordability and Jobs Act of 2026.
+     H.R. 2347, 119th Congress; enrolled-text reproduction, 2026. URL https://legisl
+     ate.dev/bills/119/hr-2347. Signed December 3, 2026. Sections 2101–2103, 2106,
+     and 2109. Enrolled text consulted through a third-party reproduction; reconcile with
+     official enacted text and implementation before legal publication. Accessed December
+     6, 2026.
+
+[20] U.S. Department of Energy. National transmission planning study, chapter 3: Trans-
+     mission portfolios and operations for 2035 scenarios. Technical report, Grid Deploy-
+     ment Office, 2024. URL https://www.energy.gov/sites/default/files/2024-1
+     0/NationalTransmissionPlanningStudy-Chapter3.pdf. Zonal-to-nodal workflow;
+     also described in Chapter 4. Chapter 3 read in the earlier project review; its direct
+     URL was unavailable during the December 6 recheck.
+
+[21] U.S. Department of Energy. National transmission planning study, chapter 4: AC
+     power flow analysis for 2035 scenarios. Technical report, Grid Deployment Office,
+     2024. URL https://www.energy.gov/sites/default/files/2024-10/National
+     TransmissionPlanningStudy-Chapter4.pdf.
+
+[22] Kevin Wu, Rabab Haider, and Pascal Van Hentenryck. Trust-region benders for
+     scalable multiperiod expansion planning for transmission and storage. arXiv preprint
+     2610.32862, 2026. URL https://arxiv.org/abs/2610.32862. Transmission
+     reconductoring and storage on a 2,000-bus Texas system.
+
+[23] Yixing Xu, Daniel Olsen, Bainan Xia, Dan Livengood, Victoria Hunt, Yifan Li,
+     and Lane Smith. A 2030 united states macro grid unlocking geographical diversity
+     to accomplish clean energy goals. arXiv preprint 2211.10574, 2022. URL https:
+     //arxiv.org/abs/2211.10574.
+
+[24] Michael Zipf, Samarth Kumar, Hendrik Scharf, Christoph Zöphel, Constantin Dier-
+     stein, and Dominik Möst. Multi-criteria high voltage power line routing—an open
+     source GIS-based approach. ISPRS International Journal of Geo-Information, 8(8):
+     316, 2019. doi: 10.3390/ijgi8080316.
+
+
+
+
+                                           56
+Chapter 6
+
+Timeline for Dissertation Completion
+
+The sequence below follows the Temoa, required DC, and optional AC workflow. Calendar
+dates and the dissertation defense date remain to be agreed with the committee. The
+years 2027–2047 are modeled planning years, not completion deadlines.
+
+
+6.1      Work plan and completion gates
+
+ Stage   Work                                                     Completion gate
+ 0       Freeze the research question, objectives, load commit- Scenario definitions and
+         ments, jurisdiction flags, and initial candidate rules. legal-source audit recorded.
+ 1       Build the PJM baseline. Map buses, state policies, Regional boundaries, energy
+         demand, and generation. Check results against a sepa- balances, and baseline errors
+         rate historical year.                                    checked.
+ 2       Build Temoa reference and policy/load cases through Capacity, energy, policy,
+         2035; link investment periods through 2047.              and interperiod accounting
+                                                                  pass.
+ 3       Build geographic layers for PJM, New York, and New Coordinates,             protected
+         England. Check bus and substation links. Define sites, areas, and data sources
+         routes, and conductor options.                           checked.
+ 4       Implement DC siting and expansion for PJM, then NY- Investment and operating
+         ISO and ISO-NE. Retain connections to neighboring checks pass; remaining gaps
+         systems.                                                 recorded.
+ 5       Validate milestone-year portfolios over hourly profiles, Reliability, annual-policy
+         weather cases, and selected contingencies; add violated compliance, and conver-
+         cases and repeat.                                        gence coverage reported.
+ 6       Evaluate economic, ecological, and health objectives, Paired comparisons and can-
+         siting interactions, cost incidence, and near-optimal didate/valuation sensitivi-
+         portfolios.                                              ties reproducible.
+ 7       Optional: AC validation and repair, including alter- Coverage            and       re-
+         native siting and upgrades.                              pair/ranking        changes
+                                                                  documented; failure does
+                                                                  not block core completion.
+ 8       Write, archive inputs/results, and release reproducibil- Core findings and limita-
+         ity materials.                                           tions traceable to saved
+                                                                  cases.
+
+
+                                             57
+
