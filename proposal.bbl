@@ -1,4 +1,4 @@
-\begin{thebibliography}{24}
+\begin{thebibliography}{22}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -92,16 +92,6 @@ Elizabeth Glista, Bernard Knueven, and Jean-Paul Watson.
 \newblock URL \url{https://arxiv.org/abs/2510.23586}.
 \newblock First submitted October 2025; revised June 22, 2026.
 
-\bibitem[Goodkind et~al.(2019)Goodkind, Tessum, Coggins, Hill, and
-  Marshall]{goodkind2019}
-Andrew~L. Goodkind, Christopher~W. Tessum, Jay~S. Coggins, Jason~D. Hill, and
-  Julian~D. Marshall.
-\newblock Fine-scale damage estimates of particulate matter air pollution
-  reveal opportunities for location-specific mitigation of emissions.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 116\penalty0
-  (18):\penalty0 8775--8780, 2019.
-\newblock \doi{10.1073/pnas.1816102116}.
-
 \bibitem[Hunter et~al.(2013)Hunter, Sreepathi, and DeCarolis]{hunter2013}
 Kevin Hunter, Sarat Sreepathi, and Joseph~F. DeCarolis.
 \newblock Modeling for insight using tools for energy model optimization and
@@ -143,12 +133,6 @@ Amritanshu Pandey, Aayushya Agarwal, and Larry Pileggi.
   System Sciences}, 2021.
 \newblock \doi{10.24251/HICSS.2021.398}.
 \newblock URL \url{https://arxiv.org/abs/2011.00587}.
-
-\bibitem[Tessum et~al.(2017)Tessum, Hill, and Marshall]{tessum2017}
-Christopher~W. Tessum, Jason~D. Hill, and Julian~D. Marshall.
-\newblock {InMAP}: A model for air pollution interventions.
-\newblock \emph{PLOS ONE}, 12\penalty0 (4):\penalty0 e0176131, 2017.
-\newblock \doi{10.1371/journal.pone.0176131}.
 
 \bibitem[{Texas A\&M University Electric Grid Test Case
   Repository}()]{activsg70k2026}

@@ -4,45 +4,45 @@ The top-level auxiliary file: proposal.aux
 The style file: plainnat.bst
 Database file #1: bibs/proposed-research.bib
 Warning--empty year in activsg70k2026
-You've used 24 entries,
+You've used 22 entries,
             2773 wiz_defined-function locations,
-            748 strings with 11918 characters,
-and the built_in function-call counts, 10815 in all, are:
-= -- 972
-> -- 693
+            734 strings with 11460 characters,
+and the built_in function-call counts, 9661 in all, are:
+= -- 869
+> -- 615
 < -- 10
-+ -- 239
-- -- 213
-* -- 879
-:= -- 1735
-add.period$ -- 110
-call.type$ -- 24
-change.case$ -- 145
-chr.to.int$ -- 22
-cite$ -- 49
-duplicate$ -- 425
-empty$ -- 827
-format.name$ -- 239
-if$ -- 2233
++ -- 213
+- -- 189
+* -- 765
+:= -- 1555
+add.period$ -- 102
+call.type$ -- 22
+change.case$ -- 131
+chr.to.int$ -- 20
+cite$ -- 45
+duplicate$ -- 383
+empty$ -- 742
+format.name$ -- 213
+if$ -- 1997
 int.to.chr$ -- 3
 int.to.str$ -- 1
-missing$ -- 10
-newline$ -- 166
-num.names$ -- 96
-pop$ -- 291
+missing$ -- 8
+newline$ -- 154
+num.names$ -- 88
+pop$ -- 269
 preamble$ -- 1
-purify$ -- 119
+purify$ -- 107
 quote$ -- 0
-skip$ -- 340
+skip$ -- 308
 stack$ -- 0
-substring$ -- 219
-swap$ -- 28
+substring$ -- 160
+swap$ -- 26
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 264
+type$ -- 242
 warning$ -- 1
-while$ -- 82
+while$ -- 73
 width$ -- 0
-write$ -- 379
+write$ -- 349
 (There was 1 warning)

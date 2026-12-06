@@ -1,0 +1,95 @@
+\section{Research question and contribution}
+\label{sec:baaja-question}
+
+\begin{quote}
+\textbf{Under projected large-load growth and expanded transmission-permitting authority with BAAJA, how do economic, ecological, and public-health objectives change the location and buildout of reconductoring and new transmission? How do zonal-to-nodal siting choices affect our estimates of these policy-scenario outcomes?}
+\end{quote}
+
+This research will begin with regional capacity-expansion plans from Temoa and translate them into alternative higher resolution electric grid plans. A direct-current optimal-power-flow (DC OPF) validation and expansion algorithm will choose locations for Temoa-planned generation and load, select necessary reconductoring and new transmission to make grid DC feasible, and re-evaluate costs and non-monetary constraints. An \textbf{optional alternating-current optimal-power-flow (AC OPF) validation algorithm} will examine whether voltage, reactive-power, losses, and apparent-power limits change those choices. 
+
+The contribution is a study of state policies' potential in enforcing BAAJA's state laws around economic cost, ecological disturbance, and public-health damages through energy system planning. The study asks which investments prevail across objectives, what it costs to reduce particular harms, and when a policy comparison changes after nodal siting choices.
+
+\section{Related methods and the research gap}
+
+Temoa provides the framework for energy-system investment  \citep{hunter2013}. Like regional energy modeling, zonal-to-nodal translation has academic precedent: the National Transmission Planning Study translated regional scenarios into nodal portfolios and examined selected AC conditions, while the Macro Grid study evaluated large-scale U.S. transmission expansion \citep{doe2024ch3,doe2024ch4,xu2022macro}. Disaggregation is not unique and can affect operational feasibility \citep{frysztacki2023}. Glista and colleagues examine aggregation-induced investment distortions on a California-based network with more than 8,000 buses \citep{glista2026}.
+
+DC-based coordinated generation, storage, and transmission expansion includes treatments of losses and changing impedances \citep{neumann2022}. Chojkiewicz and colleagues, including Duncan Callaway, study advanced conductors in a national planning model. They find that reconductoring can meet much of the added transmission need between zones when construction of new lines is limited \citep{chojkiewicz2024}. Wu and colleagues specifically co-optimize reconductoring and storage across planning periods on the 2,000-bus Texas ACTIVSg network \citep{wu2026}. AC transmission expansion has benchmark optimization formulations \citep{ghaddar2017}; recent GenX work compares investment decisions under transport, DC, and AC formulations on aggregated German and Texas systems with limited nodes \citep{booth2026}. Multi-objective expansion with local air-pollution externalities also exists \citep{khanal2024}, as do geographic routing methods representing competing criteria \citep{zipf2019}. This proposal connects these strands to large-load siting and BAAJA applicability and explores how siting heuristics in moving from zonal to nodal expansion shapes modeling results. 
+
+
+\section{Legislation}
+
+The Bipartisan American Affordability and Jobs Act of 2026 (BAAJA), signed December 3, links expanded federal transmission-permitting authority with regional planning, coordinated infrastructure development, and evaluation of grid-enhancing technologies \citep{baajaSigning2026,baaja2026}. Section 2101 expands the federal permitting backstop for qualifying transmission projects. Section 2103, through new Federal Power Act Section 225(i), connects planning to permitting by treating selection in a qualifying regional or interregional plan as satisfying goals like consumer benefits, reliability, and rates. The regional planning framework accounts for applicable state laws and policies when identifying transmission needs and evaluating cost-effective solutions. Note that ERCOT is excluded from the new backstop and regional-planning provisions, and other entity exemptions and voluntary participation can be assessed (this confuses me)\citep{baaja2026}.
+
+Cost-effective planning must account for the policy requirements that shape future electricity supply and demand. Section 2103, through new Federal Power Act Section 225(h), recognizes existing regional planning orders, including Orders 1920, 1920-A, and 1920-B. These orders require long-term scenarios to incorporate applicable state laws and policies.  Transmission alternatives are then evaluated for their ability to address the resulting needs efficiently or cost-effectively. This means that while BAAJA gives the federal government the power to approve interregional transmission, or intra-state transmission affecting interstate flows, it empowers the states to write policy evaluating which projects will be preferable. Additional benefit metrics may inform evaluation and cost allocation, possibly costing ratepayers in states with strict constraints on their energy future \citep{ferc1920,ferc1920a,ferc1920b}. Thus different state policies can impact what infrastructure is built and which ratepayers fund it.
+
+Section 2106 adds a coordinated planning requirement through new Federal Power Act Section 228. It directs FERC to require Transmission Organizations to establish consolidated interconnection and regional transmission planning processes that jointly evaluate transmission and anticipated generation needs over the next 20 years. These processes must be conducted at least every two years and aim to co-optimize solutions for demand growth and the integration of new generation and storage \citep{baaja2026}. This provision motivates evaluating near-term transmission investments within a longer planning horizon and coordinating their selection with generation, storage, and load location.
+
+Finally, section 2109 complements this planning framework by requiring covered public utilities to evaluate grid-enhancing advanced transmission technologies and deploy them when benefits exceed costs. New Federal Power Act Section 232(e)(2)(A)(ii) requires recurring evaluations of whether costs sought through rates achieve the ``highest net benefit at least cost'' for covered projects \citep{baaja2026}. The proposed research will therefore compare reconductoring and other eligible technologies with new transmission under common operational and policy requirements. 
+
+
+\section{Study design and scope}
+
+\textbf{Geography.} The study will focus on the northern and northeastern Eastern Interconnection: PJM, the New York Independent System Operator (NYISO), and ISO New England (ISO-NE). PJM will be the starting region. The study will then include New York and New England to examine transmission within and between these regions. Connections to neighboring U.S. regions and Canada will remain represented so that imports, exports, and outside supply affect the results. 
+
+The nodal model will use the Eastern synthetic network, with an initial focus on the PJM area \citep{activsg70k2026}. Bus locations will be mapped to planning regions for buses in PJM and further North. Southeaster connections will go on state boundaries. Generation and loads from the zonal model will be projected to these buses informed by generation type and proportion of total generation capacity and relevant resource data from NLR. The synthetic grid  alongside Open Street Map data supports comparisons of capacity planning choices. Specific routes and upgrades will be treated as transmission expansion candidates \citep{birchfield2017}. 
+
+\textbf{Time.} Existing 2027, 2030, and 2035 model years provide a starting structure. New regional scenarios will extend from 2027 through 2047 to cover a 20-year horizon. Results through 2035 will show the near-term choices. These choices support the coordinated planning questions raised by BAAJA \citep{baaja2026}.
+
+\textbf{Hourly operation.} Initial Temoa runs will retain their existing representative hours. The DC investment model will run dispatch on the same resolution and evaluate needed expansion investing linearly using representative weeks and periods of high system stress. Hours with unmet demand or other violations in the dispatch will be added to the investment model. Storage charging and discharging will follow their time order. The selected plans will then be tested over full hourly profiles, initially for 2030 and 2035. 
+
+The main comparison will combine reference and high large-load growth with economic, ecological, and public-health state objectives. Each case will explore the same alternative siting rules: (1) uniform distribution of load or generation, (2) sparse, random distribution of load or generation, (3) most-likely GIS inferred distribution of load and generation. These methods can be evaluated in their effectiveness of updating the 2019 generation of the test-grid to the current 2026 grid today. State policies may also include clean energy mandates. 
+
+\textbf{Health damages.} We do not aim to model atmosphere dispersion and population effects of pollutants. We can aim to limit PM2.5 or similar pollutants as a heuristic for minimizing health damages. This constraint can be applied at the regional level or at the nodal level. We will be able to prevent high pollutant concentrations near population centers or around other areas of interest. 
+
+\section{Geographic siting and candidate construction}
+
+Siting will draw on existing and retired plants, renewable resources, land cover, protected areas, human infrastructure and access to substations. 
+
+OpenStreetMap can supply roads, rail corridors, mapped power lines, substations, population, and land-use features. Plant inventories, terrain, renewable resources, protected-area boundaries, and population data will supplement these records. Electrical ratings are open available from the same GIS data, or come from the relevant transformers or substations in the test grid \citep{osm2026,zipf2019}.
+
+The routing methods developed in \gridAIChapterReference{} will be adapted to the new study area. Cost layers built from geographical data can be built for PJM, New York, and New England. Route length, sustainability, navigation through water and other attributes of a corridor will be available.  This previous work has provided multiple heuristics for recommending new candidate lines from linear functions of power grids. Angle differences or nodal price differences divided by corridor cost are some methods.
+
+Candidate lines will be increased in capacity in a linear expansion model. Transformer and reconductoring expansions will follow until the prescribed zonal model's diagnosed capacity meeds demand.The advanced-conductor study by Chojkiewicz and colleagues will inform cost and capacity assumptions \citep{chojkiewicz2024}.
+
+Several routes will be considered for the same endpoints. This  can give the ecological objective a choice of corridors. 
+
+\section{Stage 1: Initial zonal Temoa runs}
+
+Temoa will estimate additions and retirements of generation and storage. It will also provide generation, demand, and transfers between zones for each policy and load case. A least-cost run will establish the reference. State requirements will follow the relevant legal boundaries.
+
+
+\section{Stage 2: DC OPF validation and expansion}\label{sec:dcopfplan}
+
+The DC model will choose generation and storage locations, and transmission upgrades. It will also choose when investments enter service. Hourly dispatch will test whether each plan can serve demand. 
+
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+	
+\item \textbf{Map and diagnose.} Place the Temoa investments under each siting rule and solve nodal dispatch. Record overloads, curtailment, unmet demand, policy compliance, and costs before upgrades.
+\item \textbf{Choose transmission upgrades.} At stressed hours facing high shedding, curtailment, or general infeasibility, solve linear transmission expansion iteratively with lines, transformers and reconductoring.
+
+\item \textbf{(OPTIONAL) Nudge capacity} At stressed hours, the model may be allowed to linearly expand or decrease built capacity within some margin of the temoa prescription
+
+\item \textbf{Update and repeat.} Update transmission and capacity parameters when upgrades change the network. Re-run DC OPF. Repeat until feasible. Report additional costs of delivering Temoa solution through DC OPF.
+\end{enumerate}
+
+Reconductoring assumptions will specify both capacity ratings and changes in impedance. Tower, transformer, and substation limits will also constrain the gains from a conductor upgrade \citep{neumann2022,chojkiewicz2024,wu2026}.
+
+Benders decomposition may help split investment choices from dispatch calculations if simultaneous expansion is ran. All expansions here would be cost minimizing. 
+
+\section{Stage 3: Optional AC OPF validation and repair}
+
+\textbf{The AC stage is optional.} Selected DC plans will be checked for voltage, reactive power, losses, and equipment limits. MATPOWER or another available nonlinear solver can provide a baseline. Equivalent-circuit methods in rectangular coordinates rather than common phase-voltage form may also be explored for robustness \citep{pandey2021}. 
+
+Where a DC plan fails an AC check, we can apply a sister procedure as that in Section \ref{sec:dcopfplan} with the addition of reactive power support. For a first run, the convex second-order cone or semidefinite program relaxations may provide initial AC-similar validations of DC flow. These have been used in prior AC OPF expansion literature but their solutions aren't always phyisically feasible \citep{ghaddar2017,booth2026}.
+
+
+
+\section{Validation and expected contribution}
+
+Paired runs will use the same demand, weather, technology costs, and candidate projects. They will change the policy constraints, the state deploying the policy, or  the siting rule. The comparison will track the regional plan, its  nodal operation, DC upgrades, and optional AC repairs. 
+
+Results will include reconductored line length and branch capacity changes, new routes, siting for generation and load, costs, curtailment, unserved energy, emissions, and ecological measures. Transfer capability between zonal and nodal models will be evaluated, along with the reliability of siting methods for this model translation. The study will also inform the indirect impacts of policies, for example that of emissions limits on transmission, or that of corridor limits on battery build out. 
+
+Additionally, we will have estimates on the regional impacts of a state policy, and the costs that strict policies may represent to a state's ratepayers under BAAJA cost allocation.
+
+Historical checks will compare generation, curtailment, monitored emissions, and congestion for PJM, NYISO, and ISO-NE where records permit. Separate years will be used to fit assumptions and test the model: the synthetic grid case holds 2019 data and we can model it's expansion into the present day, applying our siting and iterative expansion rules. 
